@@ -2,9 +2,11 @@
 
 Present a blog post as slides, from the same page and the same HTML.
 
+![The BirdCLEF post: Present is clicked, three slides advance with a step reveal, and Esc returns to the post](docs/media/post-to-slides.gif)
+
 Readers see the post as usual. The Present button, or Shift+F, shows it one slide at a time (16:9, or a taller stage on an upright screen), with step reveals, speaker notes and print to PDF. If the script fails to load, the page is still the post.
 
-Live pages, made with the code postdeck was extracted from: the [BirdCLEF post](https://chrisdeso.com/blog/2026/12/listening-to-the-pantanal/) and the [rtpscope talk](https://chrisdeso.com/rtpscope/talk/).
+postdeck was extracted from the slide code of two real talks, the [BirdCLEF post](https://chrisdeso.com/blog/2026/12/listening-to-the-pantanal/) and the [rtpscope talk](https://chrisdeso.com/rtpscope/talk/), and both are being moved to postdeck. The recordings in this README are from the postdeck versions.
 
 ## Getting started
 
@@ -57,7 +59,7 @@ Save this as a `.html` file and open it:
 - npm: `npm install postdeck`, then `import postdeck from "postdeck"`, `import "postdeck/css"` and `postdeck.init()`.
 - With an AI: give it [llms.txt](llms.txt) and your post, and ask "Add postdeck to this post as llms.txt describes, then run postdeck.validate() and fix what it reports." A longer prompt is in [Use with an AI](#use-with-an-ai).
 
-More pages in [examples/](examples/). About 16 KB of minified JavaScript (7 KB gzip) and 5.6 KB of CSS, no dependencies.
+More pages in [examples/](examples/). 16.7 KB of minified JavaScript (7.3 KB gzip) and 5.7 KB of CSS (1.9 KB gzip), no dependencies.
 
 ## Markup
 
@@ -67,10 +69,12 @@ More pages in [examples/](examples/). About 16 KB of minified JavaScript (7 KB g
 | `<section>`, direct child of the root | One slide, when the root has two or more sections, or one and no `<h2>`. Otherwise each `<h2>` starts a slide. Footnote sections (`.footnotes`, `data-footnotes`, `role="doc-endnotes"`) and `hidden` sections are never slides. |
 | Content before the first slide | The title slide. |
 | `data-step` | Hidden until the next click. `data-step="2"` sets the order; equal numbers appear together. |
-| `<aside class="notes">` | Speaker notes. Hidden in the post, also when the script does not load, and on the slide. |
+| `<aside class="notes">` | Speaker notes. Hidden on the slide, and in the post (also when the script does not load) unless the root has `data-postdeck-notes="post"`. |
 | `data-only="post"`, `data-only="slides"` | Shown in one view only. A `data-only="post"` section is not a slide. |
 | `data-noadvance` | Clicks inside do not advance. Links, buttons and form fields already work this way. |
 | `data-play` | The A key sends it a cancelable `postdeck:play` event, then plays or pauses the audio or video inside it unless a listener called `preventDefault()` or already did. Without `data-play`, A goes to the slide's last audio or video. |
+
+![A chart slide from the rtpscope talk: a click reveals the last line, N shows the speaker notes under the slide, and the notes follow to the next slide](docs/media/steps-and-notes.gif)
 
 From reveal.js: replace `class="fragment"` with `data-step` and `data-fragment-index="2"` with `data-step="2"`, remove the `.reveal` and `.slides` wrappers, and make each vertical sub-slide its own section (or one slide with `data-step` items). The validator reports leftover reveal.js markup as PD007.
 
@@ -85,9 +89,12 @@ Attributes on the root:
 | `data-postdeck-button` | | `none` removes the Present button. On any other element, the button goes inside it. |
 | `data-postdeck-fit` | on | `off` stops shrinking text that overflows the stage. |
 | `data-postdeck-keys` | on | `off` turns off Shift+F. |
+| `data-postdeck-notes` | | `post` also shows the speaker notes in the post. They never show on a slide. |
 | `data-postdeck-debug` | | Run the validator on load. |
 
-Slides use the blog's fonts and colours, with the nearest opaque background colour around the post; a translucent tint is skipped. If there is none, or the page has a gradient or image background, slides are white or near-black, whichever contrasts with the text colour. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`, on the post or on `:root`. Slide text sizes in `em` follow `--pd-font-size`; sizes in `rem` keep the page's reading size. A section's own `background` is overridden, so set `--pd-bg` on the section instead. Content that does not fit is zoomed down to half size, whatever units its text uses.
+<img src="docs/media/phone.gif" width="280" alt="Swiping through the BirdCLEF slides on a phone held upright; each slide reflows to fill the portrait screen">
+
+Slides use the blog's fonts and colours, with the nearest opaque background colour around the post; a translucent tint is skipped. If there is none, or the page has a gradient or image background, slides are white or near-black, whichever contrasts with the text colour. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`, on the post or on `:root`. Slide text sizes in `em` follow `--pd-font-size`; sizes in `rem` keep the page's reading size. Content that does not fit is zoomed down to half size, whatever units its text uses.
 
 All postdeck CSS is in `@layer postdeck`, so normal page rules override it; page styles for `button` also style the Present button. The stage layout, the toolbar and the focus ring are `!important` so that page CSS cannot move or restyle them; theme those with the `--pd-` properties. While presenting, the post's ancestors lose transforms, filters, clipping, opacity and zoom, `<html>` has `data-pd-mode="present"` and the current slide has the class `pd-cur`.
 
@@ -107,9 +114,13 @@ All postdeck CSS is in `@layer postdeck`, so normal page rules override it; page
 | A | Play or pause media on the slide |
 | Esc | Close the grid or notes, then stop presenting |
 
-Letter keys other than Shift+F work only while presenting. They follow Shift, not Caps Lock, and work on non-Latin keyboard layouts. Shift+F works anywhere on the page outside form fields; it types a capital F, so it counts as a single-character shortcut, and `data-postdeck-keys="off"` turns it off. Arrow keys go to a focused slider or video. A click on the slide advances. On touch screens, swipe, or tap the left third to go back.
+![The speaker window under the deck: the current slide's notes, a timer and the next slide, updating as the deck advances](docs/media/speaker-window.gif)
+
+Letter keys other than Shift+F work only while presenting. They follow Shift, not Caps Lock, and work on non-Latin keyboard layouts. Arrow keys go to a focused slider or video. A click on the slide advances. On touch screens, swipe, or tap the left third to go back.
 
 URLs: `post.html#slide-3` opens at slide 3, `?print` opens the print dialog, and `?postdeck=validate` logs a markup report.
+
+![The BirdCLEF post printed to PDF, one slide per page](docs/media/print.png)
 
 ## JavaScript
 
@@ -127,11 +138,11 @@ The optional audio plugin (`dist/postdeck-clip.min.js` and `dist/postdeck-clip.m
 
 In the post, postdeck adds one button. While presenting, the rest of the page is `inert` and hidden slides and steps are hidden from screen readers. A live region announces "Slide 3 of 12: heading". Focus moves to the slides on start. On stop it goes back to the Present button if presenting started there or the current slide holds it, else to the current slide's heading. Toolbar buttons are 44px and labelled. postdeck has no animations.
 
-Known gaps: the speaker window is a popup, iPhone Safari cannot show a page full screen, the controls are labelled in English only, and content a script adds to the page while presenting (a cookie banner, a chat widget) is not hidden.
+Known gaps: the speaker window is a popup, and iPhone Safari cannot show a page full screen. See also [Known limitations](#known-limitations).
 
 ## Browser support
 
-Current Chrome, Edge, Firefox and Safari. Tests run in Chromium, Firefox, WebKit and mobile Chromium. Browsers without `moveBefore()` reload iframes and restart media in an h2-split post when presenting starts and stops; `<section>` slides avoid that.
+Current Chrome, Edge, Firefox and Safari. Tests run in Chromium, Firefox, WebKit and mobile Chromium.
 
 ## Known limitations
 
@@ -178,6 +189,8 @@ Given only llms.txt, Claude models built a page that loads, validates clean, pre
 | With llms.txt | Haiku (`claude-haiku-5-5`) | Sonnet (`claude-sonnet-5-5`) | Opus (`claude-opus-5-5`) |
 |---|---|---|---|
 | Runs that passed | 28/30 | 30/30 | 18/18 |
+
+Runtime timings, and a before-and-after for the two real talks, are in [bench/README.md](bench/README.md#real-talks-before-and-after).
 
 ## License
 
