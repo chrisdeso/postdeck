@@ -12,10 +12,39 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - A sends `postdeck:play` to the last revealed `[data-play]` on the slide, and to the last audio or video only if there is none. Before, an `<audio>` inside a `[data-play]` wrapper took the event.
 - After `postdeck:play`, postdeck plays or pauses the target's audio or video (the target, or the last one inside it), unless a listener called `preventDefault()` or already played or paused it. Before, a listener that played the audio without `preventDefault()` had it paused again at once.
 - llms.txt covers the clip plugin, the reveal.js mapping, slide length and the upright stage.
+- Section mode needs two or more direct-child sections, or one and no `<h2>`. Footnote sections (`.footnotes`, `data-footnotes`, `role="doc-endnotes"`) and `hidden` sections are never slides. Before, a Markdown post with a footnotes section became a title slide holding the whole post.
+- Shrink-to-fit zooms the slide's content, so text sized in rem or px shrinks too.
+- With a gradient or image page background, slides are white or near-black, whichever contrasts with the text colour. Before, they were white under light text.
+- `postdeck:enter` fires before the first `postdeck:change` and has the same detail.
+- On stop, focus goes to the Present button only if presenting started there; otherwise to the current slide's heading.
+- The full screen button keeps the label "Full screen" and reports its state with `aria-pressed`. The toolbar is `role="group"`.
+- PD007 also reports `class="fragment"`.
+- Calling `init()` again with another root, or after the old root left the page, moves postdeck to the new root.
+
+### Fixed
+
+- While presenting, the post's ancestors lose transforms (including `translate`, `scale`, `rotate`), filters, `backdrop-filter`, `perspective`, `clip-path`, `mask`, opacity, zoom, `contain`, `content-visibility`, `will-change` and their stacking, so a theme can no longer move the slide off screen, clip, dim or cover it.
+- Page CSS for `button`, `svg` and `:focus` no longer restyles the toolbar or hides its focus ring.
+- Speaker notes stay hidden in a `[data-postdeck]` post when the script does not load.
+- The speaker window works again after the deck reloads, and a second deck takes it over cleanly.
+- The h2 split moves nodes with `moveBefore()` where the browser has it, so iframes and media keep their state.
+- Caps Lock no longer turns F (full screen) into Shift+F (stop). Letter keys work on non-Latin keyboard layouts. Shift+F no longer starts presenting from an input inside a shadow root.
+- Arrow keys go to a focused slider or video, and a swipe that starts on a form field, slider or media does not change slides.
+- The grid scrolls by touch, and slides allow pinch zoom.
+- The toolbar and slide counter stay in order on right-to-left pages.
+- `go(i, step)` clamps the step. `validate()` keeps the scroll position and fires no events. The URL is updated only on a new slide. Stopping restores the page's own hash. Printing restores `loading="lazy"`. `?print-view` no longer opens the print dialog.
+- The speaker window has the page's `lang`. The first slide announcement is no longer lost.
+- Clip plugin: one animation loop per clip, a focus ring that shows on light and dark spectrograms, and each button is described by its caption.
+
+### Removed
+
+- The reveal.js aliases `class="fragment"`, `data-fragment-index` and the `.reveal > .slides` root. Use `data-step` and `data-postdeck`; the README has the mapping.
+- Validator codes PD008 (fragment alias) and PD009 (transformed ancestor). The codes will not be reused.
 
 ### Added
 
 - `dist/postdeck-clip.min.css`, so the plugin files follow the core's names.
+- Regression tests for footnotes, hostile themes, transformed ancestors, rem text, Caps Lock, shadow DOM inputs, right-to-left pages, iframes in the h2 split and the speaker window after a reload.
 
 ## [0.1.0] - 2026-12-07
 

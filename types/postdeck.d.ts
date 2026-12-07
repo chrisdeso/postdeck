@@ -19,7 +19,11 @@ export interface PostdeckChangeDetail {
 
 export interface Postdeck {
   readonly version: string;
-  /** Find the deck root (or use `root`), add the Present button and key handling. Safe to call twice. */
+  /**
+   * Find the deck root (or use `root`), add the Present button and key handling. A second call
+   * does nothing, unless `root` is a different element or the old root has left the page
+   * (client-side navigation): then postdeck stops presenting and moves to the new root.
+   */
   init(root?: Element): Postdeck;
   /** Start presenting at slide `index` (default: the slide nearest the top of the viewport). */
   start(index?: number): void;
@@ -56,10 +60,13 @@ declare global {
   interface Window {
     postdeck: Postdeck;
   }
-  interface HTMLElementEventMap {
-    "postdeck:enter": CustomEvent<{ index: number }>;
+  interface PostdeckEventMap {
+    "postdeck:enter": CustomEvent<PostdeckChangeDetail>;
     "postdeck:exit": CustomEvent<{ index: number }>;
     "postdeck:change": CustomEvent<PostdeckChangeDetail>;
     "postdeck:play": CustomEvent<{ index: number }>;
   }
+  // The events bubble, so they reach document listeners too.
+  interface HTMLElementEventMap extends PostdeckEventMap {}
+  interface DocumentEventMap extends PostdeckEventMap {}
 }

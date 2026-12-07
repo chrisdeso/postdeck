@@ -4,11 +4,14 @@
 
 ## Setup
 
+```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+```
 
 ## Markup
 
+```html
 <article data-postdeck>
   <h1>Title</h1>
   <p>Intro. The h1 and everything before the first section make the title slide.</p>
@@ -19,10 +22,11 @@
     <aside class="notes">Speaker notes. Hidden in the post and on the slide.</aside>
   </section>
 </article>
+```
 
 ### Rules
 1. Root: the element with data-postdeck. Without it, the page's only <article>, else <main>.
-2. Slides: each direct-child <section> of the root. If there is none, the root is split at each direct-child <h2>. Start every slide with a heading. Do not nest sections.
+2. Slides: each direct-child <section> of the root, if there are two or more (or one and no direct-child <h2>). Otherwise the root is split at each direct-child <h2>. Footnote sections (.footnotes, data-footnotes, role=doc-endnotes) and hidden sections are never slides. Start every slide with a heading. Do not nest sections.
 3. Steps: data-step on any element in a slide. Bare data-step follows document order. data-step="2" sets the order; equal numbers appear together.
 4. Notes: <aside class="notes"> inside a slide. Shown with N (under the slide) and S (speaker window).
 
@@ -38,29 +42,30 @@
 Keep each slide to about 40 visible words. Mark long paragraphs data-only="post" and put what the speaker says in notes.
 
 ### Theming
-CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-accent, --pd-font, --pd-font-size (default 26px), --pd-pad. Slides inherit the page's fonts and colours. Size slide content in em so it scales. All rules are in @layer postdeck. Present-mode selectors: html[data-pd-mode="present"] and .pd-cur (current slide).
+CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-accent, --pd-font, --pd-font-size (default 26px), --pd-pad. Slides inherit the page's fonts and colours. Content that does not fit is zoomed down to half size. All rules are in @layer postdeck; the stage and toolbar rules are !important. Present-mode selectors: html[data-pd-mode="present"] and .pd-cur (current slide).
 
 ### Not supported
 - No Reveal.initialize or other setup call. No .reveal or .slides wrappers.
 - No vertical (nested) slides. No step animation styles.
-- From reveal.js: a vertical stack becomes one flat section per sub-slide, or one slide with data-step items. A fragment becomes data-step.
-- class="fragment" and data-fragment-index work as aliases for data-step. Prefer data-step.
+- From reveal.js: a vertical stack becomes one flat section per sub-slide, or one slide with data-step items. class="fragment" becomes data-step; data-fragment-index="2" becomes data-step="2".
 
 ### Presenting
-Present button or Shift+F starts at the slide nearest the top of the window. Keys while presenting: Right, Down, Space, PageDown next; Left, Up, PageUp back; Home, End; F full screen; N notes; S speaker window; G or O grid; P print; A play; Esc close, then exit. Click advances. Touch: swipe, or tap the left third to go back. post.html#slide-3 opens slide 3. P or post.html?print prints one slide per page with all steps shown.
+Present button or Shift+F (outside form fields; data-postdeck-keys="off" turns it off) starts at the slide nearest the top of the window. Keys while presenting: Right, Down, Space, PageDown next; Left, Up, PageUp back; Home, End; F full screen; N notes; S speaker window; G or O grid; P print; A play; Esc close, then exit. Click advances. Touch: swipe, or tap the left third to go back. post.html#slide-3 opens slide 3. P or post.html?print prints one slide per page with all steps shown.
 
 ### JavaScript (optional)
-window.postdeck: start(i), stop(), next(), prev(), go(i, step), print(), validate(), init(root); read-only version, index, step, presenting, slides. Indexes start at 0. Events on the root, bubbling: postdeck:enter, postdeck:exit, postdeck:change {index, step, slide}. npm: import postdeck from "postdeck"; import "postdeck/css"; postdeck.init().
+window.postdeck: start(i), stop(), next(), prev(), go(i, step), print(), validate(), init(root); read-only version, index, step, presenting, slides. Indexes start at 0. Events on the root, bubbling: postdeck:enter and postdeck:change {index, step, slide}, postdeck:exit {index}. Client-side navigation: call init() again after each page change. npm: import postdeck from "postdeck"; import "postdeck/css"; postdeck.init().
 
 ### Validation
 Open the page with ?postdeck=validate, or run postdeck.validate() in the console. It returns [{code, level, message, fix, element}] and logs each problem with a "Fix:" line.
-PD001 no root (error); PD002 no slides (error); PD003 nested section; PD004 slide does not fit; PD005 step numbers with gaps; PD006 notes outside a slide; PD007 reveal.js wrapper; PD008 fragment alias (info); PD009 transformed ancestor (info); PD010 slide without heading
+PD001 no root (error); PD002 no slides (error); PD003 nested section; PD004 slide does not fit; PD005 step numbers with gaps; PD006 notes outside a slide; PD007 reveal.js markup (.reveal, class=fragment); PD010 slide without heading. PD008 and PD009 are retired.
 
 ## Plugins
 Audio clip: a player over a spectrogram image. Add after the core files:
+```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"></script>
 <figure class="pd-clip" data-audio="call.mp3" data-missing="Audio not available."><img src="call.png" alt="Spectrogram of the call"><figcaption>Caption</figcaption></figure>
+```
 Click the image to play from that point; A plays or pauses it while presenting. data-missing (optional) is added to the figcaption if the audio fails to load. No setup call.
 
 ## Docs

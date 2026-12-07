@@ -15,7 +15,7 @@ Live pages, made with the code postdeck was extracted from: the [BirdCLEF post](
 
 With a bundler: `npm install postdeck`, then `import postdeck from "postdeck"`, `import "postdeck/css"` and call `postdeck.init()`.
 
-About 15 KB of minified JavaScript (6.5 KB gzip) and 5 KB of CSS. No dependencies.
+About 16 KB of minified JavaScript (7 KB gzip) and 5.5 KB of CSS. No dependencies.
 
 ## Example
 
@@ -40,22 +40,22 @@ About 15 KB of minified JavaScript (6.5 KB gzip) and 5 KB of CSS. No dependencie
 </article>
 ```
 
-Posts rendered from Markdown have no `<section>` tags. postdeck then starts a slide at each `<h2>`, so `data-postdeck` may be the only change you need. More in [examples/](examples/).
+Posts rendered from Markdown have no `<section>` tags. postdeck then starts a slide at each `<h2>`, so `data-postdeck` may be the only change you need. A footnotes section at the end is not a slide. More in [examples/](examples/).
 
 ## Markup
 
 | Markup | Effect |
 |---|---|
 | `data-postdeck` | The element that holds the post. Without it, postdeck uses the page's only `<article>`, else `<main>`. |
-| `<section>`, direct child of the root | One slide. With no sections, each `<h2>` starts a slide. |
+| `<section>`, direct child of the root | One slide, when the root has two or more sections, or one and no `<h2>`. Otherwise each `<h2>` starts a slide. Footnote sections (`.footnotes`, `data-footnotes`, `role="doc-endnotes"`) and `hidden` sections are never slides. |
 | Content before the first slide | The title slide. |
 | `data-step` | Hidden until the next click. `data-step="2"` sets the order; equal numbers appear together. |
-| `<aside class="notes">` | Speaker notes. Hidden in the post and on the slide. |
+| `<aside class="notes">` | Speaker notes. Hidden in the post, also when the script does not load, and on the slide. |
 | `data-only="post"`, `data-only="slides"` | Shown in one view only. A `data-only="post"` section is not a slide. |
 | `data-noadvance` | Clicks inside do not advance. Links, buttons and form fields already work this way. |
 | `data-play` | The A key sends it a cancelable `postdeck:play` event, then plays or pauses the audio or video inside it unless a listener called `preventDefault()` or already did. Without `data-play`, A goes to the slide's last audio or video. |
 
-reveal.js's `class="fragment"` and `data-fragment-index` work as aliases for `data-step`. A reveal.js vertical stack becomes one flat section per sub-slide, or one slide with `data-step` items.
+From reveal.js: replace `class="fragment"` with `data-step` and `data-fragment-index="2"` with `data-step="2"`, remove the `.reveal` and `.slides` wrappers, and make each vertical sub-slide its own section (or one slide with `data-step` items). The validator reports leftover reveal.js markup as PD007.
 
 ## Options
 
@@ -70,13 +70,15 @@ Attributes on the root:
 | `data-postdeck-keys` | on | `off` turns off Shift+F. |
 | `data-postdeck-debug` | | Run the validator on load. |
 
-Slides use the blog's fonts and colours. If nothing around the post has a background, slides get the browser's default, which is dark in dark mode only when the page sets `color-scheme: light dark`. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`. All postdeck CSS is in `@layer postdeck`, so the page's own rules win. While presenting, `<html>` has `data-pd-mode="present"` and the current slide has the class `pd-cur`.
+Slides use the blog's fonts and colours, with the nearest solid background colour around the post. If there is none, or the page has a gradient or image background, slides are white or near-black, whichever contrasts with the text colour. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`. Content that does not fit is zoomed down to half size, whatever units its text uses.
+
+All postdeck CSS is in `@layer postdeck`, so normal page rules override it; page styles for `button` also style the Present button. The stage layout, the toolbar and the focus ring are `!important` so that page CSS cannot move or restyle them; theme those with the `--pd-` properties. While presenting, the post's ancestors lose transforms, filters, clipping, opacity and zoom, `<html>` has `data-pd-mode="present"` and the current slide has the class `pd-cur`.
 
 ## Keys
 
 | Key | Action |
 |---|---|
-| Shift+F | Start or stop presenting |
+| Shift+F | Start presenting (outside form fields), or stop |
 | Right, Down, Space, Page Down | Next step or slide |
 | Left, Up, Page Up | Previous step or slide |
 | Home, End | First or last slide |
@@ -88,7 +90,7 @@ Slides use the blog's fonts and colours. If nothing around the post has a backgr
 | A | Play or pause media on the slide |
 | Esc | Close the grid or notes, then stop presenting |
 
-Letter keys work only while presenting. A click on the slide advances. On touch screens, swipe, or tap the left third to go back.
+Letter keys other than Shift+F work only while presenting. They follow Shift, not Caps Lock, and work on non-Latin keyboard layouts. Shift+F works anywhere on the page outside form fields; it types a capital F, so it counts as a single-character shortcut, and `data-postdeck-keys="off"` turns it off. Arrow keys go to a focused slider or video. A click on the slide advances. On touch screens, swipe, or tap the left third to go back.
 
 URLs: `post.html#slide-3` opens at slide 3, `?print` opens the print dialog, and `?postdeck=validate` logs a markup report.
 
@@ -96,21 +98,23 @@ URLs: `post.html#slide-3` opens at slide 3, `?print` opens the print dialog, and
 
 The script sets `window.postdeck`; the npm module exports the same object. It has `start(i)`, `stop()`, `next()`, `prev()`, `go(i, step)`, `print()`, `validate()` and `init(root)`, and read-only `version`, `index`, `step`, `presenting` and `slides`. Indexes start at 0.
 
-The root fires `postdeck:enter`, `postdeck:exit` and `postdeck:change` (`detail: {index, step, slide}`). They bubble.
+The root fires `postdeck:enter` and `postdeck:change` with `detail: {index, step, slide}`, and `postdeck:exit` with `detail: {index}`. They bubble. `enter` comes before the first `change`.
+
+On a site with client-side navigation, call `postdeck.init()` again after each page change: when the old root has left the page, or with a new root, postdeck stops presenting and moves to the new root.
 
 `validate()` returns `[{code, level, message, fix, element}]` and logs each problem with a `Fix:` line. The codes are in [llms.txt](llms.txt).
 
-The optional audio plugin (`dist/postdeck-clip.min.js` and `dist/postdeck-clip.min.css`, loaded after the core files) turns `<figure class="pd-clip" data-audio="call.mp3"><img ...></figure>` into a player over a spectrogram. A click on the image plays from that point, and A plays or pauses it while presenting. `data-missing="text"` on the figure is added to the caption if the audio fails to load. See [examples/birdclef.html](examples/birdclef.html).
+The optional audio plugin (`dist/postdeck-clip.min.js` and `dist/postdeck-clip.min.css` on the CDN, loaded after the core files; `import "postdeck/clip"` and `import "postdeck/clip.css"` with a bundler, in browser code only, since it sets itself up on import) turns `<figure class="pd-clip" data-audio="call.mp3"><img ...></figure>` into a player over a spectrogram. A click on the image plays from that point, and A plays or pauses it while presenting. `data-missing="text"` on the figure is added to the caption if the audio fails to load. See [examples/birdclef.html](examples/birdclef.html).
 
 ## Accessibility
 
-In the post, postdeck adds one button. While presenting, the rest of the page is `inert` and hidden slides and steps are hidden from screen readers. A live region announces "Slide 3 of 12: heading". Focus moves to the slides on start and back to the button on stop. Toolbar buttons are 44px and labelled. Transitions are off with `prefers-reduced-motion`.
+In the post, postdeck adds one button. While presenting, the rest of the page is `inert` and hidden slides and steps are hidden from screen readers. A live region announces "Slide 3 of 12: heading". Focus moves to the slides on start. On stop it goes back to the Present button if presenting started there, else to the current slide's heading. Toolbar buttons are 44px and labelled. postdeck has no animations.
 
-Known gaps: the speaker window is a popup, and iPhone Safari cannot show a page full screen.
+Known gaps: the speaker window is a popup, iPhone Safari cannot show a page full screen, the controls are labelled in English only, and content a script adds to the page while presenting (a cookie banner, a chat widget) is not hidden.
 
 ## Browser support
 
-Current Chrome, Edge and Firefox, and Safari 16.4 or later. Tests run in Chromium, Firefox, WebKit and mobile Chromium.
+Current Chrome, Edge, Firefox and Safari. Tests run in Chromium, Firefox, WebKit and mobile Chromium. Browsers without `moveBefore()` reload iframes and restart media in an h2-split post when presenting starts and stops; `<section>` slides avoid that.
 
 ## Compared with reveal.js
 
@@ -135,4 +139,4 @@ Then open the page, run postdeck.validate() in the console and fix what it repor
 
 ## License
 
-MIT
+MIT. The audio and images in `examples/assets` are CC BY-NC-SA 4.0 and not covered by MIT; see [CREDITS.txt](examples/assets/CREDITS.txt).
