@@ -137,6 +137,7 @@ test.describe("present mode", () => {
   });
 
   test("long slides are shrunk to fit", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/examples/full.html#slide-6");
     await page.waitForFunction(() => postdeck.presenting);
     const r = await page.evaluate(() => {
@@ -146,6 +147,75 @@ test.describe("present mode", () => {
     expect(r.fit).toBeGreaterThan(0.5);
     expect(r.fit).toBeLessThan(1);
     expect(r.over).toBe(false);
+  });
+});
+
+test.describe("layout", () => {
+  // Rendered size of an element's text in CSS px, after the stage scale.
+  const textPx = (page, sel) =>
+    page.locator(sel).first().evaluate((e) => {
+      const s = e.closest(".pd-slide");
+      return (parseFloat(getComputedStyle(e).fontSize) * s.getBoundingClientRect().width) / s.offsetWidth;
+    });
+
+  test("a phone held upright reflows the slide with readable text", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/examples/minimal.html#slide-2");
+    await page.waitForFunction(() => postdeck.presenting);
+    const box = await page.locator(".pd-cur").boundingBox();
+    expect(box.width).toBeCloseTo(390, 0);
+    expect(box.height).toBeCloseTo(844, 0);
+    expect(await textPx(page, ".pd-cur p")).toBeGreaterThanOrEqual(14);
+    // turning sideways goes back to 16:9
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.waitForFunction(() => document.querySelector(".pd-cur").offsetWidth == 1280);
+    expect(await page.locator(".pd-cur").evaluate((s) => s.offsetHeight)).toBe(720);
+  });
+
+  test("a long slide still shrinks to fit when upright", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/examples/full.html#slide-1");
+    await page.waitForFunction(() => postdeck.presenting);
+    await page.evaluate(() => {
+      const s = postdeck.slides[5];
+      for (let i = 0; i < 20; i++) s.querySelector("ol").append(Object.assign(document.createElement("li"), { textContent: "More" }));
+      postdeck.go(5);
+    });
+    const r = await page.locator(".pd-cur").evaluate((s) => ({ fit: +s.style.getPropertyValue("--pd-fit"), over: s.scrollHeight > s.clientHeight + 1 }));
+    expect(r.fit).toBeLessThan(1);
+    expect(r.over).toBe(false);
+  });
+
+  test("the grid fits every slide in its tile", async ({ page }) => {
+    for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(vp);
+      await page.goto("/examples/full.html#slide-1");
+      await page.waitForFunction(() => postdeck.presenting);
+      await page.keyboard.press("g");
+      const clipped = await page.evaluate(() =>
+        postdeck.slides.filter((s) => s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1).map((s) => s.querySelector("h1,h2")?.textContent));
+      expect(clipped).toEqual([]);
+    }
+  });
+
+  test("the toolbar stays out of the slide content", async ({ page }) => {
+    for (const vp of [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 1280, height: 720 }]) {
+      await page.setViewportSize(vp);
+      await page.goto("/examples/full.html#slide-6");
+      await page.waitForFunction(() => postdeck.presenting);
+      await page.mouse.move(vp.width / 2, vp.height / 2);
+      await expect(page.locator(".pd-bar")).toBeVisible();
+      // the slide box minus its padding, in screen pixels
+      const [bar, content] = await page.evaluate(() => {
+        const s = document.querySelector(".pd-cur"), r = s.getBoundingClientRect(), c = getComputedStyle(s), k = r.width / s.offsetWidth;
+        return [document.querySelector(".pd-bar").getBoundingClientRect().toJSON(), {
+          left: r.left + parseFloat(c.paddingLeft) * k, right: r.right - parseFloat(c.paddingRight) * k,
+          top: r.top + parseFloat(c.paddingTop) * k, bottom: r.bottom - parseFloat(c.paddingBottom) * k,
+        }];
+      });
+      const overlap = bar.left < content.right && bar.right > content.left && bar.top < content.bottom && bar.bottom > content.top;
+      expect(overlap, `${vp.width}x${vp.height}`).toBe(false);
+    }
   });
 });
 
@@ -421,7 +491,11 @@ test.describe("options and builds", () => {
     await page.getByRole("button", { name: "Present" }).click();
     await leaveFs(page);
     expect(await page.evaluate(() => postdeck.slides.map((s) => s.querySelector("h3").textContent))).toEqual(["One", "Two"]);
-    expect(await page.locator(".pd-cur").evaluate((s) => [s.offsetWidth, s.offsetHeight])).toEqual([1600, 900]);
+    const [w, h, vw, vh] = await page.locator(".pd-cur").evaluate((s) => [s.offsetWidth, s.offsetHeight, innerWidth, innerHeight]);
+    // upright screens get a stage as wide as the set height, in the screen's shape
+    const [ew, eh] = vh > vw ? [900, (900 * vh) / vw] : [1600, 900];
+    expect(w).toBe(ew);
+    expect(Math.abs(h / eh - 1)).toBeLessThan(0.01);
   });
 
   test("ESM build has no side effects until init()", async ({ page }) => {

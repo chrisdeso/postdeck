@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Changed
+
+- On an upright screen the stage takes the screen's shape (720 px wide by default), so text reflows at about twice the size instead of showing a small 16:9 slide. The "Turn sideways" hint is gone. Print and the speaker view stay 16:9.
+- The grid shrinks every slide to fit, not only the current one.
+- The toolbar sits at the bottom right, in the slide's bottom padding, and moves to the top right while the notes are open.
+
 ## [0.1.0] - 2026-12-07
 
 First release.

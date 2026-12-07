@@ -80,15 +80,6 @@
   [data-pd-grid] [data-pd-hidden] { visibility: visible !important; }
   [data-pd-grid] .pd-cur { outline: 12px solid var(--pd-accent, Highlight); }
 
-  /* Phones held upright get a 16:9 slide a third of the screen tall. */
-  @media (orientation: portrait) and (max-width: 600px) {
-    [data-pd-mode="present"]:not([data-pd-grid]) .pd-root::after {
-      content: "Turn sideways for larger slides";
-      position: fixed; inset: auto 0 40px; text-align: center; font: 15px system-ui;
-      color: #bbb; mix-blend-mode: difference;
-    }
-  }
-
   /* Controls */
   .pd-ui, [data-pd-mode="speaker"] { color-scheme: light dark; font: 14px/1.4 system-ui, sans-serif; }
   .pd-ui[hidden], .pd-ui [hidden] { display: none !important; }
@@ -97,10 +88,12 @@
     background: Canvas; color: CanvasText;
     border: 1px solid #8885;
   }
+  /* Bottom right, inside the slide's bottom padding; top right while the notes are open. */
   .pd-bar {
-    top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right));
-    display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 8px;
+    bottom: max(4px, env(safe-area-inset-bottom)); right: max(8px, env(safe-area-inset-right));
+    display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 8px;
   }
+  .pd-ui:has(.pd-notes:not([hidden])) .pd-bar { bottom: auto; top: 8px; }
   /* Wider than 16:9 leaves room at the sides, so stack the bar there. */
   @media (min-aspect-ratio: 17/9) { .pd-bar { flex-direction: column; } }
   .pd-bar button {

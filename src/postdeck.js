@@ -97,8 +97,6 @@ function isolate(on) {
       const c = getComputedStyle(e).backgroundColor;
       if (!/^transparent$|,\s*0\)$/.test(c)) st.setProperty("--pd-host-bg", c);
     }
-    st.setProperty("--pd-w", W + "px");
-    st.setProperty("--pd-h", H + "px");
     for (let e = root; e.parentElement; e = e.parentElement) {
       flat.push(e);
       for (const c of e.parentElement.children)
@@ -132,17 +130,27 @@ function stepsOf(s) {
 
 /* ---------- present mode ---------- */
 
-// Shrink the slide's text (down to half size) until it fits the stage.
-function fit(s) {
-  let f = 1;
-  s.style.removeProperty("--pd-fit");
-  if (opt("fit") != "off")
-    for (let k = 0; k < 4 && f > 0.5 && over(s); k++)
-      s.style.setProperty("--pd-fit", (f = Math.max(0.5, f * 0.98 * Math.min(s.clientHeight / s.scrollHeight, s.clientWidth / s.scrollWidth))));
-  if (over(s) && !s.pdWarned) (s.pdWarned = 1), log(problem("PD004", s));
+// Shrink each slide's text (down to half size) until it fits the stage.
+// Each round measures every slide, then writes, so a whole deck costs a few layouts.
+function fit(...list) {
+  list.forEach((s) => (s.style.removeProperty("--pd-fit"), (s.pdF = 1)));
+  for (let k = 0; k < 4 && opt("fit") != "off"; k++)
+    list.filter((s) => s.pdF > 0.5 && over(s))
+      .map((s) => [s, Math.max(0.5, s.pdF * 0.98 * Math.min(s.clientHeight / s.scrollHeight, s.clientWidth / s.scrollWidth))])
+      .forEach(([s, f]) => s.style.setProperty("--pd-fit", (s.pdF = f)));
+  list.forEach((s) => over(s) && !s.pdWarned && ((s.pdWarned = 1), log(problem("PD004", s))));
 }
+const refit = () => fit(...(gridOn() ? slides : [slides[idx]]));
 
-const scale = () => E.style.setProperty("--pd-scale", Math.min(innerWidth / W, innerHeight / H));
+const stage = (w = W, h = H) => (E.style.setProperty("--pd-w", w + "px"), E.style.setProperty("--pd-h", h + "px"));
+
+// An upright screen gets a stage as wide as the normal one is tall and as tall as
+// the screen's shape, so the text reflows at about twice the size of a scaled 16:9 slide.
+function scale() {
+  const p = innerHeight > innerWidth, w = p ? Math.min(W, H) : W, h = p ? (w * innerHeight) / innerWidth : H;
+  stage(w, h);
+  E.style.setProperty("--pd-scale", Math.min(innerWidth / w, innerHeight / h));
+}
 
 export function start(i, fullscreen) {
   if (!ready() || mode == "print") return;
@@ -268,6 +276,7 @@ function notes(show = notesEl.hidden) {
 
 function grid(on = !gridOn()) {
   attr("data-pd-grid", on ? "" : null);
+  refit();
   slides[idx].scrollIntoView({ block: "nearest" });
 }
 
@@ -349,8 +358,8 @@ function updateSpeaker() {
 
 // Switch to the print layout, building the slides if not presenting, or back to mode `was`.
 function printLayout(on, was) {
-  if (on) was || (build(), isolate(true)), attr("data-pd-mode", "print");
-  else if (was) attr("data-pd-mode", was), render();
+  if (on) was || (build(), isolate(true)), stage(), attr("data-pd-mode", "print");
+  else if (was) attr("data-pd-mode", was), scale(), render(), refit();
   else attr("data-pd-mode"), isolate(false), unbuild();
 }
 
@@ -362,7 +371,7 @@ function preparePrint() {
   pageStyle = make("style");
   pageStyle.textContent = `@page{size:${W}px ${H}px;margin:0}`;
   D.head.append(pageStyle);
-  slides.forEach(fit);
+  fit(...slides);
   return 1;
 }
 
@@ -377,7 +386,7 @@ export async function print() {
   if (!preparePrint()) return;
   const imgs = all("img", root).map((i) => ((i.loading = "eager"), i.decode().catch(() => {})));
   await Promise.race([Promise.all([D.fonts && D.fonts.ready, ...imgs]), new Promise((r) => setTimeout(r, 5000))]);
-  slides.forEach(fit);
+  fit(...slides);
   window.print();
 }
 
@@ -539,8 +548,8 @@ export function init(el) {
   on(D, "mousemove", () => mode == "present" && idle());
   on(D, "fullscreenchange", onFs);
   on(D, "webkitfullscreenchange", onFs);
-  on(root, "load", () => mode == "present" && fit(slides[idx]), true);
-  on(window, "resize", () => mode == "present" && scale());
+  on(root, "load", () => mode == "present" && refit(), true);
+  on(window, "resize", () => mode == "present" && (scale(), refit()));
   on(window, "beforeprint", () => mode == "present" && preparePrint());
   on(window, "afterprint", endPrint);
   on(window, "hashchange", () => slideHash() && go(slideHash()[1] - 1));

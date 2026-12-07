@@ -63,14 +63,14 @@ Attributes on the root:
 
 | Attribute | Default | Effect |
 |---|---|---|
-| `data-postdeck-size` | `1280x720` | Stage size in CSS pixels. |
+| `data-postdeck-size` | `1280x720` | Stage size in CSS pixels. On an upright screen the stage is as wide as this height and takes the screen's shape, so the slide reflows with larger text. |
 | `data-postdeck-split` | `section`, else `h2` | Tag that starts a slide, for example `h3`. |
 | `data-postdeck-button` | | `none` removes the Present button. On any other element, the button goes inside it. |
 | `data-postdeck-fit` | on | `off` stops shrinking text that overflows the stage. |
 | `data-postdeck-keys` | on | `off` turns off Shift+F. |
 | `data-postdeck-debug` | | Run the validator on load. |
 
-Slides use the blog's fonts and colours. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`. All postdeck CSS is in `@layer postdeck`, so the page's own rules win. While presenting, `<html>` has `data-pd-mode="present"` and the current slide has the class `pd-cur`.
+Slides use the blog's fonts and colours. If nothing around the post has a background, slides get the browser's default, which is dark in dark mode only when the page sets `color-scheme: light dark`. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`. All postdeck CSS is in `@layer postdeck`, so the page's own rules win. While presenting, `<html>` has `data-pd-mode="present"` and the current slide has the class `pd-cur`.
 
 ## Keys
 
