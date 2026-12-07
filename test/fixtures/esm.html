@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>ESM fixture</title>
+<link rel="stylesheet" href="../../dist/postdeck.css">
+<script type="module">
+  import postdeck from "../../dist/postdeck.esm.js";
+  window.esmLoaded = !window.postdeck;
+  postdeck.init();
+  window.postdeck = postdeck;
+</script>
+<article data-postdeck data-postdeck-button="none">
+  <section><h2>One</h2></section>
+  <section><h2>Two</h2></section>
+</article>

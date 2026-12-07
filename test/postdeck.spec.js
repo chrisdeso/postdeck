@@ -412,3 +412,23 @@ test.describe("accessibility", () => {
     expect(await page.evaluate(() => document.activeElement.getAttribute("aria-label"))).toBe("Previous slide");
   });
 });
+
+test.describe("options and builds", () => {
+  test("size, split, button placeholder", async ({ page }) => {
+    await page.goto("/test/fixtures/options.html");
+    await page.waitForFunction(() => document.querySelector(".pd-present"));
+    expect(await page.evaluate(() => document.querySelector(".pd-present").parentElement.hasAttribute("data-postdeck-button"))).toBe(true);
+    await page.getByRole("button", { name: "Present" }).click();
+    await leaveFs(page);
+    expect(await page.evaluate(() => postdeck.slides.map((s) => s.querySelector("h3").textContent))).toEqual(["One", "Two"]);
+    expect(await page.locator(".pd-cur").evaluate((s) => [s.offsetWidth, s.offsetHeight])).toEqual([1600, 900]);
+  });
+
+  test("ESM build has no side effects until init()", async ({ page }) => {
+    await page.goto("/test/fixtures/esm.html");
+    await page.waitForFunction(() => window.esmLoaded);
+    expect(await page.locator(".pd-present").count()).toBe(0);
+    await page.evaluate(() => postdeck.start(1));
+    expect(await page.evaluate(() => [postdeck.presenting, postdeck.index])).toEqual([true, 1]);
+  });
+});

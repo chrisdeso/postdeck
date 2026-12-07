@@ -1,0 +1,30 @@
+# Publishes to npm with trusted publishing (OIDC, no token) and staged publishing.
+# Not active yet: it only runs when started by hand. Before the first use:
+#   1. Publish 0.1.0 by hand with 2FA, then add this workflow as the package's trusted publisher.
+#   2. Create a GitHub environment named "npm" with a required reviewer.
+#   3. Change the trigger to: on: { push: { tags: ["v*"] } }
+name: release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm test
+      - run: npm stage publish
+      - name: SRI hashes
+        run: for f in dist/*.min.js dist/*.min.css; do echo "$f sha384-$(openssl dgst -sha384 -binary "$f" | openssl base64 -A)"; done | tee dist/SRI.txt
+      - run: gh release create "v$(node -p 'require("./package.json").version')" dist/* --notes-file CHANGELOG.md --draft
+        env:
+          GH_TOKEN: ${{ github.token }}
