@@ -593,6 +593,8 @@ test.describe("real-world pages", () => {
 
   test("the h2 split keeps iframes loaded on start and stop", async ({ page }) => {
     await open(page, "/test/fixtures/footnotes.html");
+    // Without Element.moveBefore() (WebKit today) iframes reload; a documented limitation.
+    test.skip(!(await page.evaluate(() => "moveBefore" in Element.prototype)), "no Element.moveBefore()");
     await page.waitForFunction(() => window.loads == 1);
     await page.evaluate(() => postdeck.start(2));
     await expect(page.locator(".pd-cur iframe")).toBeVisible();

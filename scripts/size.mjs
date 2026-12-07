@@ -5,10 +5,12 @@ import { gzipSync } from "node:zlib";
 // Strings are about a third of the minified JS. The JS budget went from 16384 / 7168 to
 // 16700 / 7318 for the plain rgb() colour path, the PD011 warning and the speaker preview size,
 // then to 16800 / 7340 so the toolbar takes --pd-accent from the deck root.
+// Gzip output differs between Node releases (zlib builds): the same 16737 B file is 7326 B on
+// one and 7355 B on another, so the gzip limits leave about 1% for that. Minified bytes are exact.
 // The CSS budget went up after 0.1.0: the stage and toolbar resets that keep page CSS
 // from moving, clipping or restyling them are !important declarations.
 const budget = [
-  ["dist/postdeck.min.js", 16800, 7340],
+  ["dist/postdeck.min.js", 16800, 7420],
   ["dist/postdeck.min.css", 5900, 1900],
   ["dist/postdeck-clip.min.js", 2 * 1024, 1024],
 ];
