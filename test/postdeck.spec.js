@@ -1,0 +1,409 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const mode = (page) => page.evaluate(() => document.documentElement.getAttribute("data-pd-mode"));
+const state = (page) => page.evaluate(() => ({ index: postdeck.index, step: postdeck.step, presenting: postdeck.presenting }));
+const visibleSlides = (page) =>
+  page.evaluate(() => postdeck.slides.filter((s) => getComputedStyle(s).display != "none").length);
+const ready = (page) => page.waitForFunction(() => window.postdeck && document.querySelector(".pd-present"));
+
+// Shift+F asks for full screen. Browsers use the first Esc to leave full screen
+// (postdeck keeps presenting), so tests leave full screen before pressing Esc.
+async function shiftF(page) {
+  await page.keyboard.press("Shift+F");
+  await leaveFs(page);
+}
+const leaveFs = (page) => page.evaluate(() => document.fullscreenElement && document.exitFullscreen());
+
+async function open(page, url) {
+  await page.goto(url);
+  await ready(page);
+}
+
+test.describe("reading view", () => {
+  test("adds a Present button and hides notes and slide-only content", async ({ page }) => {
+    await open(page, "/examples/full.html");
+    const btn = page.getByRole("button", { name: "Present" });
+    await expect(btn).toBeVisible();
+    // the button sits right after the h1
+    expect(await page.evaluate(() => document.querySelector("h1").nextElementSibling.className)).toBe("pd-present");
+    await expect(page.locator("aside.notes").first()).toBeHidden();
+    await expect(page.locator('[data-only="slides"]')).toBeHidden();
+    await expect(page.locator('[data-only="post"]').first()).toBeVisible();
+    expect(await page.locator(".pd-ui").count()).toBe(0);
+  });
+
+  test("single-letter keys do nothing outside present mode", async ({ page }) => {
+    await open(page, "/examples/full.html");
+    for (const k of ["n", "s", "f", "p", "g", "ArrowRight"]) await page.keyboard.press(k);
+    expect(await mode(page)).toBeNull();
+  });
+
+  test("data-postdeck-keys=off disables Shift+F", async ({ page }) => {
+    await page.goto("/examples/minimal.html");
+    await page.evaluate(() => document.querySelector("[data-postdeck]").setAttribute("data-postdeck-keys", "off"));
+    await ready(page);
+    await shiftF(page);
+    expect(await mode(page)).toBeNull();
+  });
+
+  test("falls back to the only <article> and says so", async ({ page }) => {
+    const logs = [];
+    page.on("console", (m) => logs.push(m.text()));
+    await open(page, "/test/fixtures/fallback.html");
+    expect(logs.join("\n")).toContain("using <article>");
+    await shiftF(page);
+    expect(await page.evaluate(() => postdeck.slides.length)).toBe(3);
+  });
+});
+
+test.describe("present mode", () => {
+  test("enter and exit with the button and Esc", async ({ page }) => {
+    await open(page, "/examples/full.html");
+    const events = await page.evaluateHandle(() => {
+      const log = [];
+      for (const n of ["enter", "exit", "change"]) document.addEventListener("postdeck:" + n, (e) => log.push([n, e.detail.index]));
+      return log;
+    });
+    await page.getByRole("button", { name: "Present" }).click();
+    expect(await mode(page)).toBe("present");
+    if (await page.evaluate(() => !!document.fullscreenElement))
+      await expect(page.getByRole("button", { name: "Exit full screen" })).toHaveAttribute("aria-pressed", "true");
+    await leaveFs(page);
+    expect(await visibleSlides(page)).toBe(1);
+    await expect(page.locator("nav")).toBeHidden();
+    await expect(page.locator("footer")).toBeHidden();
+    expect(await page.evaluate(() => document.querySelector("nav").inert)).toBe(true);
+    expect(await page.evaluate(() => document.activeElement.matches("[data-postdeck]"))).toBe(true);
+    await expect(page.locator(".pd-live")).toHaveText("Slide 1 of 7: Every postdeck feature");
+    // the slide fills the viewport along one axis
+    const box = await page.locator(".pd-cur").boundingBox();
+    const vp = page.viewportSize();
+    expect(Math.max(box.width / vp.width, box.height / vp.height)).toBeGreaterThan(0.98);
+
+    await page.keyboard.press("Escape");
+    expect(await mode(page)).toBeNull();
+    await expect(page.locator("nav")).toBeVisible();
+    expect(await page.evaluate(() => document.activeElement.textContent)).toContain("Present");
+    expect(await page.evaluate(() => location.hash)).toBe("");
+    expect(await events.jsonValue()).toEqual([["change", 0], ["enter", 0], ["exit", 0]]);
+  });
+
+  test("restores the article markup on exit", async ({ page }) => {
+    await open(page, "/examples/markdown-style.html");
+    const before = await page.evaluate(() => document.body.innerHTML);
+    await shiftF(page);
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Escape");
+    expect(await page.evaluate(() => document.body.innerHTML.replace(/ class=""/g, ""))).toBe(before);
+  });
+
+  test("starts at the slide nearest the top and returns there", async ({ page }) => {
+    await open(page, "/examples/full.html");
+    await page.evaluate(() => document.querySelectorAll("section")[3].scrollIntoView());
+    await shiftF(page);
+    expect((await state(page)).index).toBe(4);
+    await page.keyboard.press("Home");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Escape");
+    const top = await page.evaluate(() => document.querySelectorAll("article > section")[0].getBoundingClientRect().top);
+    expect(Math.abs(top)).toBeLessThan(5);
+  });
+
+  test("site chrome is hidden in the h2-split example", async ({ page }) => {
+    await open(page, "/examples/markdown-style.html");
+    await shiftF(page);
+    expect(await page.evaluate(() => postdeck.slides.length)).toBe(4);
+    await expect(page.locator(".site-header")).toBeHidden();
+    await expect(page.locator(".site-footer")).toBeHidden();
+    await page.keyboard.press("End");
+    await expect(page.locator(".pd-cur h2")).toHaveText("Measuring the hit rate");
+    await expect(page.locator(".pd-cur pre")).toBeVisible();
+  });
+
+  test("data-only picks content per view", async ({ page }) => {
+    await open(page, "/examples/full.html");
+    await page.goto("/examples/full.html#slide-4");
+    await page.waitForFunction(() => postdeck.presenting);
+    await expect(page.locator('.pd-cur [data-only="slides"]')).toBeVisible();
+    await expect(page.locator('.pd-cur [data-only="post"]')).toBeHidden();
+    // the data-only=post section is not a slide
+    expect(await page.evaluate(() => postdeck.slides.length)).toBe(7);
+  });
+
+  test("long slides are shrunk to fit", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-6");
+    await page.waitForFunction(() => postdeck.presenting);
+    const r = await page.evaluate(() => {
+      const s = document.querySelector(".pd-cur");
+      return { fit: +s.style.getPropertyValue("--pd-fit"), over: s.scrollHeight > s.clientHeight + 1 };
+    });
+    expect(r.fit).toBeGreaterThan(0.5);
+    expect(r.fit).toBeLessThan(1);
+    expect(r.over).toBe(false);
+  });
+});
+
+test.describe("steps", () => {
+  test("reveal in order, hide again going back", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-2");
+    await page.waitForFunction(() => postdeck.presenting);
+    const hidden = () => page.evaluate(() => [...document.querySelectorAll(".pd-cur [data-step]")].map((e) => getComputedStyle(e).visibility == "hidden"));
+    expect(await hidden()).toEqual([true, true, true]);
+    await page.keyboard.press("ArrowRight");
+    expect(await hidden()).toEqual([false, true, true]);
+    await page.keyboard.press("Space");
+    expect(await hidden()).toEqual([false, false, false]);
+    await page.keyboard.press("ArrowRight");
+    expect(await state(page)).toMatchObject({ index: 2, step: 0 });
+    // explicit numbers beat document order
+    await page.keyboard.press("ArrowRight");
+    expect(await page.locator('.pd-cur [data-step="1"]').evaluate((e) => getComputedStyle(e).visibility)).toBe("visible");
+    expect(await page.locator('.pd-cur [data-step="2"]').evaluate((e) => getComputedStyle(e).visibility)).toBe("hidden");
+    // back from step 0 lands on the previous slide's last step
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    expect(await state(page)).toMatchObject({ index: 1, step: 2 });
+    expect(await hidden()).toEqual([false, false, false]);
+  });
+
+  test("hidden steps are hidden from assistive tech", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-2");
+    await page.waitForFunction(() => postdeck.presenting);
+    const snap = await page.locator(".pd-cur").ariaSnapshot();
+    expect(snap).not.toContain("next click");
+  });
+
+  test("class=fragment works as an alias", async ({ page }) => {
+    await page.goto("/test/fixtures/problems.html#slide-3");
+    await page.waitForFunction(() => postdeck.presenting);
+    await expect(page.locator(".pd-cur .fragment")).toHaveCSS("visibility", "hidden");
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator(".pd-cur .fragment")).toHaveCSS("visibility", "visible");
+  });
+});
+
+test.describe("navigation", () => {
+  test("deep link opens windowed at slide N and keeps the hash in sync", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-4");
+    await page.waitForFunction(() => postdeck.presenting);
+    expect((await state(page)).index).toBe(3);
+    expect(await page.evaluate(() => !!document.fullscreenElement)).toBe(false);
+    await page.keyboard.press("PageDown");
+    expect(await page.evaluate(() => location.hash)).toBe("#slide-5");
+    await page.evaluate(() => (location.hash = "#slide-7"));
+    await page.waitForFunction(() => postdeck.index == 6);
+  });
+
+  test("keyboard: arrows, Home, End, notes, grid, Esc order", async ({ page }) => {
+    await open(page, "/examples/full.html");
+    await shiftF(page);
+    await page.keyboard.press("End");
+    expect((await state(page)).index).toBe(6);
+    await page.keyboard.press("Home");
+    expect((await state(page)).index).toBe(0);
+    await page.keyboard.press("n");
+    await expect(page.locator(".pd-notes")).toContainText("Notes on the title slide");
+    await expect(page.getByRole("button", { name: "Speaker notes" })).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("ArrowDown");
+    await expect(page.locator(".pd-notes")).toContainText("Each click shows the next step");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".pd-notes")).toBeHidden();
+    expect(await mode(page)).toBe("present");
+    await page.keyboard.press("g");
+    expect(await visibleSlides(page)).toBe(7);
+    await page.keyboard.press("Escape");
+    expect(await visibleSlides(page)).toBe(1);
+    await page.keyboard.press("Escape");
+    expect(await mode(page)).toBeNull();
+  });
+
+  test("Esc inside a form field leaves the field, not the deck", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-5");
+    await page.waitForFunction(() => postdeck.presenting);
+    await page.locator('input[type="range"]').focus();
+    await page.keyboard.press("ArrowRight");
+    expect((await state(page)).index).toBe(4);
+    await page.keyboard.press("Escape");
+    expect(await mode(page)).toBe("present");
+    await page.keyboard.press("ArrowRight");
+    expect((await state(page)).index).toBe(5);
+  });
+
+  test("click advances, except on interactive content", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-5");
+    await page.waitForFunction(() => postdeck.presenting);
+    await page.locator(".pd-cur figure").click();
+    expect((await state(page)).index).toBe(4);
+    await page.locator(".pd-cur h2").click();
+    expect((await state(page)).index).toBe(5);
+  });
+
+  test("toolbar buttons", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-4");
+    await page.waitForFunction(() => postdeck.presenting);
+    await page.getByRole("button", { name: "Next slide" }).click();
+    expect((await state(page)).index).toBe(4);
+    await page.getByRole("button", { name: "Previous slide" }).click();
+    expect((await state(page)).index).toBe(3);
+    await expect(page.locator(".pd-count")).toHaveText("4 / 7");
+    await page.getByRole("button", { name: "Exit presentation" }).click();
+    expect(await mode(page)).toBeNull();
+  });
+
+  test("swipe and tap zones", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-4");
+    await page.waitForFunction(() => postdeck.presenting);
+    const swipe = (dx) =>
+      page.evaluate((dx) => {
+        const o = { pointerType: "touch", isPrimary: true, bubbles: true, clientY: 300 };
+        const t = document.querySelector(".pd-cur h2");
+        t.dispatchEvent(new PointerEvent("pointerdown", { ...o, clientX: 400 }));
+        t.dispatchEvent(new PointerEvent("pointerup", { ...o, clientX: 400 + dx }));
+      }, dx);
+    await swipe(-120);
+    expect((await state(page)).index).toBe(4);
+    await swipe(120);
+    expect((await state(page)).index).toBe(3);
+    await page.evaluate(() => {
+      const t = document.querySelector(".pd-cur h2");
+      t.dispatchEvent(new PointerEvent("pointerdown", { pointerType: "touch", isPrimary: true, bubbles: true, clientX: 5, clientY: 300 }));
+      t.dispatchEvent(new PointerEvent("pointerup", { pointerType: "touch", isPrimary: true, bubbles: true, clientX: 5, clientY: 300 }));
+      t.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 5, clientY: 300 }));
+    });
+    expect((await state(page)).index).toBe(2);
+  });
+});
+
+test.describe("speaker window", () => {
+  test("shows notes, timer and next slide, and drives the deck", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-2");
+    await page.waitForFunction(() => postdeck.presenting);
+    const [pop] = await Promise.all([page.waitForEvent("popup"), page.keyboard.press("s")]);
+    await expect(pop.locator("#pd-sn")).toContainText("Each click shows the next step");
+    await expect(pop.locator("#pd-nt")).toHaveText("Next: Explicit order");
+    await expect(pop.locator("#pd-nx h2")).toHaveText("Explicit order");
+    await expect(pop.locator("#pd-t")).toHaveText(/^\d+:\d\d$/);
+    await pop.locator("#pd-n").click();
+    await pop.locator("#pd-n").click();
+    await pop.locator("#pd-n").click();
+    expect((await state(page)).index).toBe(2);
+    await expect(pop.locator("#pd-pos")).toContainText("Slide 3 of 7");
+    await pop.keyboard.press("ArrowLeft");
+    expect((await state(page)).index).toBe(1);
+  });
+});
+
+test.describe("print", () => {
+  test("one slide per page, steps shown, notes hidden, then restored", async ({ page, browserName }) => {
+    await page.addInitScript(() => (window.print = () => (window.printed = (window.printed || 0) + 1)));
+    await open(page, "/examples/full.html");
+    await shiftF(page);
+    await page.keyboard.press("p");
+    await page.waitForFunction(() => window.printed == 1);
+    expect(await mode(page)).toBe("print");
+    await page.emulateMedia({ media: "print" });
+    const boxes = await page.evaluate(() => postdeck.slides.map((s) => [s.offsetWidth, s.offsetHeight]));
+    expect(boxes).toHaveLength(7);
+    for (const b of boxes) expect(b).toEqual([1280, 720]);
+    expect(await page.locator("[data-step]").evaluateAll((els) => els.every((e) => getComputedStyle(e).visibility == "visible"))).toBe(true);
+    await expect(page.locator("aside.notes").first()).toBeHidden();
+    await expect(page.locator(".pd-bar")).toBeHidden();
+    if (browserName == "chromium") {
+      const pdf = (await page.pdf({ preferCSSPageSize: true })).toString("latin1");
+      expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(7);
+    }
+    await page.emulateMedia({ media: "screen" });
+    await page.evaluate(() => dispatchEvent(new Event("afterprint")));
+    expect(await mode(page)).toBe("present");
+  });
+
+  test("?print opens the print dialog after load", async ({ page }) => {
+    await page.addInitScript(() => (window.print = () => (window.printed = 1)));
+    await page.goto("/examples/markdown-style.html?print");
+    await page.waitForFunction(() => window.printed == 1);
+    expect(await page.evaluate(() => postdeck.slides.length)).toBe(4);
+    await page.evaluate(() => dispatchEvent(new Event("afterprint")));
+    expect(await mode(page)).toBeNull();
+    expect(await page.locator("section").count()).toBe(0);
+  });
+});
+
+test.describe("validator", () => {
+  test("reports each problem with a code and a fix", async ({ page }) => {
+    const logs = [];
+    page.on("console", (m) => logs.push(m.text()));
+    await page.goto("/test/fixtures/problems.html?postdeck=validate");
+    await page.waitForFunction(() => window.postdeck);
+    const list = await page.evaluate(() => postdeck.validate().map((p) => ({ code: p.code, level: p.level, fix: p.fix, el: !!p.element })));
+    const codes = [...new Set(list.map((p) => p.code))].sort();
+    expect(codes).toEqual(["PD003", "PD004", "PD005", "PD006", "PD007", "PD008", "PD009", "PD010"]);
+    for (const p of list) expect(p.fix.length).toBeGreaterThan(10);
+    expect(logs.some((l) => /postdeck PD003: .*\nFix: /s.test(l))).toBe(true);
+    // validating did not change the page
+    expect(await mode(page)).toBeNull();
+    expect(await page.locator(".pd-slide").count()).toBe(0);
+  });
+
+  test("root without slides", async ({ page }) => {
+    await page.goto("/test/fixtures/no-slides.html");
+    await page.waitForFunction(() => window.postdeck);
+    expect(await page.evaluate(() => postdeck.validate().map((p) => p.code))).toEqual(["PD002"]);
+    expect(await page.locator(".pd-present").count()).toBe(0);
+  });
+
+  test("clean example has no problems", async ({ page }) => {
+    await open(page, "/examples/minimal.html");
+    expect(await page.evaluate(() => postdeck.validate())).toEqual([]);
+  });
+});
+
+test.describe("clip plugin", () => {
+  test("A sends postdeck:play to the last revealed clip", async ({ page }) => {
+    await page.goto("/examples/birdclef.html#slide-3");
+    await page.waitForFunction(() => postdeck.presenting);
+    const target = () =>
+      page.evaluate(
+        () =>
+          new Promise((r) => {
+            document.addEventListener("postdeck:play", (e) => r([e.target.className, e.defaultPrevented]), { once: true });
+            document.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
+          })
+      );
+    // before the step, no clip is revealed, so the slide gets the event
+    expect((await target())[0]).toContain("pd-slide");
+    await page.keyboard.press("ArrowRight");
+    const [cls] = await target();
+    expect(cls).toContain("pd-clip");
+  });
+
+  test("missing audio keeps the image and adds the note", async ({ page }) => {
+    await open(page, "/examples/birdclef.html");
+    await expect(page.locator("figure.pd-clip-missing figcaption")).toContainText("Audio plays in the live talk only.");
+    await expect(page.locator("figure.pd-clip").first().getByRole("button", { name: "Play clip" })).toBeVisible();
+  });
+});
+
+test.describe("accessibility", () => {
+  const scan = (page) =>
+    new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+
+  for (const ex of ["minimal", "markdown-style", "full", "birdclef"]) {
+    test(`${ex}: no axe violations in reading and present mode`, async ({ page }) => {
+      await open(page, `/examples/${ex}.html`);
+      expect((await scan(page)).violations.map((v) => v.id)).toEqual([]);
+      await shiftF(page);
+      await page.keyboard.press("ArrowRight");
+      expect((await scan(page)).violations.map((v) => v.id)).toEqual([]);
+    });
+  }
+
+  test("slides are labelled groups and the toolbar is reachable", async ({ page }) => {
+    await open(page, "/examples/minimal.html");
+    await shiftF(page);
+    await expect(page.locator(".pd-cur")).toHaveAttribute("aria-roledescription", "slide");
+    await expect(page.locator(".pd-cur")).toHaveAttribute("aria-label", "1 of 3");
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => document.activeElement.getAttribute("aria-label"))).toBe("Previous slide");
+  });
+});

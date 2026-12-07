@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every postdeck feature</title>
+<link rel="stylesheet" href="../dist/postdeck.css">
+<script defer src="../dist/postdeck.js"></script>
+<style>
+  body { margin: 0; font: 18px/1.6 system-ui, sans-serif; color: #1d1d1d; background: #fff; }
+  nav, footer { padding: 12px 24px; border-bottom: 1px solid #ddd; }
+  footer { border: 0; border-top: 1px solid #ddd; color: #555; }
+  article { max-width: 720px; margin: 0 auto; padding: 24px; }
+  figure { margin: 1em 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+  /* Theme tokens: one accent colour for the progress bar and focus rings. */
+  :root { --pd-accent: #0b6e4f; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e8; background: #161616; }
+    nav, footer { border-color: #333; } footer { color: #aaa; }
+    :root { --pd-accent: #5fd0a8; }
+  }
+</style>
+
+<nav><a href="#">Home</a> · <a href="#">Archive</a></nav>
+
+<article data-postdeck>
+  <h1>Every postdeck feature</h1>
+  <p>This page reads as a normal article. Press the Present button or Shift+F to see it as slides.</p>
+  <p data-only="post">This paragraph is only in the article. The title slide shows the heading and the line above.</p>
+  <aside class="notes">Notes on the title slide. Press S for the speaker window.</aside>
+
+  <section>
+    <h2>Steps</h2>
+    <ul>
+      <li>Shown with the slide</li>
+      <li data-step>Bare <code>data-step</code>: next click</li>
+      <li data-step>Bare <code>data-step</code>: the click after</li>
+    </ul>
+    <p data-step="2">This paragraph has <code>data-step="2"</code>, so it appears with the second item.</p>
+    <aside class="notes">Each click shows the next step. Left arrow hides it again.</aside>
+  </section>
+
+  <section>
+    <h2>Explicit order</h2>
+    <div class="two">
+      <p data-step="2">Right column second</p>
+      <p data-step="1">Left column first</p>
+    </div>
+    <aside class="notes">data-step="1" shows before data-step="2", whatever the document order.</aside>
+  </section>
+
+  <section>
+    <h2>Different text per view</h2>
+    <p data-only="slides">On the slide: three short lines.</p>
+    <p data-only="post">In the article: a longer paragraph that explains the same point in full sentences, with the detail a reader needs and a listener does not.</p>
+    <aside class="notes">data-only="slides" and data-only="post" pick the view.</aside>
+  </section>
+
+  <section>
+    <h2>Interactive content</h2>
+    <p>Clicks on the slide background go to the next slide. Clicks inside this box do not.</p>
+    <figure data-noadvance>
+      <label>Volume <input type="range" min="0" max="10" value="5"></label>
+      <p>Esc leaves the slider, then the arrow keys move slides again.</p>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Long slide</h2>
+    <p>When content is taller than the stage, postdeck shrinks the text to fit and warns in the console.</p>
+    <ol>
+      <li>One</li><li>Two</li><li>Three</li><li>Four</li><li>Five</li>
+      <li>Six</li><li>Seven</li><li>Eight</li><li>Nine</li><li>Ten</li>
+      <li>Eleven</li><li>Twelve</li><li>Thirteen</li>
+    </ol>
+  </section>
+
+  <section data-only="post">
+    <h2>Appendix</h2>
+    <p>A section with data-only="post" is not a slide.</p>
+  </section>
+
+  <section>
+    <h2>Keys</h2>
+    <p>Arrows, Space and Page keys move. Home and End jump. F is full screen, N shows notes, S opens the speaker window, G shows all slides, P prints, Esc exits.</p>
+    <p>Link to this slide: <a href="#slide-7">#slide-7</a>.</p>
+  </section>
+</article>
+
+<footer>Example footer</footer>

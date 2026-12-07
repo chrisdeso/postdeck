@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening to the Pantanal (postdeck example)</title>
+<link rel="stylesheet" href="../dist/postdeck.css">
+<link rel="stylesheet" href="../dist/postdeck-clip.css">
+<script defer src="../dist/postdeck.js"></script>
+<script defer src="../dist/postdeck-clip.js"></script>
+<style>
+  body { margin: 0; font: 18px/1.6 system-ui, sans-serif; color: #1c1c1a; background: #fbfbfa; }
+  article { max-width: 720px; margin: 0 auto; padding: 24px; }
+  .credit { font-size: .75em; color: #5d5d58; }
+  figure { margin: 1em 0; }
+  figcaption { font-size: .85em; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e9e8e4; background: #151514; }
+    .credit { color: #a9a8a2; }
+  }
+</style>
+
+<!-- A few slides ported from the BirdCLEF+ 2026 write-up. The clip plugin turns
+     figure.pd-clip into a player; in present mode, A plays or pauses it. -->
+<article data-postdeck>
+  <h1>Listening to the Pantanal</h1>
+  <p>Can a model trained on clean recordings find animals in noisy field audio?</p>
+  <figure class="pd-clip" data-audio="assets/pauraque_br.mp3">
+    <img src="assets/pauraque_br_mel.png" alt="Spectrogram of a Pauraque call: two swooping whistles">
+    <figcaption>A Pauraque (a nightjar) calling. <span class="credit">XC674622, Felipe Arantes, CC BY-NC-SA</span></figcaption>
+  </figure>
+  <aside class="notes">
+    <p>The question: can a model trained on clean recordings find animals in noisy field audio?</p>
+    <p>Press A to play the Pauraque. It shows up again later.</p>
+  </aside>
+
+  <section>
+    <h2>Naming the species in a 5-second window</h2>
+    <ul>
+      <li>Recorders in the Pantanal capture far more audio than experts can label</li>
+      <li data-step><b>Task:</b> 5 s of audio in, yes or no for each of 206 species out</li>
+      <li data-step><b>Multi-label:</b> several species call at once</li>
+      <li data-step>Trained on <b>clean clips</b>, scored on <b>noisy field audio</b></li>
+    </ul>
+    <p data-only="post">This was my final project for CS 4347 at Texas State, based on the BirdCLEF+ 2026 Kaggle competition. Researchers leave recorders running for months, and nobody has time to listen to all of it.</p>
+    <aside class="notes">
+      <p>The recorders collect more audio than people can label.</p>
+      <p>For each 5-second window: which species are calling?</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>Turning sound into numbers</h2>
+    <p>A mic measures air pressure 32,000 times a second. One 5 s window is 160,000 numbers.</p>
+    <figure><img src="assets/primer_wave.png" alt="Waveform of the Pauraque clip"></figure>
+    <div data-step>
+      <p>Slice it, measure the energy at each pitch, use a log scale and mel bands:</p>
+      <figure class="pd-clip" data-audio="assets/pauraque_br.mp3">
+        <img src="assets/pauraque_br_mel.png" alt="Log-mel spectrogram of the Pauraque clip">
+      </figure>
+    </div>
+    <aside class="notes">
+      <p>After the click, press A to play the clip.</p>
+      <p>The swoop you hear is the curve you see.</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>Missing audio</h2>
+    <p>When a clip's file is not available, the image stays and the caption says why.</p>
+    <figure class="pd-clip" data-audio="assets/field_busy.mp3" data-missing="(Audio plays in the live talk only.)">
+      <img src="assets/pauraque_br_mel.png" alt="Spectrogram standing in for a field recording">
+      <figcaption>Field window, site S22.</figcaption>
+    </figure>
+  </section>
+</article>

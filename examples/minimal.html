@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal postdeck example</title>
+<link rel="stylesheet" href="../dist/postdeck.css">
+<script defer src="../dist/postdeck.js"></script>
+
+<article data-postdeck>
+  <h1>Minimal example</h1>
+  <p>The heading and this paragraph form the title slide.</p>
+
+  <section>
+    <h2>First slide</h2>
+    <p>Each direct-child section of the article is a slide.</p>
+  </section>
+
+  <section>
+    <h2>Second slide</h2>
+    <ul>
+      <li>Shown with the slide</li>
+      <li data-step>Shown on the next click</li>
+    </ul>
+    <aside class="notes">Speaker notes stay out of the article and the slide.</aside>
+  </section>
+</article>

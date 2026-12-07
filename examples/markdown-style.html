@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes on caching | Example blog</title>
+<link rel="stylesheet" href="../dist/postdeck.css">
+<script defer src="../dist/postdeck.js"></script>
+<style>
+  body { margin: 0; font: 17px/1.6 Georgia, serif; color: #222; background: #fafafa; }
+  .site-header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ddd; padding: 12px 20px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 20px; }
+  .site-footer { padding: 40px 20px; color: #666; text-align: center; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e6; background: #1b1b1b; }
+    .site-header { background: #111; border-color: #333; }
+    .site-footer { color: #aaa; }
+  }
+</style>
+
+<!-- The post body below is what a Markdown renderer produces: no <section> tags.
+     postdeck splits it into slides at each <h2>. -->
+<header class="site-header"><a href="#">Example blog</a></header>
+<main class="wrap">
+  <article>
+    <h1>Notes on caching</h1>
+    <p>A short post written in Markdown. Nothing in it was added for slides.</p>
+    <h2>Why cache</h2>
+    <p>Reading from memory takes nanoseconds. Reading from a remote database takes milliseconds.</p>
+    <ul>
+      <li>Fewer round trips</li>
+      <li>Less load on the database</li>
+    </ul>
+    <h2>When to invalidate</h2>
+    <p>Invalidate on write when you can. Use a short expiry time when you can't.</p>
+    <p>Stale data is worse than slow data for prices and permissions.</p>
+    <h2>Measuring the hit rate</h2>
+    <p>Count hits and misses per key prefix, then look at the misses first.</p>
+    <pre><code>hit_rate = hits / (hits + misses)</code></pre>
+  </article>
+</main>
+<footer class="site-footer">Example blog footer</footer>
