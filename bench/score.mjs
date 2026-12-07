@@ -31,7 +31,7 @@ const htmlText = (h) => h.split("<body>")[1].replace(/<(script|style|aside)[\s\S
 const SOURCE = { T1: mdText(input("post.md")), T2: mdText(input("post.md")), T3: htmlText(input("existing-deck.html")), T6: htmlText(input("clip-deck.html")) };
 
 /* ---------- static checks: APIs from other libraries, unknown attributes, names the model used ---------- */
-const DOCUMENTED = new Set(["data-postdeck", "data-postdeck-size", "data-postdeck-split", "data-postdeck-button", "data-postdeck-fit", "data-postdeck-keys", "data-postdeck-debug",
+const DOCUMENTED = new Set(["data-postdeck", "data-postdeck-size", "data-postdeck-split", "data-postdeck-button", "data-postdeck-fit", "data-postdeck-keys", "data-postdeck-debug", "data-postdeck-notes",
   "data-step", "data-only", "data-noadvance", "data-play", "data-audio", "data-missing", "data-fragment-index"]);
 function staticChecks(page) {
   const html = page.replace(/<!--[\s\S]*?-->/g, "");

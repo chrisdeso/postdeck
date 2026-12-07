@@ -413,6 +413,8 @@ function updateSpeaker() {
   const c = nx && nx.cloneNode(true);
   if (c) {
     c.classList.remove("pd-cur");
+    // A slide at the deck's stage size, zoomed to the 384 px wide preview box.
+    c.style.cssText += `--pd-w:${W}px;--pd-h:${H}px;zoom:${384 / W}`;
     unhide(c);
     all("iframe,video,audio,script", c).forEach((e) => e.remove());
     [c, ...all("[id]", c)].forEach((e) => e.removeAttribute("id"));

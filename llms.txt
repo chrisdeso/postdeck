@@ -35,14 +35,14 @@
 - data-only="slides": slides only.
 - data-noadvance: clicks inside do not advance. Use on interactive figures.
 - data-play: A sends a cancelable postdeck:play event to the last revealed element with data-play on the slide, else to the last revealed audio/video. Then postdeck plays or pauses the target's audio/video (the target, or the last one inside it), unless a listener called preventDefault() or already played or paused it.
-- On the root: data-postdeck-size="1600x900" (default 1280x720), data-postdeck-split="h3", data-postdeck-button="none", data-postdeck-fit="off" (no shrink-to-fit), data-postdeck-keys="off" (no Shift+F), data-postdeck-debug (validate on load).
+- On the root: data-postdeck-size="1600x900" (default 1280x720), data-postdeck-split="h3", data-postdeck-button="none", data-postdeck-fit="off" (no shrink-to-fit), data-postdeck-keys="off" (no Shift+F), data-postdeck-debug (validate on load), data-postdeck-notes="post" (notes also in the post).
 - data-postdeck-button on another element: the Present button goes inside it.
 
 ### Slide length
 Keep each slide to about 40 visible words. Mark long paragraphs data-only="post" and put what the speaker says in notes.
 
 ### Theming
-CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-accent, --pd-font, --pd-font-size (default 26px), --pd-pad. Slides inherit the page's fonts and colours. Content that does not fit is zoomed down to half size. All rules are in @layer postdeck; the stage and toolbar rules are !important. Present-mode selectors: html[data-pd-mode="present"] and .pd-cur (current slide). A section's own background is overridden; set --pd-bg on it instead.
+CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-accent, --pd-font, --pd-font-size (default 26px), --pd-pad. Slides inherit the page's fonts and colours. Content that does not fit is zoomed down to half size. All rules are in @layer postdeck; the stage and toolbar rules are !important. Present-mode selectors: html[data-pd-mode="present"] and .pd-cur (current slide). A section's own background is overridden; set --pd-bg on it.
 
 ### Not supported
 - No Reveal.initialize or other setup call. No .reveal or .slides wrappers.
@@ -51,7 +51,7 @@ CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-acc
 
 ### Limits
 - A comments or related <section> inside an h2 post switches it to section mode (PD011): mark it data-only="post".
-- Browsers without moveBefore() reload iframes and restart media in an h2 post. Use <section> slides for embeds.
+- Browsers without moveBefore() reload iframes and media in an h2 post. Use <section> slides for embeds.
 
 ### Presenting
 Present button or Shift+F (outside form fields; data-postdeck-keys="off" turns it off) starts at the slide nearest the top of the window. Keys while presenting: Right, Down, Space, PageDown next; Left, Up, PageUp back; Home, End; F full screen; N notes; S speaker window; G or O grid; P print; A play; Esc close, then exit. Click advances. Touch: swipe, or tap the left third to go back. post.html#slide-3 opens slide 3. P or post.html?print prints one slide per page with all steps shown.

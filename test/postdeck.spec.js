@@ -364,6 +364,31 @@ test.describe("speaker window", () => {
   });
 });
 
+test.describe("speaker preview", () => {
+  test("the next-slide preview uses the deck's stage size and fits its box", async ({ page }) => {
+    await page.goto("/test/fixtures/options.html#slide-1");
+    await page.waitForFunction(() => postdeck.presenting);
+    const [pop] = await Promise.all([page.waitForEvent("popup"), page.keyboard.press("s")]);
+    await expect(pop.locator("#pd-nx h3")).toHaveText("Two");
+    const r = await pop.locator("#pd-nx > .pd-slide").evaluate((s) => {
+      const b = s.getBoundingClientRect(), box = s.parentNode.getBoundingClientRect();
+      return { w: Math.round(b.width), h: Math.round(b.height), inside: b.right <= box.right + 1 && b.bottom <= box.bottom + 1, css: getComputedStyle(s).width };
+    });
+    expect(r).toEqual({ w: 384, h: 216, inside: true, css: "1600px" });
+  });
+});
+
+test.describe("notes in the post", () => {
+  test('data-postdeck-notes="post" shows notes in the post and hides them on the slide', async ({ page }) => {
+    await open(page, "/test/fixtures/notes-post.html");
+    await expect(page.locator("aside.notes").first()).toBeVisible();
+    await page.evaluate(() => postdeck.start(1));
+    await expect(page.locator(".pd-cur aside.notes")).toBeHidden();
+    await page.evaluate(() => postdeck.stop());
+    await expect(page.locator("aside.notes").first()).toBeVisible();
+  });
+});
+
 test.describe("print", () => {
   test("one slide per page, steps shown, notes hidden, then restored", async ({ page, browserName }) => {
     await page.addInitScript(() => (window.print = () => (window.printed = (window.printed || 0) + 1)));

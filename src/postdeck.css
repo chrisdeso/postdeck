@@ -4,8 +4,10 @@
    Theme with: --pd-bg --pd-fg --pd-stage --pd-accent --pd-font --pd-font-size --pd-pad */
 @layer postdeck {
   /* Reading view: only the Present button, hidden notes and slide-only content.
-     [data-postdeck] keeps notes hidden if the script does not load. */
-  :is(.pd-root, [data-postdeck]) aside.notes,
+     [data-postdeck] keeps notes hidden if the script does not load.
+     data-postdeck-notes="post" on the root shows the notes in the post, never on a slide. */
+  :is(.pd-root, [data-postdeck]):not([data-postdeck-notes="post"]) aside.notes,
+  [data-pd-mode] .pd-root aside.notes,
   html:not([data-pd-mode]) :is(.pd-root, [data-postdeck]) [data-only="slides"],
   [data-pd-mode] .pd-root [data-only="post"],
   [data-pd-mode] .pd-present,
@@ -141,5 +143,4 @@
   .pd-sp-bar { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
   #pd-t { margin-left: auto; font-size: 28px; font-variant-numeric: tabular-nums; }
   #pd-nx { width: 384px; height: 216px; overflow: hidden; outline: 1px solid; }
-  #pd-nx > * { zoom: .3; }
 }
