@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../dist/postdeck.css">
 <script defer src="../dist/postdeck.js"></script>
 <style>
+  :root { color-scheme: light dark; }
   body { margin: 0; font: 17px/1.6 Georgia, serif; color: #222; background: #fafafa; }
   .site-header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ddd; padding: 12px 20px; }
   .wrap { max-width: 680px; margin: 0 auto; padding: 20px; }
@@ -23,14 +24,14 @@
 <main class="wrap">
   <article>
     <h1>Notes on caching</h1>
-    <p>A short post written in Markdown. Nothing in it was added for slides.</p>
-    <h2>Why cache</h2>
+    <p>Last month I put a cache in front of the pricing service at work. These are the notes I wanted before I started.</p>
+    <h2>The cost of a round trip</h2>
     <p>Reading from memory takes nanoseconds. Reading from a remote database takes milliseconds.</p>
     <ul>
       <li>Fewer round trips</li>
       <li>Less load on the database</li>
     </ul>
-    <h2>When to invalidate</h2>
+    <h2>Invalidation</h2>
     <p>Invalidate on write when you can. Use a short expiry time when you can't.</p>
     <p>Stale data is worse than slow data for prices and permissions.</p>
     <h2>Measuring the hit rate</h2>
@@ -38,4 +39,4 @@
     <pre><code>hit_rate = hits / (hits + misses)</code></pre>
   </article>
 </main>
-<footer class="site-footer">Example blog footer</footer>
+<footer class="site-footer">Example blog, 2026</footer>

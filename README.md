@@ -1,8 +1,10 @@
 # postdeck
 
-postdeck shows a blog post as a 16:9 slideshow, from the same page and the same HTML.
+Present a blog post as slides, from the same page and the same HTML.
 
-Readers see an ordinary article. A Present button (or Shift+F) shows the post one slide at a time, with step reveals, speaker notes, a speaker window, links to single slides and printing to PDF. Without the script, the page is still the article.
+Readers see the post as usual. The Present button, or Shift+F, shows it one 16:9 slide at a time, with step reveals, speaker notes and print to PDF. If the script fails to load, the page is still the post.
+
+Live pages, made with the code postdeck was extracted from: the [BirdCLEF post](https://chrisdeso.com/blog/2026/12/listening-to-the-pantanal/) and the [rtpscope talk](https://chrisdeso.com/rtpscope/talk/).
 
 ## Install
 
@@ -11,14 +13,16 @@ Readers see an ordinary article. A Present button (or Shift+F) shows the post on
 <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
 ```
 
-Or `npm install postdeck`, then `import postdeck from "postdeck"`, `import "postdeck/css"` and call `postdeck.init()`.
+With a bundler: `npm install postdeck`, then `import postdeck from "postdeck"`, `import "postdeck/css"` and call `postdeck.init()`.
+
+About 15 KB of minified JavaScript (6.5 KB gzip) and 5 KB of CSS. No dependencies.
 
 ## Example
 
 ```html
 <article data-postdeck>
   <h1>Notes on caching</h1>
-  <p>The heading and this paragraph form the title slide.</p>
+  <p>The heading and this paragraph make the title slide.</p>
 
   <section>
     <h2>Why cache</h2>
@@ -26,46 +30,47 @@ Or `npm install postdeck`, then `import postdeck from "postdeck"`, `import "post
       <li>Fewer round trips</li>
       <li data-step>Less load on the database</li>
     </ul>
-    <aside class="notes">Mention the hit rate from last week.</aside>
+    <aside class="notes">Mention last week's hit rate.</aside>
+  </section>
+
+  <section>
+    <h2>When to invalidate</h2>
+    <p>Invalidate on write, or set a short expiry.</p>
   </section>
 </article>
 ```
 
-A post rendered from Markdown has no `<section>` tags. In that case postdeck starts a new slide at each `<h2>`, so adding the two tags above is enough. See [examples/](examples/).
+Posts rendered from Markdown have no `<section>` tags. postdeck then starts a slide at each `<h2>`, so `data-postdeck` may be the only change you need. More in [examples/](examples/).
 
 ## Markup
 
 | Markup | Effect |
 |---|---|
-| `data-postdeck` | Marks the root. Without it, the page's only `<article>` is used, else `<main>`. |
-| `<section>` (direct child of the root) | One slide. With no sections, each `<h2>` starts a slide. |
+| `data-postdeck` | The element that holds the post. Without it, postdeck uses the page's only `<article>`, else `<main>`. |
+| `<section>`, direct child of the root | One slide. With no sections, each `<h2>` starts a slide. |
 | Content before the first slide | The title slide. |
-| `data-step`, `data-step="2"` | Hidden until a click. Bare steps follow document order; numbers set the order. |
-| `<aside class="notes">` | Speaker notes. Hidden in the article and on the slide. |
-| `data-only="post"` / `data-only="slides"` | Shown in one view only. A `data-only="post"` section is not a slide. |
-| `data-noadvance` | Clicks inside do not advance. |
-| `data-play` | Receives the `postdeck:play` event when A is pressed. |
-| `data-postdeck-button` on another element | The Present button goes inside it. |
-| `#slide-3` in the URL | Opens the post presenting slide 3. |
-| `?print` in the URL | Opens the print dialog with one slide per page. |
-| `?postdeck=validate` in the URL | Logs a markup report to the console. |
+| `data-step` | Hidden until the next click. `data-step="2"` sets the order; equal numbers appear together. |
+| `<aside class="notes">` | Speaker notes. Hidden in the post and on the slide. |
+| `data-only="post"`, `data-only="slides"` | Shown in one view only. A `data-only="post"` section is not a slide. |
+| `data-noadvance` | Clicks inside do not advance. Links, buttons and form fields already work this way. |
+| `data-play` | The A key sends it a `postdeck:play` event. |
 
-`class="fragment"` and `data-fragment-index` from reveal.js work as aliases for `data-step`.
+reveal.js's `class="fragment"` and `data-fragment-index` work as aliases for `data-step`.
 
 ## Options
 
-Set these on the root element.
+Attributes on the root:
 
 | Attribute | Default | Effect |
 |---|---|---|
 | `data-postdeck-size` | `1280x720` | Stage size in CSS pixels. |
 | `data-postdeck-split` | `section`, else `h2` | Tag that starts a slide, for example `h3`. |
-| `data-postdeck-button` | | `none` hides the Present button. |
-| `data-postdeck-fit` | on | `off` stops shrinking text that does not fit the stage. |
+| `data-postdeck-button` | | `none` removes the Present button. On any other element, the button goes inside it. |
+| `data-postdeck-fit` | on | `off` stops shrinking text that overflows the stage. |
 | `data-postdeck-keys` | on | `off` turns off Shift+F. |
-| `data-postdeck-debug` | | Runs the validator on load. |
+| `data-postdeck-debug` | | Run the validator on load. |
 
-Theme with CSS custom properties: `--pd-bg`, `--pd-fg`, `--pd-stage`, `--pd-accent`, `--pd-font`, `--pd-font-size` (26px), `--pd-pad`. Slides inherit the blog's fonts and colours. All postdeck CSS sits in `@layer postdeck`, so the page's own rules take precedence. For present-mode styles, use `html[data-pd-mode="present"]`; the current slide has the class `pd-cur`.
+Slides use the blog's fonts and colours. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`. All postdeck CSS is in `@layer postdeck`, so the page's own rules win. While presenting, `<html>` has `data-pd-mode="present"` and the current slide has the class `pd-cur`.
 
 ## Keys
 
@@ -76,64 +81,57 @@ Theme with CSS custom properties: `--pd-bg`, `--pd-fg`, `--pd-stage`, `--pd-acce
 | Left, Up, Page Up | Previous step or slide |
 | Home, End | First or last slide |
 | F | Full screen |
-| N | Notes overlay |
-| S | Speaker window with notes, timer and the next slide |
-| G or O | Overview of all slides |
+| N | Notes under the slide |
+| S | Speaker window with notes, a timer and the next slide |
+| G or O | All slides as a grid |
 | P | Print, one slide per page |
 | A | Play or pause media on the slide |
-| Esc | Close the overlay, then stop presenting |
+| Esc | Close the grid or notes, then stop presenting |
 
-Letter keys only work while presenting. On touch screens, swipe, or tap the left third of the screen to go back.
+Letter keys work only while presenting. A click on the slide advances. On touch screens, swipe, or tap the left third to go back.
+
+URLs: `post.html#slide-3` opens at slide 3, `?print` opens the print dialog, and `?postdeck=validate` logs a markup report.
 
 ## JavaScript
 
-`window.postdeck` (or the ESM default export) has `start(i)`, `stop()`, `next()`, `prev()`, `go(i, step)`, `print()`, `validate()`, `init(root)`, and the read-only `version`, `index`, `step`, `presenting` and `slides`. Indexes start at 0.
+The script sets `window.postdeck`; the npm module exports the same object. It has `start(i)`, `stop()`, `next()`, `prev()`, `go(i, step)`, `print()`, `validate()` and `init(root)`, and read-only `version`, `index`, `step`, `presenting` and `slides`. Indexes start at 0.
 
-Events bubble from the root: `postdeck:enter`, `postdeck:exit` and `postdeck:change` (`detail: {index, step, slide}`). `postdeck:play` is sent to the element chosen by the A key; call `preventDefault()` to handle it yourself.
+The root fires `postdeck:enter`, `postdeck:exit` and `postdeck:change` (`detail: {index, step, slide}`). They bubble.
 
-`postdeck.validate()` returns a list of `{code, level, message, fix, element}` and logs each one with a `Fix:` line. The codes are listed in [llms.txt](llms.txt).
+`validate()` returns `[{code, level, message, fix, element}]` and logs each problem with a `Fix:` line. The codes are in [llms.txt](llms.txt).
 
-## Audio clip plugin
-
-`dist/postdeck-clip.js` and `dist/postdeck-clip.css` turn `<figure class="pd-clip" data-audio="call.mp3"><img …></figure>` into a player drawn over a spectrogram image. A plays the clip while presenting. See [examples/birdclef.html](examples/birdclef.html).
+The optional audio plugin (`dist/postdeck-clip.js` and `.css`) turns `<figure class="pd-clip" data-audio="call.mp3"><img ...></figure>` into a player over a spectrogram. See [examples/birdclef.html](examples/birdclef.html).
 
 ## Accessibility
 
-In the article, postdeck adds one button and changes nothing else. While presenting:
+In the post, postdeck adds one button. While presenting, the rest of the page is `inert` and hidden slides and steps are hidden from screen readers. A live region announces "Slide 3 of 12: heading". Focus moves to the slides on start and back to the button on stop. Toolbar buttons are 44px and labelled. Transitions are off with `prefers-reduced-motion`.
 
-- the rest of the page is `inert`, and hidden slides and steps are hidden from screen readers;
-- each slide is a labelled group, and a polite live region announces "Slide 3 of 12: heading";
-- focus moves to the deck when it starts and back to the Present button when it stops;
-- the toolbar buttons are 44px with names, and motion is off with `prefers-reduced-motion`.
-
-Known gaps: the speaker window is a popup, and iPhone Safari has no full screen for pages.
+Known gaps: the speaker window is a popup, and iPhone Safari cannot show a page full screen.
 
 ## Browser support
 
-Current Chrome, Edge and Firefox, and Safari 16.4 or later. Tests run in Chromium, Firefox, WebKit and a mobile Chromium profile.
+Current Chrome, Edge and Firefox, and Safari 16.4 or later. Tests run in Chromium, Firefox, WebKit and mobile Chromium.
 
-## Compared with other tools
+## Compared with reveal.js
 
-reveal.js and similar tools treat the deck as the main document and are better for decks written as decks. postdeck keeps the article as the main document and adds a presenting view to it. W3C's b6+ uses the same idea; postdeck packages it for blogs as an npm and CDN file pair.
+reveal.js is the better choice for a deck written as a deck. postdeck is for a post you also want to present, and the post stays the main document. W3C's [b6+](https://www.w3.org/Talks/Tools/b6plus/) had this idea first; postdeck packages it for blogs.
 
-## Give this to your AI
+## Use with an AI
+
+[llms.txt](llms.txt) is the whole spec in under 6 KB. Paste this with your post:
 
 ```text
-Convert my blog post into a postdeck slideshow. Rules:
-- Add to <head>: <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1/dist/postdeck.min.css">
-  and <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1/dist/postdeck.min.js"></script>
-- Put data-postdeck on the post's <article>. Wrap each slide in a direct-child <section> that starts with an <h2>.
-  Do not nest sections. The h1 and intro become the title slide.
-- Add data-step to elements that should appear one click at a time.
+Turn this blog post into a postdeck slideshow. The spec is at
+https://cdn.jsdelivr.net/npm/postdeck@0.1.0/llms.txt
+- Add the postdeck stylesheet and script from that spec to <head>.
+- Put data-postdeck on the post's <article>. Make each slide a direct-child
+  <section> that starts with an <h2>. Do not nest sections.
+- Add data-step to items that should appear one click at a time.
 - Put speaker notes in <aside class="notes"> inside the section.
-- No JavaScript setup and no reveal.js wrappers. Keep the article's text unchanged; only add markup.
-- Keep each slide short; move long text into notes or mark it data-only="post".
-Full spec: https://cdn.jsdelivr.net/npm/postdeck@0.1/llms.txt
+- Keep the post's text. Only add markup. No JavaScript setup.
+- Keep slides short. Mark long paragraphs data-only="post".
+Then open the page, run postdeck.validate() in the console and fix what it reports.
 ```
-
-## Size
-
-Version 0.1.0: 15.4 KB minified JavaScript (6.5 KB gzip) and 4.9 KB minified CSS (1.7 KB gzip). No runtime dependencies.
 
 ## License
 

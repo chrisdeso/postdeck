@@ -9,12 +9,12 @@
   [data-pd-mode] .pd-present,
   .pd-off { display: none !important; }
 
-  .pd-present button {
+  :is(.pd-present, #pd-sp) button {
     font: inherit; color: inherit; background: none; cursor: pointer;
     display: inline-flex; align-items: center; gap: .4em;
     min-height: 44px; padding: 0 1em; border: 1px solid; border-radius: 6px;
   }
-  .pd-present svg, .pd-ui svg {
+  :is(.pd-present, .pd-ui) svg {
     width: 20px; height: 20px; fill: none; stroke: currentColor;
     stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
   }
@@ -45,10 +45,9 @@
     justify-content: safe center; overflow: hidden !important;
     width: var(--pd-w, 1280px) !important; height: var(--pd-h, 720px) !important;
     min-height: 0 !important; max-width: none !important; margin: 0 !important;
-    padding: var(--pd-pad, 56px 80px) !important; border: 0; border-radius: 0;
-    font-family: var(--pd-font, inherit);
+    padding: var(--pd-pad, 56px 80px) !important; font-family: var(--pd-font);
     font-size: calc(var(--pd-font-size, 26px) * var(--pd-fit, 1)) !important; line-height: 1.4;
-    color: var(--pd-fg, inherit); background: var(--pd-bg, var(--pd-host-bg, Canvas)) !important;
+    color: var(--pd-fg); background: var(--pd-bg, var(--pd-host-bg, Canvas)) !important;
   }
   [data-pd-mode="present"] .pd-cur {
     position: absolute !important; left: 50% !important; top: 50% !important;
@@ -57,9 +56,9 @@
   [data-pd-mode="print"] .pd-slide {
     break-after: page; print-color-adjust: exact;
   }
-  .pd-slide > * { flex-shrink: 0; }
-  .pd-slide > :first-child { margin-top: 0; }
-  .pd-slide :is(h1, h2, h3) { line-height: 1.15; margin-top: 0; }
+  /* Flex items keep both margins, so drop the top ones to avoid double gaps. */
+  [data-pd-mode] .pd-slide > * { flex-shrink: 0; margin-top: 0; }
+  [data-pd-mode] .pd-slide :is(h1, h2, h3) { line-height: 1.15; margin: 0 0 .5em; }
   .pd-slide h1 { font-size: 2.2em; }
   .pd-slide h2 { font-size: 1.7em; }
   .pd-slide h3 { font-size: 1.3em; }
@@ -70,54 +69,59 @@
 
   /* Overview grid (G or O) */
   [data-pd-grid] .pd-root {
-    display: flex !important; flex-wrap: wrap; align-content: flex-start;
-    gap: 16px; padding: 16px !important; overflow: auto !important;
+    display: flex !important; flex-wrap: wrap; align-content: flex-start; justify-content: center;
+    gap: 16px; padding: 72px 16px 16px !important; overflow: auto !important;
   }
   [data-pd-grid][data-pd-mode] .pd-root .pd-slide {
     display: flex !important; position: static !important; transform: none !important;
-    zoom: .2; cursor: pointer;
+    zoom: .27; cursor: pointer;
   }
   [data-pd-grid] .pd-slide > * { pointer-events: none; }
-  [data-pd-grid] .pd-cur { outline: 15px solid var(--pd-accent, Highlight); }
+  [data-pd-grid] [data-pd-hidden] { visibility: visible !important; }
+  [data-pd-grid] .pd-cur { outline: 12px solid var(--pd-accent, Highlight); }
+
+  /* Phones held upright get a 16:9 slide a third of the screen tall. */
+  @media (orientation: portrait) and (max-width: 600px) {
+    [data-pd-mode="present"]:not([data-pd-grid]) .pd-root::after {
+      content: "Turn sideways for larger slides";
+      position: fixed; inset: auto 0 40px; text-align: center; font: 15px system-ui;
+      color: #bbb; mix-blend-mode: difference;
+    }
+  }
 
   /* Controls */
-  .pd-ui { color-scheme: light dark; font: 14px/1.4 system-ui, sans-serif; }
-  .pd-ui[hidden], .pd-notes[hidden], .pd-ui [hidden] { display: none !important; }
+  .pd-ui, [data-pd-mode="speaker"] { color-scheme: light dark; font: 14px/1.4 system-ui, sans-serif; }
+  .pd-ui[hidden], .pd-ui [hidden] { display: none !important; }
   .pd-bar, .pd-notes, .pd-progress { position: fixed; z-index: 2147483001; }
   .pd-bar, .pd-notes {
     background: Canvas; color: CanvasText;
-    border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+    border: 1px solid #8885;
   }
   .pd-bar {
     top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right));
     display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 8px;
   }
+  /* Wider than 16:9 leaves room at the sides, so stack the bar there. */
+  @media (min-aspect-ratio: 17/9) { .pd-bar { flex-direction: column; } }
   .pd-bar button {
     width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
     border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer;
   }
   .pd-bar button:hover, .pd-bar [aria-pressed="true"] {
-    background: color-mix(in srgb, CanvasText 12%, transparent);
+    background: #8884;
   }
-  .pd-ui :focus-visible, .pd-present :focus-visible {
+  :is(.pd-ui, .pd-present) :focus-visible {
     outline: 2px solid var(--pd-accent, Highlight); outline-offset: 2px;
   }
   .pd-count { padding: 0 6px; font-variant-numeric: tabular-nums; }
   .pd-progress { left: 0; bottom: 0; height: 3px; background: var(--pd-accent, #888); }
   .pd-notes {
-    left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto;
-    padding: 12px max(24px, env(safe-area-inset-left)); font-size: 18px; border-width: 1px 0 0;
+    inset: auto 0 0; max-height: 40vh; overflow: auto;
+    padding: 12px 24px; font-size: 18px; border-width: 1px 0 0;
   }
-  .pd-live {
-    position: fixed; width: 1px; height: 1px; overflow: hidden;
-    clip-path: inset(50%); white-space: nowrap;
-  }
+  .pd-live { position: fixed; clip-path: inset(50%); }
   [data-pd-idle] .pd-bar:not(:focus-within, :hover) { opacity: 0; pointer-events: none; }
   @media (hover: none) { [data-pd-idle] .pd-bar { opacity: .6; pointer-events: auto; } }
-  @media (prefers-reduced-motion: no-preference) {
-    .pd-bar { transition: opacity .3s; }
-    .pd-progress { transition: width .2s; }
-  }
   [data-pd-mode="print"] .pd-ui { display: none !important; }
 
   /* Speaker window (this stylesheet is copied into it) */
@@ -125,8 +129,7 @@
     display: grid; grid-template-columns: 1fr 400px; gap: 8px 32px;
     padding: 8px 24px; font: 20px/1.5 system-ui, sans-serif;
   }
-  .pd-sp-bar { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; font-size: 16px; }
-  .pd-sp-bar button { font: inherit; padding: 6px 12px; }
+  .pd-sp-bar { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
   #pd-t { margin-left: auto; font-size: 28px; font-variant-numeric: tabular-nums; }
   #pd-nx { width: 384px; height: 216px; overflow: hidden; outline: 1px solid; }
   #pd-nx > * { zoom: .3; }

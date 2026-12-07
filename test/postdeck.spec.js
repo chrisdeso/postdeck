@@ -223,7 +223,7 @@ test.describe("navigation", () => {
     expect(await mode(page)).toBeNull();
   });
 
-  test("Esc inside a form field leaves the field, not the deck", async ({ page }) => {
+  test("Esc in a form field blurs the field and keeps presenting", async ({ page }) => {
     await page.goto("/examples/full.html#slide-5");
     await page.waitForFunction(() => postdeck.presenting);
     await page.locator('input[type="range"]').focus();

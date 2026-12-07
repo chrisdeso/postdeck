@@ -116,11 +116,13 @@ function isolate(on) {
   }
 }
 
+const stepVal = (e) => (e.getAttribute("data-step") || e.getAttribute("data-fragment-index") || "").trim();
+
 // [[element, order]] and the sorted distinct orders. A bare data-step comes next in document order.
 function stepsOf(s) {
   let c = 0;
   const list = all(STEP, s).map((e) => {
-    const v = (e.getAttribute("data-step") || e.getAttribute("data-fragment-index") || "").trim();
+    const v = stepVal(e);
     const n = /^\d+$/.test(v) ? +v : c + 1;
     c = Math.max(c, n);
     return [e, n];
@@ -181,7 +183,10 @@ export function stop() {
 }
 
 export function go(i, st = 0) {
-  if (mode != "present") return start(i);
+  if (mode != "present") {
+    start(i);
+    if (mode != "present" || !st) return;
+  }
   i = Math.max(0, Math.min(slides.length - 1, i | 0));
   const old = slides[idx];
   if (old && old != slides[i]) pause(old), old.classList.remove("pd-cur"), unhide(old);
@@ -342,10 +347,17 @@ function updateSpeaker() {
 
 /* ---------- print ---------- */
 
+// Switch to the print layout, building the slides if not presenting, or back to mode `was`.
+function printLayout(on, was) {
+  if (on) was || (build(), isolate(true)), attr("data-pd-mode", "print");
+  else if (was) attr("data-pd-mode", was), render();
+  else attr("data-pd-mode"), isolate(false), unbuild();
+}
+
 function preparePrint() {
   if (!ready() || mode == "print") return;
-  if (!(printWas = mode)) build(), isolate(true);
-  attr("data-pd-mode", (mode = "print"));
+  printLayout(1, (printWas = mode));
+  mode = "print";
   unhide(root);
   pageStyle = make("style");
   pageStyle.textContent = `@page{size:${W}px ${H}px;margin:0}`;
@@ -357,8 +369,7 @@ function preparePrint() {
 function endPrint() {
   if (mode != "print") return;
   pageStyle.remove();
-  if (printWas) attr("data-pd-mode", (mode = printWas)), render();
-  else (mode = null), attr("data-pd-mode"), isolate(false), unbuild();
+  printLayout(0, (mode = printWas));
 }
 
 // One slide per page with every step shown. Waits for fonts and images first.
@@ -409,14 +420,14 @@ function onClick(e) {
 
 const MESSAGES = {
   PD001: ["error", "No deck root found.", "Add data-postdeck to the element that holds the post, usually <article>."],
-  PD002: ["error", "The deck root has no slides.", "Make each slide a direct-child <section> of the root, or give the root direct-child <h2> headings."],
-  PD003: ["warn", "<section> inside a <section>. There are no vertical slides; it shows as part of the outer slide.", "Move it out to be a direct child of the root, or change it to a <div>."],
+  PD002: ["error", "The deck root has no slides.", "Make each slide a <section> directly inside the root, or use <h2> headings directly inside it."],
+  PD003: ["warn", "A <section> inside a <section> shows as part of the outer slide.", "Move it directly under the root, or make it a <div>."],
   PD004: ["warn", "Slide content does not fit the stage.", 'Move text into <aside class="notes">, mark it data-only="post", or split the slide.'],
   PD005: ["warn", "Step numbers have a gap or are not whole numbers. Steps run in sorted order.", "Number steps 1, 2, 3, or use bare data-step for document order."],
   PD006: ["warn", '<aside class="notes"> outside every slide is never shown.', "Move it inside the slide it belongs to."],
-  PD007: ["warn", "reveal.js wrapper (.reveal or .slides) found. postdeck needs no wrappers and no Reveal.initialize().", "Remove the wrappers and put data-postdeck on the element that holds the <section>s."],
+  PD007: ["warn", "Found reveal.js wrappers (.reveal, .slides).", "Remove the wrappers and any Reveal.initialize() call. Put data-postdeck on the element that holds the <section>s."],
   PD008: ["info", 'class="fragment" and data-fragment-index work as aliases for data-step.', 'Use data-step, or data-step="2" for an explicit order.'],
-  PD009: ["info", "An ancestor of the root has transform, filter or contain; postdeck turns these off while presenting.", "Nothing to do. To avoid the override, move the root out of that element."],
+  PD009: ["info", "An ancestor of the root has transform, filter or contain. postdeck turns these off while presenting.", "No change needed. To keep them on, move the root out of that element."],
   PD010: ["warn", "Slide has no heading, so the speaker view and screen readers have no title for it.", "Start the slide with an <h2>."],
 };
 
@@ -434,7 +445,7 @@ function check(deep) {
   if (!groups.length) add("PD002", root);
   all("section section", root).forEach((s) => add("PD003", s));
   for (const g of groups) {
-    const vals = find(g, STEP).map((e) => (e.getAttribute("data-step") || e.getAttribute("data-fragment-index") || "").trim()).filter(Boolean);
+    const vals = find(g, STEP).map(stepVal).filter(Boolean);
     const nums = [...new Set(vals.map(Number))].sort((a, b) => a - b);
     if (vals.some((v) => !/^\d+$/.test(v)) || nums.some((n, i) => i && n != nums[i - 1] + 1)) add("PD005", nodes(g)[0]);
     if (!find(g, HEADING).length) add("PD010", nodes(g)[0]);
@@ -456,15 +467,12 @@ function check(deep) {
   }
   // Overflow: lay out every slide at stage size (the print layout), measure, restore.
   if (deep && groups.length && mode != "print") {
-    const was = mode;
-    if (!was) build(), isolate(true);
-    attr("data-pd-mode", "print");
+    printLayout(1, mode);
     for (const s of slides) {
       s.style.removeProperty("--pd-fit");
       if (over(s)) add("PD004", s.classList.contains("pd-wrap") ? s.firstElementChild : s);
     }
-    if (was) attr("data-pd-mode", was), render();
-    else attr("data-pd-mode"), isolate(false), unbuild();
+    printLayout(0, mode);
   }
   return out;
 }
@@ -477,7 +485,6 @@ function report(list, always) {
   console.groupEnd();
 }
 
-// Check the markup, log a grouped report and return the problems.
 export function validate() {
   if (!root) init();
   const found = root;
@@ -545,7 +552,7 @@ export function init(el) {
 }
 
 export const api = {
-  version, init, start: (i) => start(i), stop, next, prev, go: (i, s) => go(i, s), print, validate,
+  version, init, start: (i) => start(i), stop, next, prev, go, print, validate,
   get index() { return idx; },
   get step() { return step; },
   get presenting() { return mode == "present"; },

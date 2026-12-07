@@ -2,25 +2,28 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minimal postdeck example</title>
+<title>Baking bread at altitude</title>
 <link rel="stylesheet" href="../dist/postdeck.css">
 <script defer src="../dist/postdeck.js"></script>
 
+<!-- The smallest setup: one stylesheet, one script, data-postdeck on the post.
+     The h1 and the paragraph after it form the title slide; each section is a slide. -->
 <article data-postdeck>
-  <h1>Minimal example</h1>
-  <p>The heading and this paragraph form the title slide.</p>
+  <h1>Baking bread at altitude</h1>
+  <p>My first five loaves in Denver came out flat. These changes fixed them.</p>
 
   <section>
-    <h2>First slide</h2>
-    <p>Each direct-child section of the article is a slide.</p>
+    <h2>Dough rises faster up here</h2>
+    <p>Lower air pressure lets the gas expand sooner, so the dough overproofs before it reaches the oven.</p>
   </section>
 
   <section>
-    <h2>Second slide</h2>
+    <h2>What I changed</h2>
     <ul>
-      <li>Shown with the slide</li>
-      <li data-step>Shown on the next click</li>
+      <li>A quarter less yeast</li>
+      <li data-step>A 40-minute second rise instead of an hour</li>
+      <li data-step>A hotter oven, 240 °C, to set the crust sooner</li>
     </ul>
-    <aside class="notes">Speaker notes stay out of the article and the slide.</aside>
+    <aside class="notes">Pass a loaf around if there is one left.</aside>
   </section>
 </article>

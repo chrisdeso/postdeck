@@ -8,10 +8,12 @@
 <script defer src="../dist/postdeck.js"></script>
 <script defer src="../dist/postdeck-clip.js"></script>
 <style>
+  :root { color-scheme: light dark; }
   body { margin: 0; font: 18px/1.6 system-ui, sans-serif; color: #1c1c1a; background: #fbfbfa; }
   article { max-width: 720px; margin: 0 auto; padding: 24px; }
   .credit { font-size: .75em; color: #5d5d58; }
   figure { margin: 1em 0; }
+  img { max-width: 100%; height: auto; }
   figcaption { font-size: .85em; }
   @media (prefers-color-scheme: dark) {
     body { color: #e9e8e4; background: #151514; }
@@ -37,8 +39,8 @@
     <h2>Naming the species in a 5-second window</h2>
     <ul>
       <li>Recorders in the Pantanal capture far more audio than experts can label</li>
-      <li data-step><b>Task:</b> 5 s of audio in, yes or no for each of 206 species out</li>
-      <li data-step><b>Multi-label:</b> several species call at once</li>
+      <li data-step>For each 5 s window, say which of 206 species are calling</li>
+      <li data-step>Several species often call at once</li>
       <li data-step>Trained on <b>clean clips</b>, scored on <b>noisy field audio</b></li>
     </ul>
     <p data-only="post">This was my final project for CS 4347 at Texas State, based on the BirdCLEF+ 2026 Kaggle competition. Researchers leave recorders running for months, and nobody has time to listen to all of it.</p>
@@ -65,8 +67,8 @@
   </section>
 
   <section>
-    <h2>Missing audio</h2>
-    <p>When a clip's file is not available, the image stays and the caption says why.</p>
+    <h2>Field recordings are harder</h2>
+    <p>Rain, insects and other birds share the window with the call.</p>
     <figure class="pd-clip" data-audio="assets/field_busy.mp3" data-missing="(Audio plays in the live talk only.)">
       <img src="assets/pauraque_br_mel.png" alt="Spectrogram standing in for a field recording">
       <figcaption>Field window, site S22.</figcaption>
