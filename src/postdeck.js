@@ -199,6 +199,8 @@ export function start(i, fullscreen) {
   isolate(true);
   attr("data-pd-mode", (mode = "present"));
   D.body.append(ui);
+  // The toolbar is outside the root, so it takes the accent colour set on the root.
+  ui.style.setProperty("--pd-accent", getComputedStyle(root).getPropertyValue("--pd-accent"));
   scale();
   t0 = t0 || Date.now();
   if (fullscreen) toggleFs(1);

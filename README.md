@@ -87,7 +87,7 @@ Attributes on the root:
 | `data-postdeck-keys` | on | `off` turns off Shift+F. |
 | `data-postdeck-debug` | | Run the validator on load. |
 
-Slides use the blog's fonts and colours, with the nearest opaque background colour around the post; a translucent tint is skipped. If there is none, or the page has a gradient or image background, slides are white or near-black, whichever contrasts with the text colour. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`. A section's own `background` is overridden, so set `--pd-bg` on the section instead. Content that does not fit is zoomed down to half size, whatever units its text uses.
+Slides use the blog's fonts and colours, with the nearest opaque background colour around the post; a translucent tint is skipped. If there is none, or the page has a gradient or image background, slides are white or near-black, whichever contrasts with the text colour. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`, on the post or on `:root`. Slide text sizes in `em` follow `--pd-font-size`; sizes in `rem` keep the page's reading size. A section's own `background` is overridden, so set `--pd-bg` on the section instead. Content that does not fit is zoomed down to half size, whatever units its text uses.
 
 All postdeck CSS is in `@layer postdeck`, so normal page rules override it; page styles for `button` also style the Present button. The stage layout, the toolbar and the focus ring are `!important` so that page CSS cannot move or restyle them; theme those with the `--pd-` properties. While presenting, the post's ancestors lose transforms, filters, clipping, opacity and zoom, `<html>` has `data-pd-mode="present"` and the current slide has the class `pd-cur`.
 
@@ -139,6 +139,7 @@ Current Chrome, Edge, Firefox and Safari. Tests run in Chromium, Firefox, WebKit
 - Browsers without `moveBefore()` reload iframes and restart media in an h2-split post when presenting starts and stops. Use `<section>` slides for posts with embeds.
 - A page background in `oklch()`, `lab()` or `color()` is read through a canvas, which Firefox's resistFingerprinting or Brave can block or randomise, so the slide background can be wrong. Set `--pd-bg`. Hex, named, `rgb()` and `hsl()` colours are not affected.
 - A section's own `background` is overridden by the slide background. Set `--pd-bg` on the section instead.
+- A slide is a flex column, so `display: grid` on a `<section>` is overridden. Put the columns in a child element.
 - After presenting from the Present button, focus goes back to that button at the top of the post while the page shows the current slide, so the next Tab scrolls to the top. Start with Shift+F or a `#slide-N` link to get focus on the slide's heading instead.
 - A cookie banner or chat widget that a script adds while presenting is not hidden and can sit above the slide. Close it, or stop and start again.
 - On a touch screen close to 16:9, the toolbar stays visible at 60% opacity and can cover about 24 px at the bottom right of a full slide. Leave room under the last line.

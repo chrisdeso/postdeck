@@ -42,7 +42,7 @@
 Keep each slide to about 40 visible words. Mark long paragraphs data-only="post" and put what the speaker says in notes.
 
 ### Theming
-CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-accent, --pd-font, --pd-font-size (default 26px), --pd-pad. Slides inherit the page's fonts and colours. Content that does not fit is zoomed down to half size. All rules are in @layer postdeck; the stage and toolbar rules are !important. Present-mode selectors: html[data-pd-mode="present"] and .pd-cur (current slide). A section's own background is overridden; set --pd-bg on it.
+CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-accent, --pd-font, --pd-font-size (default 26px; em scales with it, rem does not), --pd-pad. Slides inherit the page's fonts and colours. Overflowing content is zoomed down to half size. All rules are in @layer postdeck; the stage and toolbar rules are !important. A slide is a flex column; put a grid in a child element. Present mode: html[data-pd-mode="present"]; current slide: .pd-cur. A section's own background is overridden; set --pd-bg on it.
 
 ### Not supported
 - No Reveal.initialize or other setup call. No .reveal or .slides wrappers.
@@ -60,7 +60,7 @@ Present button or Shift+F (outside form fields; data-postdeck-keys="off" turns i
 window.postdeck: start(i), stop(), next(), prev(), go(i, step), print(), validate(), init(root); read-only version, index, step, presenting, slides. Indexes start at 0. Events on the root, bubbling: postdeck:enter and postdeck:change {index, step, slide}, postdeck:exit {index}. Client-side navigation: call init() again after each page change. npm: import postdeck from "postdeck"; import "postdeck/css"; postdeck.init().
 
 ### Validation
-Open the page with ?postdeck=validate, or run postdeck.validate() in the console. It returns [{code, level, message, fix, element}] and logs each problem with a "Fix:" line. A plain page load logs one console.debug line at most.
+Open the page with ?postdeck=validate, or run postdeck.validate() in the console. It returns [{code, level, message, fix, element}] and logs each problem with a "Fix:" line.
 PD001 no root (error); PD002 no slides (error); PD003 nested section; PD004 slide does not fit; PD005 step numbers with gaps; PD006 notes outside a slide; PD007 reveal.js markup (.reveal > .slides, class=fragment); PD010 slide without heading; PD011 <h2> outside the <section> slides.
 
 ## Plugins
@@ -70,7 +70,7 @@ Audio clip: a player over a spectrogram image. Add after the core files:
 <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"></script>
 <figure class="pd-clip" data-audio="call.mp3" data-missing="Audio not available."><img src="call.png" alt="Spectrogram of the call"><figcaption>Caption</figcaption></figure>
 ```
-Click the image to play from that point; A plays or pauses it while presenting. data-missing (optional) is added to the figcaption if the audio fails to load. No setup call.
+Click the image to play from that point; A plays or pauses it while presenting. data-missing (optional) is added to the figcaption if the audio fails to load.
 
 ## Docs
 - [README](https://github.com/chrisdeso/postdeck#readme)

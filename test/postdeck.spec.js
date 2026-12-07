@@ -679,6 +679,38 @@ test.describe("real-world pages", () => {
     expect(r.over).toBe(false);
   });
 
+  test("rem keeps its reading-view size while presenting", async ({ page }) => {
+    await open(page, "/examples/full.html");
+    await page.addStyleTag({ content: "article p { margin: 1.5rem 0; font-size: 1rem }" });
+    const rem = () => page.evaluate(() => getComputedStyle(document.documentElement).fontSize);
+    const before = await rem();
+    await page.evaluate(() => postdeck.start(1));
+    expect(await rem()).toBe(before);
+    const p = await page.locator(".pd-cur p").first().evaluate((e) => [getComputedStyle(e).fontSize, getComputedStyle(e).marginBottom]);
+    expect(p).toEqual([before, parseFloat(before) * 1.5 + "px"]);
+    // headings still scale with the stage type
+    expect(await page.locator(".pd-cur h2").evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeCloseTo(26 * 1.7, 1);
+  });
+
+  test("no example slide overflows", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    for (const ex of ["minimal", "full", "markdown-style", "birdclef"]) {
+      await open(page, `/examples/${ex}.html`);
+      const over = await page.evaluate(() => {
+        postdeck.start(0);
+        return postdeck.slides.map((s, i) => (postdeck.go(i), s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1) && i).filter((i) => i !== false);
+      });
+      expect(over, ex).toEqual([]);
+    }
+  });
+
+  test("--pd-accent set on the post reaches the progress bar", async ({ page }) => {
+    await open(page, "/examples/full.html");
+    await page.addStyleTag({ content: "article { --pd-accent: rgb(200, 0, 0) }" });
+    await page.evaluate(() => postdeck.start(1));
+    expect(await page.locator(".pd-progress").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(200, 0, 0)");
+  });
+
   test("Caps Lock does not change what F does", async ({ page }) => {
     await page.goto("/test/fixtures/keys.html#slide-2");
     await page.waitForFunction(() => window.postdeck?.presenting);

@@ -24,7 +24,6 @@
   }
 
   /* Present and print share the stage box; only positioning differs. */
-  [data-pd-mode] { font-size: var(--pd-font-size, 26px) !important; }
   [data-pd-mode="present"] { overflow: hidden !important; overscroll-behavior: none; }
   [data-pd-idle] { cursor: none; }
   /* The root and its ancestors: nothing may move, clip, fade or stack the fixed stage. */

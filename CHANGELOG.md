@@ -18,6 +18,7 @@ First release.
 - A toolbar at the bottom right, in the slide's bottom padding, that moves to the top right while the notes are open. It stays in order on right-to-left pages.
 - Print with one slide per page, from the P key or `?print`.
 - Content that does not fit the stage is zoomed down to half size, whatever units its text uses.
+- Slide text size (`--pd-font-size`) is set on the slide, not on `<html>`, so `rem` sizes in the page's CSS stay the same while presenting. `--pd-accent` set on the post also reaches the toolbar and progress bar.
 - Slides use the nearest opaque background colour around the post. `rgb()` colours are read directly, so blocked canvas readback does not change them. With a gradient or image background, they are white or near-black, whichever contrasts with the text.
 - While presenting, the post's ancestors lose transforms, filters, clipping, opacity, zoom and stacking, so a theme cannot move, clip, dim or cover the slide. Page CSS for `button`, `svg` and `:focus` does not restyle the toolbar.
 - The h2 split moves nodes with `moveBefore()` where the browser has it, so iframes and media keep their state.
