@@ -1,5 +1,7 @@
 pauraque_br.mp3, pauraque_br_mel.png, primer_wave.png
 Pauraque (Nyctidromus albicollis), recording XC674622 by Felipe Arantes,
-https://xeno-canto.org/674622, licensed CC BY-NC-SA.
-The spectrogram and waveform images are made from that recording.
+https://xeno-canto.org/674622, licensed CC BY-NC-SA 4.0,
+https://creativecommons.org/licenses/by-nc-sa/4.0/.
+The spectrogram and waveform images are made from that recording, and are
+shared under the same license.
 These files are not covered by the MIT license of postdeck.
