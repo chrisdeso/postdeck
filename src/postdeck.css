@@ -55,6 +55,12 @@
     font-size: var(--pd-font-size, 26px) !important; line-height: 1.4;
     color: var(--pd-fg); background: var(--pd-bg, var(--pd-host-bg, Canvas)) !important;
   }
+  /* An upright stage fills the screen, so keep the last line clear of the toolbar. */
+  @media (orientation: portrait) {
+    [data-pd-mode="present"] .pd-slide {
+      padding-bottom: max(56px, calc((max(4px, env(safe-area-inset-bottom)) + 56px) / var(--pd-scale, 1))) !important;
+    }
+  }
   [data-pd-mode="present"] .pd-cur {
     position: absolute !important; left: 50% !important; top: 50% !important;
     transform: translate(-50%, -50%) scale(var(--pd-scale, 1)) !important;
@@ -89,7 +95,7 @@
 
   /* Controls */
   .pd-ui, [data-pd-mode="speaker"] { color-scheme: light dark; font: 14px/1.4 system-ui, sans-serif; }
-  .pd-ui[hidden], .pd-ui [hidden] { display: none !important; }
+  .pd-ui [hidden] { display: none !important; }
   .pd-bar, .pd-notes, .pd-progress { position: fixed; z-index: 2147483001; }
   .pd-bar, .pd-notes {
     background: Canvas; color: CanvasText;

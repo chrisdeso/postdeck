@@ -4,7 +4,7 @@
 export interface PostdeckProblem {
   /** Stable code such as "PD003". */
   code: string;
-  level: "error" | "warn" | "info";
+  level: "error" | "warn";
   message: string;
   /** What to change in the markup. */
   fix: string;

@@ -15,7 +15,7 @@ Live pages, made with the code postdeck was extracted from: the [BirdCLEF post](
 
 With a bundler: `npm install postdeck`, then `import postdeck from "postdeck"`, `import "postdeck/css"` and call `postdeck.init()`.
 
-About 16 KB of minified JavaScript (7 KB gzip) and 5.5 KB of CSS. No dependencies.
+About 16 KB of minified JavaScript (7 KB gzip) and 5.6 KB of CSS. No dependencies.
 
 ## Example
 
@@ -70,7 +70,7 @@ Attributes on the root:
 | `data-postdeck-keys` | on | `off` turns off Shift+F. |
 | `data-postdeck-debug` | | Run the validator on load. |
 
-Slides use the blog's fonts and colours, with the nearest solid background colour around the post. If there is none, or the page has a gradient or image background, slides are white or near-black, whichever contrasts with the text colour. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`. Content that does not fit is zoomed down to half size, whatever units its text uses.
+Slides use the blog's fonts and colours, with the nearest opaque background colour around the post; a translucent tint is skipped. If there is none, or the page has a gradient or image background, slides are white or near-black, whichever contrasts with the text colour. To change them, set `--pd-bg`, `--pd-fg`, `--pd-stage` (around the stage), `--pd-accent`, `--pd-font`, `--pd-font-size` (26px) or `--pd-pad`. A section's own `background` is overridden, so set `--pd-bg` on the section instead. Content that does not fit is zoomed down to half size, whatever units its text uses.
 
 All postdeck CSS is in `@layer postdeck`, so normal page rules override it; page styles for `button` also style the Present button. The stage layout, the toolbar and the focus ring are `!important` so that page CSS cannot move or restyle them; theme those with the `--pd-` properties. While presenting, the post's ancestors lose transforms, filters, clipping, opacity and zoom, `<html>` has `data-pd-mode="present"` and the current slide has the class `pd-cur`.
 
@@ -102,13 +102,13 @@ The root fires `postdeck:enter` and `postdeck:change` with `detail: {index, step
 
 On a site with client-side navigation, call `postdeck.init()` again after each page change: when the old root has left the page, or with a new root, postdeck stops presenting and moves to the new root.
 
-`validate()` returns `[{code, level, message, fix, element}]` and logs each problem with a `Fix:` line. The codes are in [llms.txt](llms.txt).
+`validate()` returns `[{code, level, message, fix, element}]` and logs each problem with a `Fix:` line. The codes are in [llms.txt](llms.txt). A plain page load does not list problems in readers' consoles; it logs one `console.debug` line if it finds any.
 
 The optional audio plugin (`dist/postdeck-clip.min.js` and `dist/postdeck-clip.min.css` on the CDN, loaded after the core files; `import "postdeck/clip"` and `import "postdeck/clip.css"` with a bundler, in browser code only, since it sets itself up on import) turns `<figure class="pd-clip" data-audio="call.mp3"><img ...></figure>` into a player over a spectrogram. A click on the image plays from that point, and A plays or pauses it while presenting. `data-missing="text"` on the figure is added to the caption if the audio fails to load. See [examples/birdclef.html](examples/birdclef.html).
 
 ## Accessibility
 
-In the post, postdeck adds one button. While presenting, the rest of the page is `inert` and hidden slides and steps are hidden from screen readers. A live region announces "Slide 3 of 12: heading". Focus moves to the slides on start. On stop it goes back to the Present button if presenting started there, else to the current slide's heading. Toolbar buttons are 44px and labelled. postdeck has no animations.
+In the post, postdeck adds one button. While presenting, the rest of the page is `inert` and hidden slides and steps are hidden from screen readers. A live region announces "Slide 3 of 12: heading". Focus moves to the slides on start. On stop it goes back to the Present button if presenting started there or the current slide holds it, else to the current slide's heading. Toolbar buttons are 44px and labelled. postdeck has no animations.
 
 Known gaps: the speaker window is a popup, iPhone Safari cannot show a page full screen, the controls are labelled in English only, and content a script adds to the page while presenting (a cookie banner, a chat widget) is not hidden.
 

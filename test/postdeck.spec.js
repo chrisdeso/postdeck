@@ -202,7 +202,7 @@ test.describe("layout", () => {
   });
 
   test("the toolbar stays out of the slide content", async ({ page }) => {
-    for (const vp of [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 1280, height: 720 }]) {
+    for (const vp of [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 320, height: 568 }]) {
       await page.setViewportSize(vp);
       await page.goto("/examples/full.html#slide-6");
       await page.waitForFunction(() => postdeck.presenting);
@@ -426,6 +426,25 @@ test.describe("validator", () => {
     await open(page, "/examples/minimal.html");
     expect(await page.evaluate(() => postdeck.validate())).toEqual([]);
   });
+
+  test("a normal page load logs no warnings, only one debug line", async ({ page }) => {
+    const logs = [];
+    page.on("console", (m) => logs.push([m.type(), m.text()]));
+    await page.goto("/test/fixtures/problems.html");
+    await page.waitForFunction(() => window.postdeck);
+    expect(logs.filter(([t]) => t == "warning" || t == "error")).toEqual([]);
+    expect(logs.filter(([t, x]) => t == "debug" && /\?postdeck=validate/.test(x)).length).toBe(1);
+  });
+
+  test("a scroll-reveal theme's .reveal class is not reveal.js markup", async ({ page }) => {
+    await open(page, "/examples/minimal.html");
+    const codes = await page.evaluate(() => {
+      document.querySelector("section").classList.add("reveal");
+      document.body.classList.add("reveal");
+      return postdeck.validate().map((p) => p.code);
+    });
+    expect(codes).toEqual([]);
+  });
 });
 
 test.describe("clip plugin", () => {
@@ -570,10 +589,9 @@ test.describe("real-world pages", () => {
     expect(r.fill).toBeGreaterThan(0.98);
   });
 
-  test("a gradient page background gives slides a solid colour with readable text", async ({ page }) => {
-    await page.goto("/test/fixtures/hostile.html#slide-2");
-    await page.waitForFunction(() => window.postdeck?.presenting);
-    const ratio = await page.locator(".pd-cur").evaluate((s) => {
+  // Contrast ratio of the current slide's text on its background colour.
+  const contrast = (page) =>
+    page.locator(".pd-cur").evaluate((s) => {
       const lum = (c) => {
         const [r, g, b] = c.match(/[\d.]+/g).map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
         return 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -581,7 +599,19 @@ test.describe("real-world pages", () => {
       const cs = getComputedStyle(s), [a, b] = [lum(cs.backgroundColor), lum(cs.color)].sort((x, y) => y - x);
       return (a + 0.05) / (b + 0.05);
     });
-    expect(ratio).toBeGreaterThan(4.5);
+
+  test("a gradient page background gives slides a solid colour with readable text", async ({ page }) => {
+    await page.goto("/test/fixtures/hostile.html#slide-2");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    expect(await contrast(page)).toBeGreaterThan(4.5);
+  });
+
+  test("a translucent background on the post does not count as the slide colour", async ({ page }) => {
+    await open(page, "/test/fixtures/footnotes.html");
+    await page.addStyleTag({ content: "html { background: #fff; color: #222 } article { background: rgba(0, 0, 0, .04) }" });
+    await page.evaluate(() => postdeck.start(1));
+    expect(await page.locator(".pd-cur").evaluate((s) => getComputedStyle(s).backgroundColor)).toBe("rgb(255, 255, 255)");
+    expect(await contrast(page)).toBeGreaterThan(4.5);
   });
 
   test("page CSS for button, svg and :focus does not reach the toolbar", async ({ page }) => {
@@ -682,6 +712,30 @@ test.describe("real-world pages", () => {
     await page.getByRole("button", { name: "Present" }).click();
     await leaveFs(page);
     expect(await page.evaluate(() => postdeck.slides.map((s) => s.querySelector("h1,h2").textContent))).toEqual(["Next post", "A", "B"]);
+  });
+
+  test("stop on the title slide of a post without <h1> focuses the Present button", async ({ page }) => {
+    await open(page, "/test/fixtures/footnotes.html");
+    await page.evaluate(() => {
+      document.querySelector("main").innerHTML = "<article><p>Intro.</p><h2>A</h2><p>a</p><h2>B</h2><p>b</p></article>";
+      postdeck.init();
+    });
+    await shiftF(page);
+    expect(await page.evaluate(() => postdeck.index)).toBe(0);
+    await page.keyboard.press("Escape");
+    expect(await page.evaluate(() => [postdeck.presenting, document.activeElement == document.querySelector(".pd-present button")])).toEqual([false, true]);
+  });
+
+  test("init() after client-side navigation keeps the new page's URL", async ({ page }) => {
+    await open(page, "/test/fixtures/footnotes.html#intro");
+    await page.evaluate(() => postdeck.start(1));
+    const url = await page.evaluate(() => {
+      history.pushState(null, "", "/virt/next.html#comments");
+      document.querySelector("main").innerHTML = "<article><h1>Next post</h1><h2>A</h2><p>a</p><h2>B</h2><p>b</p></article>";
+      postdeck.init();
+      return location.pathname + location.hash;
+    });
+    expect(url).toBe("/virt/next.html#comments");
   });
 
   test("init() with an options object warns and keeps the deck working", async ({ page }) => {

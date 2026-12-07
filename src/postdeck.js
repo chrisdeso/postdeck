@@ -40,7 +40,7 @@ const title = (s) => (s.querySelector(HEADING)?.textContent || "").trim();
 const content = (n) =>
   n.nodeType == 3 ? n.data.trim() : n.nodeType == 1 && !n.matches("script,style,template,link,meta,.pd-present,[data-only=post],[hidden]");
 const over = (s) => s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1;
-const fsEl = () => D.fullscreenElement || D.webkitFullscreenElement;
+const fsEl = () => D.fullscreenElement;
 const slideHash = () => /^#slide-(\d+)$/.exec(location.hash);
 // moveBefore() keeps iframes loaded and media playing; browsers without it reload them.
 const move = (p, n, ref = null) => {
@@ -103,29 +103,31 @@ function unbuild() {
   unhide(root);
 }
 
-// Perceived brightness (0 to 255) of any CSS colour, also oklch() or color().
-function bright(c) {
+// [r, g, b, alpha] (0 to 255) of any CSS colour, also oklch() or color().
+function rgba(c) {
   const x = make("canvas").getContext("2d");
   x.fillStyle = c;
   x.fillRect(0, 0, 1, 1);
-  const [r, g, b] = x.getImageData(0, 0, 1, 1).data;
-  return r * 0.3 + g * 0.6 + b * 0.1;
+  return x.getImageData(0, 0, 1, 1).data;
 }
+// Perceived brightness, 0 to 255.
+const bright = ([r, g, b]) => r * 0.3 + g * 0.6 + b * 0.1;
 
 // Hide everything that is not the deck without knowing the site's class names:
 // every sibling of the root and of its ancestors gets inert + display:none.
 function isolate(on) {
   const st = E.style;
   if (on) {
-    // The nearest solid background. A gradient or image cannot be copied, so then
-    // use white or near-black, whichever contrasts with the text.
+    // The nearest opaque background; a translucent one is a tint over what is behind it.
+    // A gradient or image cannot be copied, so then use white or near-black, whichever
+    // contrasts with the text.
     let bg;
     for (let e = root; e && !bg; e = e.parentElement) {
       const c = getComputedStyle(e);
-      if (!/^transparent$|,\s*0\)$/.test(c.backgroundColor)) bg = c.backgroundColor;
+      if (rgba(c.backgroundColor)[3] > 254) bg = c.backgroundColor;
       else if (c.backgroundImage != "none") break;
     }
-    st.setProperty("--pd-host-bg", bg || (bright(getComputedStyle(root).color) > 128 ? "#222" : "#fff"));
+    st.setProperty("--pd-host-bg", bg || (bright(rgba(getComputedStyle(root).color)) > 128 ? "#222" : "#fff"));
     for (let e = root; e.parentElement; e = e.parentElement) {
       flat.push(e);
       for (const c of e.parentElement.children)
@@ -205,8 +207,9 @@ export function start(i, fullscreen) {
 export function stop() {
   if (mode != "present") return;
   const s = slides[idx], wrap = s.classList.contains("pd-wrap"), target = wrap ? s.firstElementChild : s;
-  // Focus goes back to the Present button if presenting started there, else to the current slide's heading.
-  const f = focusBack == btn ? btn : target && (wrap ? target : target.querySelector(HEADING) || target);
+  // Focus goes back to the Present button if presenting started there or the slide starts
+  // with it (no <h1>), else to the current slide's heading.
+  const f = focusBack == btn || (btn && target == btn.parentNode) ? btn : target && (wrap ? target : target.querySelector(HEADING) || target);
   pause(s);
   mode = null;
   ["data-pd-mode", "data-pd-idle", "data-pd-grid"].forEach((a) => attr(a));
@@ -215,7 +218,8 @@ export function stop() {
   unbuild();
   if (fsEl()) toggleFs(0);
   if (addedTab) root.removeAttribute("tabindex"), (addedTab = 0);
-  history.replaceState(history.state, "", location.pathname + location.search + hashWas);
+  // Only a #slide-N hash is ours to undo; after client-side navigation the URL is the new page's.
+  slideHash() && history.replaceState(history.state, "", location.pathname + location.search + hashWas);
   target && target.scrollIntoView();
   if (f && f.isConnected) {
     if (f.tabIndex < 0 && !f.hasAttribute("tabindex")) (f.tabIndex = -1), f.addEventListener("blur", () => f.removeAttribute("tabindex"), { once: true });
@@ -305,7 +309,7 @@ function makeUi() {
     b("exit", "Exit presentation") + '</div><div class="pd-notes" id="pd-notes" hidden></div><div class="pd-live" aria-live="polite"></div>';
   notesEl = ui.querySelector(".pd-notes");
   // iPhone Safari has no element full screen; hide the button there.
-  ui.querySelector("[data-a=fs]").hidden = !(E.requestFullscreen || E.webkitRequestFullscreen);
+  ui.querySelector("[data-a=fs]").hidden = !E.requestFullscreen;
   ui.onclick = (e) => {
     const b = e.target.closest("[data-a]");
     if (!b) return;
@@ -329,8 +333,7 @@ function grid(on = !gridOn()) {
 
 function toggleFs(on = !fsEl()) {
   try {
-    const r = on ? (E.requestFullscreen || E.webkitRequestFullscreen).call(E) : (D.exitFullscreen || D.webkitExitFullscreen).call(D);
-    r && r.catch && r.catch(() => {});
+    (on ? E.requestFullscreen() : D.exitFullscreen()).catch(() => {});
   } catch (err) {}
 }
 
@@ -387,16 +390,18 @@ function speaker() {
   tick();
 }
 
+// False once the window is closed or another deck has taken it over.
+const spMine = () => sp && !sp.closed && sp.pdDeck == api;
+
 function tick() {
-  if (!sp || sp.closed) return clearInterval(spTimer);
+  if (!spMine()) return clearInterval(spTimer);
   const t = ((Date.now() - t0) / 1000) | 0;
   sp.document.getElementById("pd-t").textContent = ((t / 60) | 0) + ":" + String(t % 60).padStart(2, "0");
 }
 
 function updateSpeaker() {
-  if (!sp || sp.closed) return;
+  if (!spMine()) return;
   const $ = (id) => sp.document.getElementById(id), s = slides[idx], nx = slides[idx + 1], n = stepsOf(s)[1].length;
-  if (!$("pd-sp")) return;
   $("pd-pos").textContent = `Slide ${idx + 1} of ${slides.length}${n ? ` (step ${step} of ${n})` : ""}: ${title(s)}`;
   $("pd-sn").replaceChildren(...notesOf(s));
   $("pd-nt").textContent = nx ? "Next: " + title(nx) : "Last slide";
@@ -510,7 +515,7 @@ const log = (p) => console[p.level](`postdeck ${p.code}: ${p.message}\nFix: ${p.
 
 function check(deep) {
   if (!root) return [problem("PD001")];
-  const out = [], add = (c, e) => out.push(problem(c, e)), groups = plan(), rv = D.querySelector(".reveal,.fragment");
+  const out = [], add = (c, e) => out.push(problem(c, e)), groups = plan(), rv = D.querySelector(".reveal>.slides") || root.querySelector(".fragment");
   const nodes = (g) => (g.nodeType ? [g] : g.filter((n) => n.nodeType == 1));
   const find = (g, sel) => nodes(g).flatMap((n) => [...(n.matches(sel) ? [n] : []), ...n.querySelectorAll(sel)]);
   if (!groups.length) add("PD002", root);
@@ -539,8 +544,7 @@ function check(deep) {
   return out;
 }
 
-function report(list, always) {
-  if (!list.length && !always) return;
+function report(list) {
   const n = root ? plan().length : 0;
   console.groupCollapsed(`postdeck: ${list.length} problem(s), ${n} slide(s)`);
   list.forEach(log);
@@ -552,7 +556,7 @@ export function validate() {
   const found = root;
   root = root || findRoot();
   const list = check(1);
-  report(list, 1);
+  report(list);
   root = found;
   return list;
 }
@@ -575,7 +579,7 @@ export function init(el) {
   const q = location.search, debug = /[?&]postdeck=validate\b/.test(q);
   root = el || findRoot();
   const explicit = root && (el || root.hasAttribute("data-postdeck"));
-  if (!explicit && !(root && plan().length)) return debug && report(check(), 1), (root = null), api;
+  if (!explicit && !(root && plan().length)) return debug && report(check()), (root = null), api;
   if (!explicit) console.info(`postdeck: no [data-postdeck] element, using <${root.localName}>.`);
   root.classList.add("pd-root");
   const size = /^(\d+)x(\d+)$/.exec(opt("size"));
@@ -606,7 +610,6 @@ export function init(el) {
     });
     on(D, "mousemove", () => mode == "present" && idle());
     on(D, "fullscreenchange", onFs);
-    on(D, "webkitfullscreenchange", onFs);
     on(D, "load", () => mode == "present" && refit(), true);
     on(window, "resize", () => mode == "present" && (scale(), refit()));
     on(window, "beforeprint", () => mode == "present" && preparePrint());
@@ -614,7 +617,8 @@ export function init(el) {
     on(window, "hashchange", () => slideHash() && go(slideHash()[1] - 1));
   }
   if (debug || root.hasAttribute("data-postdeck-debug")) validate();
-  else report(check());
+  // Readers' consoles get one debug line at most; ?postdeck=validate lists the problems.
+  else check().length && console.debug("postdeck: found problems. Add ?postdeck=validate to the URL to list them.");
   if (slideHash()) start(slideHash()[1] - 1);
   if (/[?&]print(&|=|$)/.test(q)) print();
   return api;

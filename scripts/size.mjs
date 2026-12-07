@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
-// About 5% above the 0.1.0 sizes. Strings are about a third of the minified JS.
+// Strings are about a third of the minified JS.
 // The CSS budget went up after 0.1.0: the stage and toolbar resets that keep page CSS
 // from moving, clipping or restyling them are !important declarations.
 const budget = [
