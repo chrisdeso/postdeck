@@ -237,12 +237,14 @@ function notesOf(s) {
   return n.length ? n : ["No notes for this slide."];
 }
 
-// A: send postdeck:play to the last revealed [data-play], <audio> or <video> on the slide.
-// If no listener calls preventDefault() and it is a media element, toggle it.
+// A: send postdeck:play to the last revealed [data-play] on the slide, else the last
+// revealed <audio> or <video>, else the slide. Then toggle the target's media (the
+// target itself or the last one inside it), unless a listener called preventDefault()
+// or already played or paused it.
 function play() {
-  const s = slides[idx];
-  const t = all("[data-play],audio,video", s).filter((e) => !e.closest("[data-pd-hidden]")).pop() || s;
-  if (fire("play", { index: idx }, t) && t.play) t.paused ? t.play().catch(() => {}) : t.pause();
+  const s = slides[idx], last = (sel, el = s) => all(sel, el).filter((e) => !e.closest("[data-pd-hidden]")).pop();
+  const t = last("[data-play]") || last("audio,video") || s, m = t.play ? t : t != s && last("audio,video", t), was = m && m.paused;
+  if (fire("play", { index: idx }, t) && m && m.paused == was) was ? m.play().catch(() => {}) : m.pause();
 }
 
 /* ---------- controls ---------- */

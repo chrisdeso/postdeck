@@ -19,5 +19,6 @@ await Promise.all([
   build({ ...common, entryPoints: ["src/plugins/clip.js"], format: "iife", outfile: "dist/postdeck-clip.js" }),
   build({ ...common, entryPoints: ["src/plugins/clip.js"], format: "iife", minify: true, outfile: "dist/postdeck-clip.min.js" }),
   build({ ...common, entryPoints: ["src/plugins/clip.css"], outfile: "dist/postdeck-clip.css" }),
+  build({ ...common, entryPoints: ["src/plugins/clip.css"], minify: true, outfile: "dist/postdeck-clip.min.css" }),
 ]);
 console.log("built dist/");

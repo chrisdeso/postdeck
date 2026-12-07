@@ -2,7 +2,7 @@
 
 Present a blog post as slides, from the same page and the same HTML.
 
-Readers see the post as usual. The Present button, or Shift+F, shows it one 16:9 slide at a time, with step reveals, speaker notes and print to PDF. If the script fails to load, the page is still the post.
+Readers see the post as usual. The Present button, or Shift+F, shows it one slide at a time (16:9, or a taller stage on an upright screen), with step reveals, speaker notes and print to PDF. If the script fails to load, the page is still the post.
 
 Live pages, made with the code postdeck was extracted from: the [BirdCLEF post](https://chrisdeso.com/blog/2026/12/listening-to-the-pantanal/) and the [rtpscope talk](https://chrisdeso.com/rtpscope/talk/).
 
@@ -53,9 +53,9 @@ Posts rendered from Markdown have no `<section>` tags. postdeck then starts a sl
 | `<aside class="notes">` | Speaker notes. Hidden in the post and on the slide. |
 | `data-only="post"`, `data-only="slides"` | Shown in one view only. A `data-only="post"` section is not a slide. |
 | `data-noadvance` | Clicks inside do not advance. Links, buttons and form fields already work this way. |
-| `data-play` | The A key sends it a `postdeck:play` event. |
+| `data-play` | The A key sends it a cancelable `postdeck:play` event, then plays or pauses the audio or video inside it unless a listener called `preventDefault()` or already did. Without `data-play`, A goes to the slide's last audio or video. |
 
-reveal.js's `class="fragment"` and `data-fragment-index` work as aliases for `data-step`.
+reveal.js's `class="fragment"` and `data-fragment-index` work as aliases for `data-step`. A reveal.js vertical stack becomes one flat section per sub-slide, or one slide with `data-step` items.
 
 ## Options
 
@@ -100,7 +100,7 @@ The root fires `postdeck:enter`, `postdeck:exit` and `postdeck:change` (`detail:
 
 `validate()` returns `[{code, level, message, fix, element}]` and logs each problem with a `Fix:` line. The codes are in [llms.txt](llms.txt).
 
-The optional audio plugin (`dist/postdeck-clip.js` and `.css`) turns `<figure class="pd-clip" data-audio="call.mp3"><img ...></figure>` into a player over a spectrogram. See [examples/birdclef.html](examples/birdclef.html).
+The optional audio plugin (`dist/postdeck-clip.min.js` and `dist/postdeck-clip.min.css`, loaded after the core files) turns `<figure class="pd-clip" data-audio="call.mp3"><img ...></figure>` into a player over a spectrogram. A click on the image plays from that point, and A plays or pauses it while presenting. `data-missing="text"` on the figure is added to the caption if the audio fails to load. See [examples/birdclef.html](examples/birdclef.html).
 
 ## Accessibility
 

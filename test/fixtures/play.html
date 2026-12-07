@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Play fixture</title>
+<link rel="stylesheet" href="../../dist/postdeck.css">
+<script defer src="../../dist/postdeck.js"></script>
+<article data-postdeck>
+  <h1>Play</h1>
+  <section id="own">
+    <h2>Wrapper with a listener that plays the audio</h2>
+    <div data-play data-noadvance><audio></audio></div>
+  </section>
+  <section id="cancel">
+    <h2>Wrapper with a listener that calls preventDefault()</h2>
+    <div data-play><audio></audio></div>
+  </section>
+  <section id="bare">
+    <h2>Wrapper without a listener</h2>
+    <div data-play><audio></audio></div>
+  </section>
+  <section id="media">
+    <h2>Audio without data-play, and a later data-play step</h2>
+    <audio></audio>
+    <p data-step data-play>Step</p>
+  </section>
+</article>
+<script>
+  // Fake playback so the test does not depend on a media file.
+  for (const a of document.querySelectorAll("audio")) {
+    let p = true;
+    Object.defineProperty(a, "paused", { get: () => p });
+    a.play = () => ((p = false), Promise.resolve());
+    a.pause = () => (p = true);
+  }
+  const toggle = (a) => (a.paused ? a.play() : a.pause());
+  document.querySelector("#own [data-play]").addEventListener("postdeck:play", (e) => toggle(e.currentTarget.querySelector("audio")));
+  document.querySelector("#cancel [data-play]").addEventListener("postdeck:play", (e) => e.preventDefault());
+</script>

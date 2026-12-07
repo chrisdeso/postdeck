@@ -452,6 +452,31 @@ test.describe("clip plugin", () => {
     expect(cls).toContain("pd-clip");
   });
 
+  test("A targets [data-play] before media and does not undo a listener", async ({ page }) => {
+    await page.goto("/test/fixtures/play.html#slide-2");
+    await page.waitForFunction(() => postdeck.presenting);
+    // go to slide i, step st, press A; return the event target's tag and whether the slide's audio plays
+    const pressA = (i, st = 0) =>
+      page.evaluate(([i, st]) => {
+        postdeck.go(i, st);
+        let tag;
+        document.addEventListener("postdeck:play", (e) => (tag = e.target.localName), { once: true });
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
+        return [tag, !postdeck.slides[i].querySelector("audio").paused];
+      }, [i, st]);
+    // the listener plays the audio without preventDefault(); postdeck leaves it playing
+    expect(await pressA(1)).toEqual(["div", true]);
+    expect(await pressA(1)).toEqual(["div", false]);
+    // preventDefault() stops the built-in toggle
+    expect(await pressA(2)).toEqual(["div", false]);
+    // no listener: postdeck toggles the audio inside the [data-play] element
+    expect(await pressA(3)).toEqual(["div", true]);
+    // the [data-play] step is hidden, so the audio gets the event and is toggled
+    expect(await pressA(4)).toEqual(["audio", true]);
+    // once the step is revealed, it is the target
+    expect((await pressA(4, 1))[0]).toBe("p");
+  });
+
   test("missing audio keeps the image and adds the note", async ({ page }) => {
     await open(page, "/examples/birdclef.html");
     await expect(page.locator("figure.pd-clip-missing figcaption")).toContainText("Audio plays in the live talk only.");
