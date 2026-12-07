@@ -80,6 +80,11 @@ test.describe("present mode", () => {
     const box = await page.locator(".pd-cur").boundingBox();
     const vp = page.viewportSize();
     expect(Math.max(box.width / vp.width, box.height / vp.height)).toBeGreaterThan(0.98);
+    // and nothing clips it: points near the corners of the slide hit the slide
+    const hits = await page.evaluate(({ x, y, width, height }) =>
+      [[x + 4, y + 4], [x + width - 4, y + height - 4], [x + width / 2, y + height / 2]].map(([px, py]) =>
+        !!document.elementFromPoint(Math.min(px, innerWidth - 1), Math.min(py, innerHeight - 1))?.closest(".pd-cur, .pd-ui")), box);
+    expect(hits).toEqual([true, true, true]);
 
     await page.keyboard.press("Escape");
     expect(await mode(page)).toBeNull();

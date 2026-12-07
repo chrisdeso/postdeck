@@ -1,9 +1,70 @@
 {
   "name": "postdeck",
   "version": "0.1.0",
-  "private": false,
+  "description": "Present a blog post as a 16:9 slideshow. Each <section> (or <h2>) of the post becomes a slide. One script, one stylesheet.",
+  "keywords": [
+    "slides",
+    "slideshow",
+    "presentation",
+    "blog",
+    "article",
+    "speaker-notes",
+    "no-build",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "author": "Chris de Sousa",
   "type": "module",
-  "scripts": {},
+  "exports": {
+    ".": {
+      "types": "./dist/postdeck.d.ts",
+      "import": "./dist/postdeck.esm.js",
+      "default": "./dist/postdeck.esm.js"
+    },
+    "./css": "./dist/postdeck.css",
+    "./postdeck.css": "./dist/postdeck.css",
+    "./iife": "./dist/postdeck.js",
+    "./clip": "./dist/postdeck-clip.js",
+    "./clip.css": "./dist/postdeck-clip.css",
+    "./llms.txt": "./llms.txt",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/postdeck.esm.js",
+  "module": "./dist/postdeck.esm.js",
+  "types": "./dist/postdeck.d.ts",
+  "unpkg": "./dist/postdeck.min.js",
+  "jsdelivr": "./dist/postdeck.min.js",
+  "style": "./dist/postdeck.css",
+  "files": [
+    "dist",
+    "src",
+    "llms.txt",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./dist/postdeck.js",
+    "./dist/postdeck.min.js",
+    "./dist/postdeck-clip.js",
+    "./dist/postdeck-clip.min.js",
+    "./src/auto.js",
+    "./src/plugins/clip.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "size": "node scripts/size.mjs",
+    "tokens": "node scripts/tokens.mjs",
+    "types": "tsc --noEmit -p test/types",
+    "lint": "publint",
+    "test:browsers": "playwright test",
+    "test": "npm run build && npm run size && npm run tokens && npm run types && npm run test:browsers",
+    "prepublishOnly": "npm test"
+  },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
