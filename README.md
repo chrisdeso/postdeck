@@ -6,20 +6,29 @@ Readers see the post as usual. The Present button, or Shift+F, shows it one slid
 
 Live pages, made with the code postdeck was extracted from: the [BirdCLEF post](https://chrisdeso.com/blog/2026/12/listening-to-the-pantanal/) and the [rtpscope talk](https://chrisdeso.com/rtpscope/talk/).
 
-## Install
+## Getting started
+
+1. Add two lines to the page's `<head>`:
+
+   ```html
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+   <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+   ```
+
+2. Put `data-postdeck` on the element that holds the post, usually its `<article>`.
+3. Open the page and click Present under the title, or press Shift+F.
+
+Save this as a `.html` file and open it:
 
 ```html
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes on caching</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
-```
 
-With a bundler: `npm install postdeck`, then `import postdeck from "postdeck"`, `import "postdeck/css"` and call `postdeck.init()`.
-
-About 16 KB of minified JavaScript (7 KB gzip) and 5.6 KB of CSS. No dependencies.
-
-## Example
-
-```html
 <article data-postdeck>
   <h1>Notes on caching</h1>
   <p>The heading and this paragraph make the title slide.</p>
@@ -40,7 +49,15 @@ About 16 KB of minified JavaScript (7 KB gzip) and 5.6 KB of CSS. No dependencie
 </article>
 ```
 
-Posts rendered from Markdown have no `<section>` tags. postdeck then starts a slide at each `<h2>`, so `data-postdeck` may be the only change you need. A footnotes section at the end is not a slide. More in [examples/](examples/).
+- Markdown posts: no `<section>` tags needed. Each `<h2>` starts a slide.
+- Step reveals: an element with `data-step` stays hidden until the next click.
+- Speaker notes: `<aside class="notes">` inside a slide. Press N or S while presenting to see them.
+- Check the markup: open the page with `?postdeck=validate` and read the browser console, or run `postdeck.validate()`. An empty array means no problems.
+- Jekyll, Hugo, Eleventy, Astro: put the two lines in the post layout's `<head>`, and `data-postdeck` on the element around the post body (`{{ content }}` in Jekyll and Eleventy, `{{ .Content }}` in Hugo, `<slot />` in Astro).
+- npm: `npm install postdeck`, then `import postdeck from "postdeck"`, `import "postdeck/css"` and `postdeck.init()`.
+- With an AI: give it [llms.txt](llms.txt) and your post, and ask "Add postdeck to this post as llms.txt describes, then run postdeck.validate() and fix what it reports." A longer prompt is in [Use with an AI](#use-with-an-ai).
+
+More pages in [examples/](examples/). About 16 KB of minified JavaScript (7 KB gzip) and 5.6 KB of CSS, no dependencies.
 
 ## Markup
 
