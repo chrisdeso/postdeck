@@ -10,7 +10,7 @@ First release.
 
 - Present mode: each direct-child `<section>` of the post is a slide, or the post is split at each `<h2>`. Section mode needs two or more direct-child sections, or one and no `<h2>`. Footnote sections (`.footnotes`, `data-footnotes`, `role="doc-endnotes"`) and `hidden` sections are never slides.
 - Title slide from the content before the first slide.
-- On an upright screen the stage takes the screen's shape (720 px wide by default), so text reflows at about twice the size of a scaled 16:9 slide. Print and the speaker view stay 16:9.
+- On an upright screen the stage takes the screen's shape (720 px wide by default), so text reflows at about twice the size of a scaled 16:9 slide. Print and the speaker window stay 16:9.
 - Steps with `data-step`.
 - Speaker notes in `<aside class="notes">`, shown under the slide (N) or in a speaker window with a timer and the next slide (S). Notes stay hidden in a `[data-postdeck]` post when the script does not load. `data-postdeck-notes="post"` on the root also shows them in the post. The speaker window's next-slide preview uses the deck's `data-postdeck-size`.
 - `data-only="post"`, `data-only="slides"`, `data-noadvance` and `data-play`. A sends a cancelable `postdeck:play` to the last revealed `[data-play]` on the slide, else to the last audio or video, then plays or pauses it unless a listener handled it.

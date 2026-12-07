@@ -8,7 +8,7 @@ const RUN = resolve(process.argv[2] || "");
 const results = JSON.parse(readFileSync(join(RUN, "results.json"), "utf8"));
 const date = RUN.split("/").pop();
 
-// Categorical slots of the dataviz reference palette (validated all-pairs, light surface), in order.
+// Categorical colours, in order, chosen so every pair stays distinct on the light background.
 // Claude models keep their slot; any other model directory (a local model, say) takes the next free one.
 const PALETTE = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"];
 const KNOWN = { haiku: ["Haiku", "claude-haiku-5-5"], sonnet: ["Sonnet", "claude-sonnet-5-5"], opus: ["Opus", "claude-opus-5-5"] };

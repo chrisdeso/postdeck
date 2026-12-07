@@ -513,7 +513,7 @@ const MESSAGES = {
   PD005: ["warn", "Step numbers have a gap or are not whole numbers. Steps run in sorted order.", "Number steps 1, 2, 3, or use bare data-step for document order."],
   PD006: ["warn", '<aside class="notes"> outside every slide is never shown.', "Move it inside the slide it belongs to."],
   PD007: ["warn", "Found reveal.js markup (.reveal wrapper or class=fragment).", 'Remove the .reveal and .slides wrappers and any Reveal.initialize() call. Replace class="fragment" with data-step.'],
-  PD010: ["warn", "Slide has no heading, so the speaker view and screen readers have no title for it.", "Start the slide with an <h2>."],
+  PD010: ["warn", "Slide has no heading, so the speaker window and screen readers have no title for it.", "Start the slide with an <h2>."],
   PD011: ["warn", "This <h2> is outside the <section> slides, so it is not a slide.", 'Mark sections that are not slides data-only="post", or put each slide in a <section>.'],
 };
 
