@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to store time series</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+<style>
+  :root {
+    --pd-bg: #ffffff;
+    --pd-fg: #1a1a1a;
+    --pd-stage: #e6e6e6;
+    --pd-accent: #0b6bcb;
+    --pd-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  article {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+  h1 { font-size: 2.2em; line-height: 1.15; margin: 0 0 0.5em; }
+  h2 { font-size: 1.5em; margin: 1.6em 0 0.5em; }
+  ul { padding-left: 1.2em; }
+  li { margin: 0.4em 0; }
+  .label { color: #5a5a5a; font-weight: 600; }
+</style>
+</head>
+<body>
+<!--
+  postdeck has no vertical (nested) slides and no reveal.js fragments.
+  Each section (A, B, C) is one flat <section> slide with its sub-points
+  stacked underneath the heading; data-step reveals them one per click
+  (data-step replaces class="fragment").
+-->
+<article data-postdeck>
+  <h1>Three ways to store time series</h1>
+  <p>Relational tables, columnar files, and dedicated databases.</p>
+
+  <section>
+    <h2>A. Relational tables</h2>
+    <ul>
+      <li data-step><span class="label">A1</span> One row per reading, indexed on (sensor_id, time)</li>
+      <li data-step><span class="label">A2</span> Partition by month to keep indexes small</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>B. Columnar files</h2>
+    <ul>
+      <li data-step><span class="label">B1</span> Parquet files per day, queried with DuckDB</li>
+      <li data-step><span class="label">B2</span> Great compression, slow single-row updates</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>C. Dedicated databases</h2>
+    <ul>
+      <li data-step><span class="label">C1</span> TimescaleDB, InfluxDB, ClickHouse</li>
+      <li data-step><span class="label">C2</span> Retention policies and downsampling built in</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Wrap-up</h2>
+    <p>Start with a table. Move when queries get slow.</p>
+  </section>
+</article>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving CI from Jenkins to GitHub Actions</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #555555;
+    --rule: #dddddd;
+    --accent: #0b5cad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a8a8a8;
+      --rule: #333333;
+      --accent: #6aa8e8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 3rem 16px 4rem;
+  }
+  section {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  section:first-child { border-top: 0; padding-top: 0; }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+  }
+  h2 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    margin: 0 0 0.75rem;
+  }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+  li { margin-bottom: 0.25rem; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>What I learned moving our CI from Jenkins to GitHub Actions</h1>
+    <p>Last spring our team retired a Jenkins server that had been running builds since 2017. It took six weeks, two rollbacks and one very long Friday. This post covers what went well, what broke, and what I would do differently.</p>
+  </section>
+
+  <section>
+    <h2>Why we moved</h2>
+    <p>The Jenkins box was a single virtual machine with 41 plugins. Nobody remembered why half of them were installed, and upgrading any one of them risked breaking the others. Builds queued for twenty minutes on busy afternoons because we only had three agents. Our code already lived on GitHub, so running CI next to it meant one less login and one less server to patch.</p>
+  </section>
+
+  <section>
+    <h2>Mapping jobs to workflows</h2>
+    <p>We had 23 Jenkins jobs. Most were simple: check out the code, install dependencies, run tests. Those became workflows in an afternoon. The hard ones were the five jobs that shared state through the Jenkins workspace, because a later stage expected files that an earlier stage left on disk. In Actions every job starts on a clean runner, so we had to pass those files explicitly with <code>upload-artifact</code> and <code>download-artifact</code>.</p>
+    <ul>
+      <li>Simple test jobs: 14, moved in two days</li>
+      <li>Deploy jobs: 4, moved in a week</li>
+      <li>Jobs with shared workspace state: 5, moved in three weeks</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Secrets and permissions</h2>
+    <p>Jenkins stored credentials in its own vault, and every job could read every secret. We used the move to fix that. Each workflow now declares the permissions it needs, and deploy secrets live in protected environments that require a review before a production run.</p>
+  </section>
+
+  <section>
+    <h2>What broke</h2>
+    <p>The first rollback came from caching. We cached the <code>node_modules</code> folder keyed on the lockfile, but one service installed a native module that was built for the wrong CPU on the new runners. Tests passed and the deploy crashed. The second rollback was simpler: a cron schedule written in Jenkins syntax ran at midnight UTC instead of midnight local time.</p>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <p>Median build time dropped from 14 minutes to 6. Queue time is now close to zero. We deleted the Jenkins server and its backups in August, which saved about 300 dollars a month.</p>
+  </section>
+
+  <section>
+    <h2>What I would do differently</h2>
+    <p>Move the stateful jobs first, not last. They hid every assumption we had about the build machine, and finding those assumptions early would have saved us both rollbacks.</p>
+  </section>
+</main>
+
+<script src="postdeck.js"></script>
+<script>
+  if (window.postdeck && typeof window.postdeck.init === "function") {
+    window.postdeck.init();
+  }
+</script>
+</body>
+</html>

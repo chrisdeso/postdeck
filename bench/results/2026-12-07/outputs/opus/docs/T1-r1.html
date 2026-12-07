@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I learned moving our CI from Jenkins to GitHub Actions</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #555;
+    --bg: #ffffff;
+    --rule: #dddddd;
+    --accent: #0b5cad;
+    --pd-bg: var(--bg);
+    --pd-fg: var(--text);
+    --pd-accent: var(--accent);
+    --pd-stage: #111;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #e8e8e8;
+      --muted: #aaa;
+      --bg: #161616;
+      --rule: #333;
+      --accent: #6aa8ee;
+      --pd-stage: #000;
+    }
+  }
+  html { background: var(--bg); color: var(--text); }
+  body {
+    margin: 0;
+    padding: 2.5rem 16px 4rem;
+    font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  article { max-width: 40rem; margin: 0 auto; }
+  h1 { font-size: 2em; line-height: 1.2; margin: 0 0 0.6em; }
+  h2 { font-size: 1.35em; line-height: 1.3; margin: 2em 0 0.5em; }
+  section + section { border-top: 1px solid var(--rule); }
+  ul { padding-left: 1.2em; }
+  li { margin: 0.25em 0; }
+  a { color: var(--accent); }
+  .big { font-size: 1.6em; line-height: 1.3; margin: 0.3em 0; }
+  .sub { color: var(--muted); }
+  html[data-pd-mode="present"] section { border-top: 0; }
+  html[data-pd-mode="present"] h2 { margin-top: 0; }
+</style>
+</head>
+<body>
+<article data-postdeck>
+  <h1>What I learned moving our CI from Jenkins to GitHub Actions</h1>
+  <p data-only="post">Last spring our team retired a Jenkins server that had been running builds since 2017. It took six weeks, two rollbacks and one very long Friday. This post covers what went well, what broke, and what I would do differently.</p>
+  <p data-only="slides" class="sub">Retiring a Jenkins server that ran builds since 2017: six weeks, two rollbacks, one very long Friday.</p>
+  <aside class="notes">Last spring our team retired a Jenkins server that had been running builds since 2017. This covers what went well, what broke, and what I would do differently.</aside>
+
+  <section>
+    <h2>Why we moved</h2>
+    <p data-only="post">The Jenkins box was a single virtual machine with 41 plugins. Nobody remembered why half of them were installed, and upgrading any one of them risked breaking the others. Builds queued for twenty minutes on busy afternoons because we only had three agents. Our code already lived on GitHub, so running CI next to it meant one less login and one less server to patch.</p>
+    <ul data-only="slides">
+      <li data-step>One VM, 41 plugins, half of them unexplained</li>
+      <li data-step>Upgrading one plugin risked breaking the others</li>
+      <li data-step>Twenty-minute queues with only three agents</li>
+      <li data-step>Code already on GitHub: one less login, one less server</li>
+    </ul>
+    <aside class="notes">The Jenkins box was a single virtual machine with 41 plugins. Nobody remembered why half of them were installed, and upgrading any one of them risked breaking the others. Builds queued for twenty minutes on busy afternoons because we only had three agents. Our code already lived on GitHub, so running CI next to it meant one less login and one less server to patch.</aside>
+  </section>
+
+  <section>
+    <h2>Mapping jobs to workflows</h2>
+    <p data-only="post">We had 23 Jenkins jobs. Most were simple: check out the code, install dependencies, run tests. Those became workflows in an afternoon. The hard ones were the five jobs that shared state through the Jenkins workspace, because a later stage expected files that an earlier stage left on disk. In Actions every job starts on a clean runner, so we had to pass those files explicitly with upload-artifact and download-artifact.</p>
+    <p data-only="slides">23 Jenkins jobs:</p>
+    <ul>
+      <li data-step>Simple test jobs: 14, moved in two days</li>
+      <li data-step>Deploy jobs: 4, moved in a week</li>
+      <li data-step>Jobs with shared workspace state: 5, moved in three weeks</li>
+    </ul>
+    <aside class="notes">Most jobs were simple: check out the code, install dependencies, run tests. Those became workflows in an afternoon. The hard ones were the five jobs that shared state through the Jenkins workspace, because a later stage expected files that an earlier stage left on disk. In Actions every job starts on a clean runner, so we had to pass those files explicitly with upload-artifact and download-artifact.</aside>
+  </section>
+
+  <section>
+    <h2>Secrets and permissions</h2>
+    <p data-only="post">Jenkins stored credentials in its own vault, and every job could read every secret. We used the move to fix that. Each workflow now declares the permissions it needs, and deploy secrets live in protected environments that require a review before a production run.</p>
+    <ul data-only="slides">
+      <li>Before: every job could read every secret</li>
+      <li data-step>After: each workflow declares the permissions it needs</li>
+      <li data-step>Deploy secrets live in protected environments with a review before production</li>
+    </ul>
+    <aside class="notes">Jenkins stored credentials in its own vault, and every job could read every secret. We used the move to fix that. Each workflow now declares the permissions it needs, and deploy secrets live in protected environments that require a review before a production run.</aside>
+  </section>
+
+  <section>
+    <h2>What broke</h2>
+    <p data-only="post">The first rollback came from caching. We cached the node_modules folder keyed on the lockfile, but one service installed a native module that was built for the wrong CPU on the new runners. Tests passed and the deploy crashed. The second rollback was simpler: a cron schedule written in Jenkins syntax ran at midnight UTC instead of midnight local time.</p>
+    <ul data-only="slides">
+      <li data-step>Rollback 1: cached node_modules held a native module built for the wrong CPU. Tests passed; the deploy crashed.</li>
+      <li data-step>Rollback 2: a Jenkins-syntax cron ran at midnight UTC, not local time.</li>
+    </ul>
+    <aside class="notes">The first rollback came from caching. We cached the node_modules folder keyed on the lockfile, but one service installed a native module that was built for the wrong CPU on the new runners. Tests passed and the deploy crashed. The second rollback was simpler: a cron schedule written in Jenkins syntax ran at midnight UTC instead of midnight local time.</aside>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <p data-only="post">Median build time dropped from 14 minutes to 6. Queue time is now close to zero. We deleted the Jenkins server and its backups in August, which saved about 300 dollars a month.</p>
+    <ul data-only="slides">
+      <li class="big" data-step>Median build: 14 min to 6 min</li>
+      <li class="big" data-step>Queue time: close to zero</li>
+      <li class="big" data-step>About $300 a month saved</li>
+    </ul>
+    <aside class="notes">Median build time dropped from 14 minutes to 6. Queue time is now close to zero. We deleted the Jenkins server and its backups in August, which saved about 300 dollars a month.</aside>
+  </section>
+
+  <section>
+    <h2>What I would do differently</h2>
+    <p>Move the stateful jobs first, not last. They hid every assumption we had about the build machine, and finding those assumptions early would have saved us both rollbacks.</p>
+    <aside class="notes">This is the one thing I would tell another team starting the same move.</aside>
+  </section>
+</article>
+</body>
+</html>

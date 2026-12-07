@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ten-minute code reviews</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+</head>
+<body>
+  <article data-postdeck>
+    <h1>Ten-minute code reviews</h1>
+    <p>Dana Ortiz</p>
+
+    <section>
+      <h2>The problem</h2>
+      <p>Our median pull request waits 26 hours for a first review.</p>
+      <aside class="notes">Pull requests sit for most of a day before anyone looks at them. Authors lose context while they wait, and the delay adds up across the whole team.</aside>
+    </section>
+
+    <section>
+      <h2>Small PRs</h2>
+      <p>Under 300 changed lines get reviewed 3x faster.</p>
+      <aside class="notes">Size is the lever we control most directly. If a change is large, split it before opening the pull request. Smaller changes are easier to review and quicker to approve.</aside>
+    </section>
+
+    <section>
+      <h2>Review in a fixed slot</h2>
+      <p>10:30 and 15:30 every day, 20 minutes each.</p>
+      <aside class="notes">Reviews happen at two set times each day. Everyone knows when reviews happen, so authors can plan around them. Twenty minutes is enough for a small pull request.</aside>
+    </section>
+
+    <section>
+      <h2>Checklist</h2>
+      <ul>
+        <li data-step>Tests pass</li>
+        <li data-step>Names are clear</li>
+        <li data-step>No new TODOs without an issue</li>
+      </ul>
+      <aside class="notes">Check these three items before approving. They catch the most common problems quickly, so the review can focus on the change itself.</aside>
+    </section>
+
+    <section>
+      <h2>Comment labels</h2>
+      <p data-step><strong>nit:</strong> a small style point. Optional.</p>
+      <p data-step><strong>question:</strong> the reviewer needs an answer.</p>
+      <p data-step><strong>blocking:</strong> must change before merge.</p>
+      <aside class="notes">Labels tell the author what must change. Without them, every comment looks equally urgent. Nit comments can be ignored, blocking comments must be fixed.</aside>
+    </section>
+
+    <section>
+      <h2>Results after one month</h2>
+      <p data-step>First review in 4 hours.</p>
+      <p data-step>Fewer reverted merges.</p>
+      <aside class="notes">After one month, the first review arrives in about 4 hours, down from 26. We also see fewer reverted merges. Mention that these are early numbers from one month of data.</aside>
+    </section>
+  </article>
+</body>
+</html>

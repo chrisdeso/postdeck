@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to store time series</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+</head>
+<body>
+<article data-postdeck>
+  <h1>Three ways to store time series</h1>
+  <p>Relational tables, columnar files, and dedicated databases.</p>
+
+  <section>
+    <h2>A: Relational tables</h2>
+    <ul>
+      <li data-step>A1: One row per reading, indexed on (sensor_id, time)</li>
+      <li data-step>A2: Partition by month to keep indexes small</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>B: Columnar files</h2>
+    <ul>
+      <li data-step>B1: Parquet files per day, queried with DuckDB</li>
+      <li data-step>B2: Great compression, slow single-row updates</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>C: Dedicated databases</h2>
+    <ul>
+      <li data-step>C1: TimescaleDB, InfluxDB, ClickHouse</li>
+      <li data-step>C2: Retention policies and downsampling built in</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Wrap-up</h2>
+    <p>Start with a table, move when queries get slow.</p>
+  </section>
+</article>
+</body>
+</html>

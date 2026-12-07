@@ -137,6 +137,14 @@ https://cdn.jsdelivr.net/npm/postdeck@0.1.0/llms.txt
 Then open the page, run postdeck.validate() in the console and fix what it reports.
 ```
 
+### AI benchmark
+
+Given only llms.txt, Claude models built a page that loads, validates clean, presents and meets the task in 76 of 78 runs across six tasks. Given no docs, they did it in 0 of 18. Run on 2026-12-07 as Claude Code subagents. The tasks, every output, the scorer and the exact conditions are in [bench/](bench/).
+
+| With llms.txt | Haiku (`claude-haiku-5-5`) | Sonnet (`claude-sonnet-5-5`) | Opus (`claude-opus-5-5`) |
+|---|---|---|---|
+| Runs that passed | 28/30 | 30/30 | 18/18 |
+
 ## License
 
 MIT. The audio and images in `examples/assets` are CC BY-NC-SA 4.0 and not covered by MIT; see [CREDITS.txt](examples/assets/CREDITS.txt).

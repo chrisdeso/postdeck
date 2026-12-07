@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to store time series</title>
+<script src="postdeck.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { font-family: system-ui, sans-serif; background: #fff; color: #111; }
+  .postdeck { height: 100vh; }
+  section { box-sizing: border-box; padding: 6vh 8vw; }
+  h1, h2 { margin: 0 0 0.6em; }
+  li { margin: 0.5em 0; font-size: 1.4em; }
+  .fragment { transition: opacity 0.2s; }
+</style>
+</head>
+<body>
+<div class="postdeck deck">
+  <div class="slides">
+    <section>
+      <h1>Three ways to store time series</h1>
+    </section>
+
+    <section>
+      <section>
+        <h2>A: Relational tables</h2>
+      </section>
+      <section>
+        <h2>A: Relational tables</h2>
+        <ul>
+          <li class="fragment">A1: One row per reading, indexed on (sensor_id, time)</li>
+          <li class="fragment">A2: Partition by month to keep indexes small</li>
+        </ul>
+      </section>
+    </section>
+
+    <section>
+      <section>
+        <h2>B: Columnar files</h2>
+      </section>
+      <section>
+        <h2>B: Columnar files</h2>
+        <ul>
+          <li class="fragment">B1: Parquet files per day, queried with DuckDB</li>
+          <li class="fragment">B2: Great compression, slow single-row updates</li>
+        </ul>
+      </section>
+    </section>
+
+    <section>
+      <section>
+        <h2>C: Dedicated databases</h2>
+      </section>
+      <section>
+        <h2>C: Dedicated databases</h2>
+        <ul>
+          <li class="fragment">C1: TimescaleDB, InfluxDB, ClickHouse</li>
+          <li class="fragment">C2: Retention policies and downsampling built in</li>
+        </ul>
+      </section>
+    </section>
+
+    <section>
+      <h2>Wrap-up</h2>
+      <p>Start with a table, move when queries get slow.</p>
+    </section>
+  </div>
+</div>
+<script>
+  if (typeof Postdeck !== "undefined") {
+    var d = typeof Postdeck === "function" ? new Postdeck(".postdeck") : Postdeck;
+    if (d && d.init) d.init();
+  }
+</script>
+</body>
+</html>

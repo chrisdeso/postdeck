@@ -1,0 +1,22 @@
+You are given a task that uses a small JavaScript library, postdeck. No documentation is provided.
+
+Task:
+Make a presentation from this content with postdeck, like reveal.js: I want vertical slides, so each section (A, B, C) has its sub-points stacked underneath it, and fragments so the bullets appear one by one. Standalone HTML page.
+
+Reply with the complete HTML file only, no explanation.
+
+----- content.txt -----
+Title: Three ways to store time series
+
+Section A: Relational tables
+  - A1: One row per reading, indexed on (sensor_id, time)
+  - A2: Partition by month to keep indexes small
+Section B: Columnar files
+  - B1: Parquet files per day, queried with DuckDB
+  - B2: Great compression, slow single-row updates
+Section C: Dedicated databases
+  - C1: TimescaleDB, InfluxDB, ClickHouse
+  - C2: Retention policies and downsampling built in
+
+Wrap-up: start with a table, move when queries get slow.
+

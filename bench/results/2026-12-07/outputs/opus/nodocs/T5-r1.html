@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to store time series</title>
+<!--
+  postdeck: no documentation was available, so this page assumes a
+  reveal.js-style API: .postdeck > .slides > section, nested <section>
+  elements for vertical stacks, class="fragment" for step-by-step items,
+  and a global Postdeck.init(). If postdeck.js is missing or exposes a
+  different API, the small inline runner at the bottom takes over so the
+  page still works on its own.
+-->
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #16181d;
+    --muted: #5d636f;
+    --rule: #d9dce1;
+    --accent: #0b6e4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121418;
+      --fg: #eceef1;
+      --muted: #9aa1ad;
+      --rule: #2c3038;
+      --accent: #4fc79c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  .postdeck, .postdeck .slides { position: absolute; inset: 0; }
+  .postdeck section {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh max(16px, 8vw);
+  }
+  /* a horizontal slot that holds a vertical stack is only a wrapper */
+  .postdeck .slides > section.stack { padding: 0; }
+  .postdeck section.present { display: flex; }
+
+  h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.1; margin: 0 0 .4em; }
+  h2 { font-size: clamp(1.6rem, 4.5vw, 3rem); line-height: 1.15; margin: 0 0 .6em; }
+  .section-label { color: var(--accent); font-weight: 600; font-size: clamp(1rem, 2.4vw, 1.4rem); margin: 0 0 .3em; }
+  p.lead { color: var(--muted); font-size: clamp(1.1rem, 2.6vw, 1.6rem); margin: 0; }
+  ul { margin: 0; padding-left: 1.2em; font-size: clamp(1.15rem, 3vw, 2rem); line-height: 1.5; }
+  li + li { margin-top: .35em; }
+  li::marker { color: var(--accent); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+
+  .fragment { opacity: 0; transition: opacity .25s ease; }
+  .fragment.visible { opacity: 1; }
+
+  .nav {
+    position: fixed;
+    right: 16px;
+    bottom: 14px;
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+  }
+  .nav button {
+    width: 36px; height: 36px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: .3; cursor: default; }
+  .counter {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    color: var(--muted);
+    font-size: 14px;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<div class="postdeck">
+  <div class="slides">
+
+    <section>
+      <h1>Three ways to store time series</h1>
+      <p class="lead">Relational tables, columnar files, dedicated databases</p>
+    </section>
+
+    <section>
+      <section>
+        <p class="section-label">A</p>
+        <h2>Relational tables</h2>
+        <ul>
+          <li class="fragment">One row per reading</li>
+          <li class="fragment">Partition by month</li>
+        </ul>
+      </section>
+      <section>
+        <p class="section-label">A1</p>
+        <h2>One row per reading</h2>
+        <ul>
+          <li class="fragment">Each sensor reading is its own row</li>
+          <li class="fragment">Indexed on <code>(sensor_id, time)</code></li>
+        </ul>
+      </section>
+      <section>
+        <p class="section-label">A2</p>
+        <h2>Partition by month</h2>
+        <ul>
+          <li class="fragment">One partition per month</li>
+          <li class="fragment">Keeps indexes small</li>
+        </ul>
+      </section>
+    </section>
+
+    <section>
+      <section>
+        <p class="section-label">B</p>
+        <h2>Columnar files</h2>
+        <ul>
+          <li class="fragment">Parquet files per day</li>
+          <li class="fragment">Compression vs. updates</li>
+        </ul>
+      </section>
+      <section>
+        <p class="section-label">B1</p>
+        <h2>Parquet files per day</h2>
+        <ul>
+          <li class="fragment">One Parquet file per day</li>
+          <li class="fragment">Queried with DuckDB</li>
+        </ul>
+      </section>
+      <section>
+        <p class="section-label">B2</p>
+        <h2>Compression vs. updates</h2>
+        <ul>
+          <li class="fragment">Great compression</li>
+          <li class="fragment">Slow single-row updates</li>
+        </ul>
+      </section>
+    </section>
+
+    <section>
+      <section>
+        <p class="section-label">C</p>
+        <h2>Dedicated databases</h2>
+        <ul>
+          <li class="fragment">TimescaleDB, InfluxDB, ClickHouse</li>
+          <li class="fragment">Retention and downsampling built in</li>
+        </ul>
+      </section>
+      <section>
+        <p class="section-label">C1</p>
+        <h2>The options</h2>
+        <ul>
+          <li class="fragment">TimescaleDB</li>
+          <li class="fragment">InfluxDB</li>
+          <li class="fragment">ClickHouse</li>
+        </ul>
+      </section>
+      <section>
+        <p class="section-label">C2</p>
+        <h2>Built in</h2>
+        <ul>
+          <li class="fragment">Retention policies</li>
+          <li class="fragment">Downsampling</li>
+        </ul>
+      </section>
+    </section>
+
+    <section>
+      <h2>Wrap-up</h2>
+      <ul>
+        <li class="fragment">Start with a table</li>
+        <li class="fragment">Move when queries get slow</li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+<div class="counter" aria-live="polite"></div>
+<nav class="nav" aria-label="Slide navigation">
+  <button type="button" data-go="left" aria-label="Previous section">&larr;</button>
+  <button type="button" data-go="up" aria-label="Up">&uarr;</button>
+  <button type="button" data-go="down" aria-label="Down">&darr;</button>
+  <button type="button" data-go="right" aria-label="Next section">&rarr;</button>
+</nav>
+
+<script src="postdeck.js"></script>
+<script>
+(function () {
+  var lib = window.Postdeck || window.postdeck;
+  var opts = { hash: true, keyboard: true, controls: true, transition: "none" };
+  if (lib) {
+    try {
+      if (typeof lib.init === "function") { lib.init(opts); return; }
+      if (typeof lib === "function") { new lib(document.querySelector(".postdeck"), opts); return; }
+    } catch (e) { /* fall through to the inline runner */ }
+  }
+
+  // Inline runner: vertical stacks + fragments, reveal.js-style keys.
+  var columns = Array.prototype.map.call(
+    document.querySelectorAll(".postdeck .slides > section"),
+    function (col) {
+      var kids = col.querySelectorAll(":scope > section");
+      if (kids.length) { col.classList.add("stack"); return { el: col, rows: Array.prototype.slice.call(kids) }; }
+      return { el: col, rows: [col] };
+    }
+  );
+  var h = 0, v = 0;
+  var counter = document.querySelector(".counter");
+  var btn = {};
+  document.querySelectorAll(".nav button").forEach(function (b) { btn[b.dataset.go] = b; });
+
+  function slide() { return columns[h].rows[v]; }
+  function frags() { return Array.prototype.slice.call(slide().querySelectorAll(".fragment")); }
+  function shown() { return frags().filter(function (f) { return f.classList.contains("visible"); }).length; }
+
+  function show(nh, nv, revealAll) {
+    columns.forEach(function (c) {
+      c.el.classList.remove("present");
+      c.rows.forEach(function (r) { r.classList.remove("present"); });
+    });
+    h = nh; v = nv;
+    columns[h].el.classList.add("present");
+    slide().classList.add("present");
+    frags().forEach(function (f) { f.classList.toggle("visible", !!revealAll); });
+    counter.textContent = (h + 1) + (columns[h].rows.length > 1 ? "." + (v + 1) : "") + " / " + columns.length;
+    btn.left.disabled = h === 0;
+    btn.right.disabled = h === columns.length - 1;
+    btn.up.disabled = v === 0;
+    btn.down.disabled = v === columns[h].rows.length - 1;
+    try { history.replaceState(null, "", "#/" + h + (v ? "/" + v : "")); } catch (e) {}
+  }
+
+  function left()  { if (h > 0) show(h - 1, 0, true); }
+  function right() { if (h < columns.length - 1) show(h + 1, 0, false); }
+  function up()    { if (v > 0) show(h, v - 1, true); }
+  function down()  { if (v < columns[h].rows.length - 1) show(h, v + 1, false); }
+
+  function next() {
+    var f = frags(), n = shown();
+    if (n < f.length) { f[n].classList.add("visible"); return; }
+    if (v < columns[h].rows.length - 1) down(); else right();
+  }
+  function prev() {
+    var f = frags(), n = shown();
+    if (n > 0) { f[n - 1].classList.remove("visible"); return; }
+    if (v > 0) up();
+    else if (h > 0) { var p = columns[h - 1]; show(h - 1, p.rows.length - 1, true); }
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case "ArrowRight": right(); break;
+      case "ArrowLeft":  left();  break;
+      case "ArrowDown":  down();  break;
+      case "ArrowUp":    up();    break;
+      case " ": case "PageDown": case "Enter": case "n": next(); break;
+      case "PageUp": case "Backspace": case "p": prev(); break;
+      case "Home": show(0, 0, false); break;
+      case "End":  show(columns.length - 1, 0, false); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  btn.left.addEventListener("click", left);
+  btn.right.addEventListener("click", right);
+  btn.up.addEventListener("click", up);
+  btn.down.addEventListener("click", down);
+  document.querySelector(".slides").addEventListener("click", next);
+
+  var m = /^#\/(\d+)(?:\/(\d+))?/.exec(location.hash);
+  var sh = m ? Math.min(+m[1], columns.length - 1) : 0;
+  var sv = m && m[2] ? Math.min(+m[2], columns[sh].rows.length - 1) : 0;
+  show(sh, sv, false);
+})();
+</script>
+</body>
+</html>

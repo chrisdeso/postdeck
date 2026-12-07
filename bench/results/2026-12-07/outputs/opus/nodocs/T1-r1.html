@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving CI from Jenkins to GitHub Actions</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1b1b1b;
+    --muted: #5a5a5a;
+    --rule: #dddddd;
+    --accent: #0b5cad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414;
+      --text: #e8e8e8;
+      --muted: #a6a6a6;
+      --rule: #333333;
+      --accent: #6aa8ec;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  article {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 16px 80px;
+  }
+  section + section {
+    border-top: 1px solid var(--rule);
+    margin-top: 40px;
+    padding-top: 8px;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 24px;
+  }
+  h2 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin: 24px 0 12px;
+  }
+  p, ul { margin: 0 0 16px; }
+  ul { padding-left: 1.25em; }
+  li { margin-bottom: 4px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<article>
+
+<section>
+  <h1>What I learned moving our CI from Jenkins to GitHub Actions</h1>
+  <p>Last spring our team retired a Jenkins server that had been running builds since 2017. It took six weeks, two rollbacks and one very long Friday. This post covers what went well, what broke, and what I would do differently.</p>
+</section>
+
+<section>
+  <h2>Why we moved</h2>
+  <p>The Jenkins box was a single virtual machine with 41 plugins. Nobody remembered why half of them were installed, and upgrading any one of them risked breaking the others. Builds queued for twenty minutes on busy afternoons because we only had three agents. Our code already lived on GitHub, so running CI next to it meant one less login and one less server to patch.</p>
+</section>
+
+<section>
+  <h2>Mapping jobs to workflows</h2>
+  <p>We had 23 Jenkins jobs. Most were simple: check out the code, install dependencies, run tests. Those became workflows in an afternoon. The hard ones were the five jobs that shared state through the Jenkins workspace, because a later stage expected files that an earlier stage left on disk. In Actions every job starts on a clean runner, so we had to pass those files explicitly with <code>upload-artifact</code> and <code>download-artifact</code>.</p>
+  <ul>
+    <li>Simple test jobs: 14, moved in two days</li>
+    <li>Deploy jobs: 4, moved in a week</li>
+    <li>Jobs with shared workspace state: 5, moved in three weeks</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Secrets and permissions</h2>
+  <p>Jenkins stored credentials in its own vault, and every job could read every secret. We used the move to fix that. Each workflow now declares the permissions it needs, and deploy secrets live in protected environments that require a review before a production run.</p>
+</section>
+
+<section>
+  <h2>What broke</h2>
+  <p>The first rollback came from caching. We cached the <code>node_modules</code> folder keyed on the lockfile, but one service installed a native module that was built for the wrong CPU on the new runners. Tests passed and the deploy crashed. The second rollback was simpler: a cron schedule written in Jenkins syntax ran at midnight UTC instead of midnight local time.</p>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <p>Median build time dropped from 14 minutes to 6. Queue time is now close to zero. We deleted the Jenkins server and its backups in August, which saved about 300 dollars a month.</p>
+</section>
+
+<section>
+  <h2>What I would do differently</h2>
+  <p>Move the stateful jobs first, not last. They hid every assumption we had about the build machine, and finding those assumptions early would have saved us both rollbacks.</p>
+</section>
+
+</article>
+<script src="postdeck.js"></script>
+</body>
+</html>

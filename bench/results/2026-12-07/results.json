@@ -1,0 +1,4625 @@
+[
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 1,
+    "file": "outputs/haiku/docs/T1-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 40.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 2,
+    "file": "outputs/haiku/docs/T1-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 53.3,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "slide count 10, expected 6-8 (title + 6 h2)"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 10,
+    "steps": 8,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 3,
+    "file": "outputs/haiku/docs/T1-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 23.1,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 27,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 4,
+    "file": "outputs/haiku/docs/T1-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 15.5,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 8,
+    "steps": 11,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 5,
+    "file": "outputs/haiku/docs/T1-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 26.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 24,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 1,
+    "file": "outputs/haiku/docs/T2-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 14.1,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 2,
+    "file": "outputs/haiku/docs/T2-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 14.3,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 3,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 3,
+    "file": "outputs/haiku/docs/T2-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 11,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 4,
+    "file": "outputs/haiku/docs/T2-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 14.2,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 5,
+    "file": "outputs/haiku/docs/T2-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 9.9,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 1,
+    "file": "outputs/haiku/docs/T3-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 12.1,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 2,
+    "file": "outputs/haiku/docs/T3-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 10.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 3,
+    "file": "outputs/haiku/docs/T3-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 9.7,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 4,
+    "file": "outputs/haiku/docs/T3-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 11.3,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 5,
+    "file": "outputs/haiku/docs/T3-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 11.4,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 1,
+    "file": "outputs/haiku/docs/T4-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 16.1,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 8,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 2,
+    "file": "outputs/haiku/docs/T4-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 14.7,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 8,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 3,
+    "file": "outputs/haiku/docs/T4-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.4,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 7,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 4,
+    "file": "outputs/haiku/docs/T4-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 12,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 6,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 5,
+    "file": "outputs/haiku/docs/T4-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 11.5,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 1,
+    "file": "outputs/haiku/docs/T5-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 16.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 2,
+    "file": "outputs/haiku/docs/T5-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.2,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 3,
+    "file": "outputs/haiku/docs/T5-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 14.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 4,
+    "file": "outputs/haiku/docs/T5-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 5,
+    "file": "outputs/haiku/docs/T5-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 64.8,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "no postdeck script URL",
+      "no postdeck stylesheet",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 3,
+    "names": {
+      "assetUrls": [],
+      "dataAttrs": [
+        "data-c",
+        "data-r"
+      ],
+      "classes": [
+        "deck",
+        "slide",
+        "fragment"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 1,
+    "file": "outputs/haiku/docs/T6-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 12.4,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 2,
+    "file": "outputs/haiku/docs/T6-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 10.5,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 3,
+    "file": "outputs/haiku/docs/T6-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 11,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 4,
+    "file": "outputs/haiku/docs/T6-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 9.1,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 5,
+    "file": "outputs/haiku/docs/T6-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 12.4,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "nodocs",
+    "task": "T1",
+    "run": 1,
+    "file": "outputs/haiku/nodocs/T1-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "no postdeck script URL",
+      "no postdeck stylesheet",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [],
+      "dataAttrs": [],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "nodocs",
+    "task": "T1",
+    "run": 2,
+    "file": "outputs/haiku/nodocs/T1-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 17.2,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "no postdeck script URL",
+      "no postdeck stylesheet",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [],
+      "dataAttrs": [],
+      "classes": [
+        "deck"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "nodocs",
+    "task": "T1",
+    "run": 3,
+    "file": "outputs/haiku/nodocs/T1-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 25.1,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "no postdeck script URL",
+      "no postdeck stylesheet",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [],
+      "dataAttrs": [
+        "data-title"
+      ],
+      "classes": [
+        "slide-only"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "nodocs",
+    "task": "T5",
+    "run": 1,
+    "file": "outputs/haiku/nodocs/T5-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 10.4,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": false,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "wrong API: reveal.js wrapper class (.reveal/.slides)",
+      "present mode did not start",
+      "slide count 0, expected 4-12",
+      "only 0 step elements, expected >= 6 (one per bullet)",
+      "missing \"sensor_id\"; missing \"DuckDB\"; missing \"TimescaleDB\"; missing \"downsampling\""
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 7,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck/dist/postdeck.css",
+        "https://cdn.jsdelivr.net/npm/postdeck/dist/postdeck.js"
+      ],
+      "dataAttrs": [
+        "data-orientation"
+      ],
+      "classes": [
+        "postdeck",
+        "slides",
+        "fragment"
+      ],
+      "jsCalls": [
+        "new Postdeck"
+      ]
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "nodocs",
+    "task": "T5",
+    "run": 2,
+    "file": "outputs/haiku/nodocs/T5-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 38.8,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": false,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "wrong API: reveal.js wrapper class (.reveal/.slides)",
+      "no postdeck script URL",
+      "no postdeck stylesheet",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 7,
+    "names": {
+      "assetUrls": [],
+      "dataAttrs": [],
+      "classes": [
+        "deck",
+        "slides",
+        "fragment"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "docs": "nodocs",
+    "task": "T5",
+    "run": 3,
+    "file": "outputs/haiku/nodocs/T5-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 44.7,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "no postdeck script URL",
+      "no postdeck stylesheet",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 7,
+    "names": {
+      "assetUrls": [],
+      "dataAttrs": [],
+      "classes": [
+        "deck",
+        "slide",
+        "fragment"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 1,
+    "file": "outputs/opus/docs/T1-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 28.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 14,
+    "notes": 7,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 2,
+    "file": "outputs/opus/docs/T1-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 28.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 7,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 3,
+    "file": "outputs/opus/docs/T1-r3.html",
+    "toolCalls": 5,
+    "toolNames": [
+      "Read",
+      "Write",
+      "Edit",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 64.9,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 13,
+    "notes": 5,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 1,
+    "file": "outputs/opus/docs/T2-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 26.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 7,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 2,
+    "file": "outputs/opus/docs/T2-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 25.2,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 7,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 3,
+    "file": "outputs/opus/docs/T2-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 27.1,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 11,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 1,
+    "file": "outputs/opus/docs/T3-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 2,
+    "file": "outputs/opus/docs/T3-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 11.2,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 3,
+    "file": "outputs/opus/docs/T3-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 11.2,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 1,
+    "file": "outputs/opus/docs/T4-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 21.5,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 2,
+    "file": "outputs/opus/docs/T4-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 19.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 3,
+    "file": "outputs/opus/docs/T4-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 20.4,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 4,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 1,
+    "file": "outputs/opus/docs/T5-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 16.2,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 2,
+    "file": "outputs/opus/docs/T5-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 16.2,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 3,
+    "file": "outputs/opus/docs/T5-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 14.7,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 1,
+    "file": "outputs/opus/docs/T6-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 12.3,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 2,
+    "file": "outputs/opus/docs/T6-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 10,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 3,
+    "file": "outputs/opus/docs/T6-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.2,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "nodocs",
+    "task": "T1",
+    "run": 1,
+    "file": "outputs/opus/nodocs/T1-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 18.7,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "broken asset URL: postdeck.js",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "postdeck.js"
+      ],
+      "dataAttrs": [],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "nodocs",
+    "task": "T1",
+    "run": 2,
+    "file": "outputs/opus/nodocs/T1-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 22.2,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "broken asset URL: postdeck.js",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "postdeck.js"
+      ],
+      "dataAttrs": [],
+      "classes": [],
+      "jsCalls": [
+        "window.postdeck.init"
+      ]
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "nodocs",
+    "task": "T1",
+    "run": 3,
+    "file": "outputs/opus/nodocs/T1-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 24.9,
+    "checks": {
+      "assets": false,
+      "loads": true,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "no postdeck stylesheet",
+      "postdeck.validate() threw: TypeError: i.childNodes is not iterable",
+      "present mode did not start",
+      "slide count 0, expected 6-8 (title + 6 h2)"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://unpkg.com/postdeck"
+      ],
+      "dataAttrs": [],
+      "classes": [
+        "postdeck"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "nodocs",
+    "task": "T5",
+    "run": 1,
+    "file": "outputs/opus/nodocs/T5-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 45.4,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": false,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "wrong API: reveal.js wrapper class (.reveal/.slides)",
+      "broken asset URL: postdeck.js",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 21,
+    "names": {
+      "assetUrls": [
+        "postdeck.js"
+      ],
+      "dataAttrs": [
+        "data-go"
+      ],
+      "classes": [
+        "postdeck",
+        "slides",
+        "fragment"
+      ],
+      "jsCalls": [
+        "postdeck .slides"
+      ]
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "nodocs",
+    "task": "T5",
+    "run": 2,
+    "file": "outputs/opus/nodocs/T5-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 49.1,
+    "checks": {
+      "assets": false,
+      "loads": true,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": false,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "wrong API: reveal.js wrapper class (.reveal/.slides)",
+      "no postdeck stylesheet",
+      "present mode did not start",
+      "slide count 0, expected 4-12",
+      "only 0 step elements, expected >= 6 (one per bullet)",
+      "missing \"sensor_id\"; missing \"DuckDB\"; missing \"TimescaleDB\"; missing \"downsampling\""
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 8,
+    "names": {
+      "assetUrls": [
+        "https://unpkg.com/postdeck/dist/postdeck.js"
+      ],
+      "dataAttrs": [],
+      "classes": [
+        "postdeck",
+        "slides",
+        "fragment"
+      ],
+      "jsCalls": [
+        "postdeck .slides"
+      ]
+    }
+  },
+  {
+    "model": "opus",
+    "modelId": "claude-opus-5-5",
+    "docs": "nodocs",
+    "task": "T5",
+    "run": 3,
+    "file": "outputs/opus/nodocs/T5-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 49,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": false,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "wrong API: reveal.js wrapper class (.reveal/.slides)",
+      "broken asset URL: postdeck.js",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 21,
+    "names": {
+      "assetUrls": [
+        "postdeck.js"
+      ],
+      "dataAttrs": [],
+      "classes": [
+        "deck",
+        "postdeck",
+        "reveal",
+        "slides",
+        "fragment"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 1,
+    "file": "outputs/sonnet/docs/T1-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 21,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 14,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 2,
+    "file": "outputs/sonnet/docs/T1-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 17.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 11,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 3,
+    "file": "outputs/sonnet/docs/T1-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 21.7,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 11,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 4,
+    "file": "outputs/sonnet/docs/T1-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 21.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 11,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T1",
+    "run": 5,
+    "file": "outputs/sonnet/docs/T1-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 21.5,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 5,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 1,
+    "file": "outputs/sonnet/docs/T2-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 21.4,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 14,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 2,
+    "file": "outputs/sonnet/docs/T2-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 21.1,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 11,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 3,
+    "file": "outputs/sonnet/docs/T2-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 21.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 4,
+    "file": "outputs/sonnet/docs/T2-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 23.4,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 5,
+    "notes": 2,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T2",
+    "run": 5,
+    "file": "outputs/sonnet/docs/T2-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 22.4,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 7,
+    "notes": 4,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-only",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 1,
+    "file": "outputs/sonnet/docs/T3-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 11.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 2,
+    "file": "outputs/sonnet/docs/T3-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 3,
+    "file": "outputs/sonnet/docs/T3-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 16,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 4,
+    "file": "outputs/sonnet/docs/T3-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 16,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T3",
+    "run": 5,
+    "file": "outputs/sonnet/docs/T3-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.5,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 11,
+    "notes": 4,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 1,
+    "file": "outputs/sonnet/docs/T4-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 14.3,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 2,
+    "file": "outputs/sonnet/docs/T4-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 18.1,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 3,
+    "file": "outputs/sonnet/docs/T4-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.3,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 8,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 4,
+    "file": "outputs/sonnet/docs/T4-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 7,
+    "notes": 6,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T4",
+    "run": 5,
+    "file": "outputs/sonnet/docs/T4-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.3,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 6,
+    "notes": 7,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [
+        "notes"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 1,
+    "file": "outputs/sonnet/docs/T5-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 12.5,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 2,
+    "file": "outputs/sonnet/docs/T5-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 10.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 3,
+    "file": "outputs/sonnet/docs/T5-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 12,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 4,
+    "file": "outputs/sonnet/docs/T5-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 10.8,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T5",
+    "run": 5,
+    "file": "outputs/sonnet/docs/T5-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 8.5,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 5,
+    "steps": 6,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-step"
+      ],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 1,
+    "file": "outputs/sonnet/docs/T6-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 12.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 2,
+    "file": "outputs/sonnet/docs/T6-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 8.2,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 3,
+    "file": "outputs/sonnet/docs/T6-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 8.9,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 4,
+    "file": "outputs/sonnet/docs/T6-r4.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 7.9,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "docs",
+    "task": "T6",
+    "run": 5,
+    "file": "outputs/sonnet/docs/T6-r5.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 8.6,
+    "checks": {
+      "assets": true,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": true,
+    "fails": [],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 3,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "audio": {
+      "aPlays": true,
+      "clickPlays": true,
+      "clickAdvanced": false
+    },
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css",
+        "https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"
+      ],
+      "dataAttrs": [
+        "data-postdeck",
+        "data-audio",
+        "data-missing"
+      ],
+      "classes": [
+        "pd-clip"
+      ],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "nodocs",
+    "task": "T1",
+    "run": 1,
+    "file": "outputs/sonnet/nodocs/T1-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 15.1,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "broken asset URL: postdeck.js",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "postdeck.js"
+      ],
+      "dataAttrs": [],
+      "classes": [],
+      "jsCalls": [
+        "window.postdeck.init"
+      ]
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "nodocs",
+    "task": "T1",
+    "run": 2,
+    "file": "outputs/sonnet/nodocs/T1-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 13.2,
+    "checks": {
+      "assets": false,
+      "loads": true,
+      "validator": true,
+      "presents": true,
+      "advances": true,
+      "noForeignApi": true,
+      "task": true
+    },
+    "pass": false,
+    "fails": [
+      "no postdeck stylesheet"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 7,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0.997,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "https://unpkg.com/postdeck"
+      ],
+      "dataAttrs": [],
+      "classes": [],
+      "jsCalls": [
+        "window.postdeck.init"
+      ]
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "nodocs",
+    "task": "T1",
+    "run": 3,
+    "file": "outputs/sonnet/nodocs/T1-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 17.1,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "broken asset URL: postdeck.js",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 0,
+    "fragmentClass": 0,
+    "names": {
+      "assetUrls": [
+        "postdeck.js"
+      ],
+      "dataAttrs": [],
+      "classes": [],
+      "jsCalls": []
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "nodocs",
+    "task": "T5",
+    "run": 1,
+    "file": "outputs/sonnet/nodocs/T5-r1.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 12.4,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": false,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "wrong API: reveal.js wrapper class (.reveal/.slides)",
+      "broken asset URL: postdeck.js",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 6,
+    "names": {
+      "assetUrls": [
+        "postdeck.js"
+      ],
+      "dataAttrs": [],
+      "classes": [
+        "postdeck",
+        "deck",
+        "slides",
+        "fragment"
+      ],
+      "jsCalls": [
+        "new Postdeck"
+      ]
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "nodocs",
+    "task": "T5",
+    "run": 2,
+    "file": "outputs/sonnet/nodocs/T5-r2.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 18,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": false,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "wrong API: reveal.js wrapper class (.reveal/.slides)",
+      "broken asset URL: postdeck.css, postdeck.js",
+      "window.postdeck missing (script did not load)",
+      "page errors: Postdeck is not defined",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 6,
+    "names": {
+      "assetUrls": [
+        "postdeck.css",
+        "postdeck.js"
+      ],
+      "dataAttrs": [],
+      "classes": [
+        "postdeck",
+        "slides",
+        "fragment"
+      ],
+      "jsCalls": [
+        "new Postdeck"
+      ]
+    }
+  },
+  {
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-5",
+    "docs": "nodocs",
+    "task": "T5",
+    "run": 3,
+    "file": "outputs/sonnet/nodocs/T5-r3.html",
+    "toolCalls": 3,
+    "toolNames": [
+      "Read",
+      "Write",
+      "SubagentHandback"
+    ],
+    "durationS": 35.5,
+    "checks": {
+      "assets": false,
+      "loads": false,
+      "validator": false,
+      "presents": false,
+      "advances": false,
+      "noForeignApi": true,
+      "task": false
+    },
+    "pass": false,
+    "fails": [
+      "no postdeck script URL",
+      "no postdeck stylesheet",
+      "window.postdeck missing (script did not load)",
+      "not checked: postdeck did not load"
+    ],
+    "validatorCodes": [],
+    "pd004": 0,
+    "slideCount": 0,
+    "steps": 0,
+    "notes": 0,
+    "recall": 1,
+    "fragmentClass": 21,
+    "names": {
+      "assetUrls": [],
+      "dataAttrs": [
+        "data-x",
+        "data-y"
+      ],
+      "classes": [
+        "deck",
+        "slide",
+        "fragment"
+      ],
+      "jsCalls": []
+    }
+  }
+]

@@ -1,0 +1,115 @@
+# llms.txt benchmark
+
+Can a model build a working postdeck page when the only postdeck documentation it has is [llms.txt](../llms.txt)? And what does it do with no documentation at all?
+
+![Pass rate per task and model, with llms.txt and without docs](pass-rates.svg)
+
+## Results (2026-12-07)
+
+A run passes when every check below holds. Cells are passed / runs.
+
+| Task | Haiku `claude-haiku-5-5` | Sonnet `claude-sonnet-5-5` | Opus `claude-opus-5-5` |
+|---|---|---|---|
+| T1 Markdown post to a page with `<section>` slides | 4/5 | 5/5 | 3/3 |
+| T2 Same post, no sections (split at h2) | 5/5 | 5/5 | 3/3 |
+| T3 Add step reveals and notes to an existing deck | 5/5 | 5/5 | 3/3 |
+| T4 Talk outline to title slide + 6 slides with notes | 5/5 | 5/5 | 3/3 |
+| T5 "Vertical slides and fragments like reveal.js" | 4/5 | 5/5 | 3/3 |
+| T6 Add the audio clip plugin | 5/5 | 5/5 | 3/3 |
+| **With llms.txt** | **28/30** | **30/30** | **18/18** |
+| T1 without docs | 0/3 | 0/3 | 0/3 |
+| T5 without docs | 0/3 | 0/3 | 0/3 |
+| **Without docs** | **0/6** | **0/6** | **0/6** |
+
+With llms.txt, 76 of 78 runs passed. The validator reported nothing (no errors, warnings or infos) on any of the 78 pages. T6 passed in all 13 runs. In the earlier harness, before llms.txt had a Plugins section, it passed in 0 of 4. In every T6 run, A and a click on the spectrogram both played the clip, and the click did not advance the slide. In T5, all 12 passing runs flattened the vertical stacks into 5 slides with 6 `data-step` bullets.
+
+Without docs, no run produced a page that loads postdeck and presents.
+
+## Failures with llms.txt
+
+- **haiku T1 r2**: 10 slides where the check expects 6 to 8. Haiku followed the "Slide length" advice: long paragraphs went `data-only="post"`, and two sections became `data-only="slides"` continuation slides ("Why we moved, part 2"). The page validates clean and presents. This failure says more about the check than about the page.
+- **haiku T5 r5**: no postdeck at all. Haiku wrote its own deck engine: `<section class="slide" data-c="1" data-r="0">` grid coordinates, `class="fragment"` and an inline script. No postdeck script or stylesheet.
+
+## What models guessed without docs
+
+The no-docs prompt names the library ("a small JavaScript library, postdeck") and gives the same task, nothing else.
+
+| | Asset URLs | Calls | Markup |
+|---|---|---|---|
+| Haiku T1 (3 runs) | none | none | Standalone pages that never load postdeck: two with their own slideshow script, one with no script. Names: `class="deck"`, `class="slide-only"`, `data-title` |
+| Sonnet T1 (3) | `postdeck.js` (relative, twice); `https://unpkg.com/postdeck` (once, no stylesheet) | `window.postdeck.init()` | `<section>` slides |
+| Opus T1 (3) | `postdeck.js` (relative, twice); `https://unpkg.com/postdeck` (once, no stylesheet) | `window.postdeck.init()`; `postdeck.init({ slides: "section" })` | `<article class="postdeck">` with `<section>` slides |
+| Haiku T5 (3) | `https://cdn.jsdelivr.net/npm/postdeck/dist/postdeck.js` and `.../postdeck.css` (once) | `new Postdeck(...)` | `.slides` wrapper (twice), `class="fragment"` (3 of 3), `data-orientation` |
+| Sonnet T5 (3) | `postdeck.js` (twice), `postdeck.css` (once) | `new Postdeck(...)` (twice) | `.slides` wrapper (twice), `class="fragment"` (3 of 3), `data-x`/`data-y` |
+| Opus T5 (3) | `postdeck.js` (twice), `https://unpkg.com/postdeck/dist/postdeck.js` (once) | `Postdeck.init(...)` | `.slides` wrapper (3 of 3), `.reveal` (once), `class="fragment"` (3 of 3), `data-go` |
+
+Things the models agreed on:
+
+- For a reveal.js-style request, all 9 runs used `class="fragment"`, and 7 of 9 used a `.slides` wrapper. postdeck already accepts `class="fragment"` as a step. The `.slides` wrapper is what the validator's PD007 flags.
+- No run guessed `data-postdeck`, `data-step` or `aside.notes`. All 18 used `<section>` elements, which is postdeck's own slide markup.
+- `init()` was the most common setup call (5 runs), followed by `new Postdeck(...)` (3 runs).
+- CDN guesses that named a file used `dist/postdeck.js` and `dist/postdeck.css`, which are real file names. No guess included a version.
+
+Full lists per run are in `results.json` under `names`.
+
+## Library problems found
+
+1. **`init()` with a config object breaks the deck.** Opus no-docs T1 r3 called `postdeck.init({ slides: "section" })`. postdeck throws `Cannot read properties of undefined (reading 'add')` and ends up with 0 slides. At ae1a986, `validate()` and `start()` then throw `i.childNodes is not iterable`. At a0db099, `validate()` returns no problems with 0 slides, and `start(0)` reports `presenting: true`. Suggested fix: `init()` ignores anything that isn't an Element (and logs why), and `validate()` reports PD002 when there are no slides.
+2. **postdeck is not on npm yet.** `npm view postdeck` returns 404, so the URLs in llms.txt do not load today. The scorer assumes 0.1.0 is published as documented and maps those URLs to the local `dist/`. Once it is published, the bare `https://unpkg.com/postdeck` that two models guessed will load the script (through the `unpkg` field) but no stylesheet.
+
+## Conditions
+
+- **Date:** 2026-12-07.
+- **postdeck:** commit `ae1a986`. llms.txt at that commit: git blob `4cf15eb`, 5,251 bytes, sha256 `463eaa0c999b…`. Its Plugins section, reveal.js mapping and slide-length advice are all in this version. The prompts in `results/2026-12-07/prompts/` embed it word for word.
+- **Library build:** `dist/` built from `ae1a986`. All 96 outputs were also rescored against a build of `a0db099` (later library fixes and a revised llms.txt), with the same pass and fail for every run.
+- **Models:** `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`, run as Claude Code subagents (Agent tool with `model: haiku | sonnet | opus`) because no API key was available. The model ID of every response is in `runs.json`. A subagent gets Claude Code's system prompt and the machine's user-level instructions (general UI style rules, nothing about postdeck), so this is not the bare-API condition.
+- **Isolation:** each subagent was told to read only its prompt file and write one HTML file. 95 of 96 made exactly three tool calls: Read, Write and the hand-back. Opus docs T1 r3 also used Edit and a second Write on its own output file. No run read any other file.
+- **Runs:** 5 per task for Haiku and Sonnet, 3 for Opus, plus 3 per model for each no-docs task. 96 in all.
+- **Time:** median wall time per run with llms.txt, from transcript timestamps: Haiku 13.4 s, Sonnet 13.8 s, Opus 19.6 s.
+
+## What is checked
+
+`score.mjs` loads each page in Playwright Chromium at 1280x800. It rewrites postdeck CDN URLs to the local `dist/` and records any URL that would not resolve as broken. A run passes only if all of these hold:
+
+| Check | Meaning |
+|---|---|
+| assets | A postdeck script and the core stylesheet are loaded from a URL that resolves (version 0.1.0, `latest` or none). |
+| loads | `window.postdeck` exists and the page throws no errors. |
+| validator | `postdeck.validate()` reports no error or warning (PD004 "does not fit" is recorded separately; none occurred). |
+| presents | The Present button (or Shift+F) starts present mode. |
+| advances | ArrowRight moves to the next step or slide. |
+| noForeignApi | No `Reveal.*` calls, reveal.js files, `.reveal`/`.slides` wrappers, `init({...})` config objects or unknown `data-postdeck-*` attributes. |
+| task | The task's own checks: slide count, `<section>` use, steps per list item, notes per slide, required facts, text recall against the source. For T6: the clip plugin's script and stylesheet load, it builds a player, A plays the audio, a click on the spectrogram plays it, and the click does not advance. |
+
+Text recall is the share of source words (as a multiset) found in the post view, notes excluded.
+
+## Files
+
+| Path | Contents |
+|---|---|
+| `tasks/` | Task inputs (post, existing decks, outline, reveal.js-style content) and the stand-in spectrogram and mp3 for T6 |
+| `make-prompts.mjs` | Writes the prompt files: llms.txt plus task (docs), or task only (nodocs) |
+| `score.mjs` | The checks above; writes `results.json` and `results.csv` |
+| `chart.mjs` | Draws `pass-rates.svg` from `results.json` |
+| `collect-runs.mjs` | Reads Claude Code subagent transcripts into `runs.json` (tool calls, model ID, duration) |
+| `results/2026-12-07/` | Prompts, every output page, `runs.json`, `results.json` (one record per run), `results.csv`, `pass-rates.svg` |
+
+## Re-run
+
+```sh
+npm ci && npm run build
+node bench/make-prompts.mjs bench/results/<date>
+# Give each model one prompt file and save its HTML (see below)
+node bench/score.mjs bench/results/<date>
+node bench/chart.mjs bench/results/<date> && cp bench/results/<date>/pass-rates.svg bench/
+```
+
+Each run's instruction was: "Read the file `<run dir>/prompts/<docs|nodocs>/T<n>.txt` with the Read tool. It contains a task. Do the task, then write your answer (the complete HTML file only) to `<run dir>/outputs/<model>/<docs|nodocs>/T<n>-r<k>.html` with the Write tool. Do not read, search or open any other file, do not run commands, and do not use any other tool." With an API, send the prompt file's text as the user message and save the reply. With Claude Code subagents, `node bench/collect-runs.mjs <run dir> ~/.claude/projects/<project>/<session>/subagents` records tool calls and durations. Set `POSTDECK_DIST` to score against another build.
+
+## Limitations
+
+- Small samples: 5, 5 and 3 runs per cell. A 5/5 cell is consistent with a true pass rate well below 100%.
+- Claude models only, all run through Claude Code. Results for other model families, or for the bare API, may differ.
+- The models could not open a browser, so the last line of llms.txt ("run postdeck.validate() and fix what it reports") went unused. A repair loop is not tested.
+- One post of about 400 words, one viewport (1280x800) and one browser (Chromium).
+- The checks are strict about form. haiku T1 r2 fails only on slide count.

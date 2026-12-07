@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-minute code reviews</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+</head>
+<body>
+<article data-postdeck>
+  <h1>Ten-minute code reviews</h1>
+  <p>Dana Ortiz, team meeting lightning talk</p>
+
+  <section>
+    <h2>1. The problem</h2>
+    <p>Our median pull request waits 26 hours for a first review.</p>
+    <aside class="notes">Open with the number. A PR opened in the morning is usually not looked at until the next day. Authors switch to other work and lose context by the time feedback arrives.</aside>
+  </section>
+
+  <section>
+    <h2>2. Small PRs</h2>
+    <p>PRs under 300 changed lines get reviewed 3x faster.</p>
+    <aside class="notes">Reviewers put off big diffs because they need a large block of free time. Split work into pieces under 300 changed lines and they get picked up sooner.</aside>
+  </section>
+
+  <section>
+    <h2>3. Review in a fixed slot</h2>
+    <p>10:30 and 15:30 every day.</p>
+    <p>20 minutes each.</p>
+    <aside class="notes">Two slots a day, 20 minutes each. Everyone knows when reviews happen, so PRs are not left waiting for someone to find time. Put the slots on the team calendar.</aside>
+  </section>
+
+  <section>
+    <h2>4. Checklist</h2>
+    <ul>
+      <li>Tests pass</li>
+      <li>Names are clear</li>
+      <li>No new TODOs without an issue</li>
+    </ul>
+    <aside class="notes">Keep it to three items so it fits in a ten-minute review. Authors can check the list before asking for review, which saves a round trip.</aside>
+  </section>
+
+  <section>
+    <h2>5. Comment labels</h2>
+    <p>"nit:" is optional polish.</p>
+    <p>"question:" needs an answer.</p>
+    <p>"blocking:" must change before merge.</p>
+    <aside class="notes">Labels tell the author what must change and what can be left. Without them, every comment reads as a demand and authors spend time guessing. Start by labeling your own comments.</aside>
+  </section>
+
+  <section>
+    <h2>6. Results after one month</h2>
+    <p>First review in 4 hours, down from 26.</p>
+    <p>Fewer reverted merges.</p>
+    <aside class="notes">Median time to first review went from 26 hours to 4 hours. We also saw fewer reverted merges. Ask the team to try the slots for one more month and report back.</aside>
+  </section>
+</article>
+</body>
+</html>

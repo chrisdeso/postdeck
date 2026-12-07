@@ -1,0 +1,1156 @@
+{
+ "haiku/docs/T1-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 40.8
+ },
+ "haiku/docs/T1-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 53.3
+ },
+ "haiku/docs/T1-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 23.1
+ },
+ "haiku/docs/T1-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 15.5
+ },
+ "haiku/docs/T1-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 26.6
+ },
+ "haiku/docs/T2-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 14.1
+ },
+ "haiku/docs/T2-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 14.3
+ },
+ "haiku/docs/T2-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 11
+ },
+ "haiku/docs/T2-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 14.2
+ },
+ "haiku/docs/T2-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 9.9
+ },
+ "haiku/docs/T3-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 12.1
+ },
+ "haiku/docs/T3-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 10.6
+ },
+ "haiku/docs/T3-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 9.7
+ },
+ "haiku/docs/T3-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 11.3
+ },
+ "haiku/docs/T3-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 11.4
+ },
+ "haiku/docs/T4-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 16.1
+ },
+ "haiku/docs/T4-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 14.7
+ },
+ "haiku/docs/T4-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 13.4
+ },
+ "haiku/docs/T4-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 12
+ },
+ "haiku/docs/T4-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 11.5
+ },
+ "haiku/docs/T5-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 16.8
+ },
+ "haiku/docs/T5-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 13.2
+ },
+ "haiku/docs/T5-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 14.8
+ },
+ "haiku/docs/T5-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 13.8
+ },
+ "haiku/docs/T5-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 64.8
+ },
+ "haiku/docs/T6-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 12.4
+ },
+ "haiku/docs/T6-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 10.5
+ },
+ "haiku/docs/T6-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 11
+ },
+ "haiku/docs/T6-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 9.1
+ },
+ "haiku/docs/T6-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 12.4
+ },
+ "haiku/nodocs/T1-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 13
+ },
+ "haiku/nodocs/T1-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 17.2
+ },
+ "haiku/nodocs/T1-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 25.1
+ },
+ "haiku/nodocs/T5-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 10.4
+ },
+ "haiku/nodocs/T5-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 38.8
+ },
+ "haiku/nodocs/T5-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "durationS": 44.7
+ },
+ "opus/docs/T1-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 28.8
+ },
+ "opus/docs/T1-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 28.6
+ },
+ "opus/docs/T1-r3": {
+  "toolCalls": 5,
+  "toolNames": [
+   "Read",
+   "Write",
+   "Edit",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 64.9
+ },
+ "opus/docs/T2-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 26.6
+ },
+ "opus/docs/T2-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 25.2
+ },
+ "opus/docs/T2-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 27.1
+ },
+ "opus/docs/T3-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 13.8
+ },
+ "opus/docs/T3-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 11.2
+ },
+ "opus/docs/T3-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 11.2
+ },
+ "opus/docs/T4-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 21.5
+ },
+ "opus/docs/T4-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 19.6
+ },
+ "opus/docs/T4-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 20.4
+ },
+ "opus/docs/T5-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 16.2
+ },
+ "opus/docs/T5-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 16.2
+ },
+ "opus/docs/T5-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 14.7
+ },
+ "opus/docs/T6-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 12.3
+ },
+ "opus/docs/T6-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 10
+ },
+ "opus/docs/T6-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 13.2
+ },
+ "opus/nodocs/T1-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 18.7
+ },
+ "opus/nodocs/T1-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 22.2
+ },
+ "opus/nodocs/T1-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 24.9
+ },
+ "opus/nodocs/T5-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 45.4
+ },
+ "opus/nodocs/T5-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 49.1
+ },
+ "opus/nodocs/T5-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "durationS": 49
+ },
+ "sonnet/docs/T1-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 21
+ },
+ "sonnet/docs/T1-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 17.6
+ },
+ "sonnet/docs/T1-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 21.7
+ },
+ "sonnet/docs/T1-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 21.6
+ },
+ "sonnet/docs/T1-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 21.5
+ },
+ "sonnet/docs/T2-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 21.4
+ },
+ "sonnet/docs/T2-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 21.1
+ },
+ "sonnet/docs/T2-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 21.8
+ },
+ "sonnet/docs/T2-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 23.4
+ },
+ "sonnet/docs/T2-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 22.4
+ },
+ "sonnet/docs/T3-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 11.6
+ },
+ "sonnet/docs/T3-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 13.8
+ },
+ "sonnet/docs/T3-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 16
+ },
+ "sonnet/docs/T3-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 16
+ },
+ "sonnet/docs/T3-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 13.5
+ },
+ "sonnet/docs/T4-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 14.3
+ },
+ "sonnet/docs/T4-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 18.1
+ },
+ "sonnet/docs/T4-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 13.3
+ },
+ "sonnet/docs/T4-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 13.6
+ },
+ "sonnet/docs/T4-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 13.3
+ },
+ "sonnet/docs/T5-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 12.5
+ },
+ "sonnet/docs/T5-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 10.8
+ },
+ "sonnet/docs/T5-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 12
+ },
+ "sonnet/docs/T5-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 10.8
+ },
+ "sonnet/docs/T5-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 8.5
+ },
+ "sonnet/docs/T6-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 12.6
+ },
+ "sonnet/docs/T6-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 8.2
+ },
+ "sonnet/docs/T6-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 8.9
+ },
+ "sonnet/docs/T6-r4": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 7.9
+ },
+ "sonnet/docs/T6-r5": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 8.6
+ },
+ "sonnet/nodocs/T1-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 15.1
+ },
+ "sonnet/nodocs/T1-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 13.2
+ },
+ "sonnet/nodocs/T1-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 17.1
+ },
+ "sonnet/nodocs/T5-r1": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 12.4
+ },
+ "sonnet/nodocs/T5-r2": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 18
+ },
+ "sonnet/nodocs/T5-r3": {
+  "toolCalls": 3,
+  "toolNames": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "durationS": 35.5
+ }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-minute code reviews</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+</head>
+<body>
+<article data-postdeck>
+  <h1>Ten-minute code reviews</h1>
+  <p>Dana Ortiz</p>
+  <aside class="notes">Lightning talk for the team meeting. Six points, about ten minutes in total.</aside>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Our median pull request waits 26 hours for a first review.</p>
+    <aside class="notes">Authors lose their context while they wait, and they start new work on top of unreviewed branches. This is the number we want to bring down.</aside>
+  </section>
+
+  <section>
+    <h2>Small PRs</h2>
+    <p>Under 300 changed lines get reviewed 3x faster.</p>
+    <aside class="notes">Small changes are easier to start on. Where a change is bigger, split it into steps that can each be reviewed on their own.</aside>
+  </section>
+
+  <section>
+    <h2>Review in a fixed slot</h2>
+    <p>10:30 and 15:30 every day, 20 minutes each.</p>
+    <aside class="notes">Reviews stop competing with other work, because everyone knows when they happen. Authors know when to expect a response. If the queue is empty, the slot is free time.</aside>
+  </section>
+
+  <section>
+    <h2>Checklist</h2>
+    <p data-step>Tests pass.</p>
+    <p data-step>Names are clear.</p>
+    <p data-step>No new TODOs without an issue.</p>
+    <aside class="notes">Keep the checklist short so reviewers actually use it. Anything beyond these three is the reviewer's judgment. A TODO with an issue link is fine.</aside>
+  </section>
+
+  <section>
+    <h2>Comment labels</h2>
+    <p data-step><strong>nit:</strong> minor, optional.</p>
+    <p data-step><strong>question:</strong> I want to understand.</p>
+    <p data-step><strong>blocking:</strong> must change before merge.</p>
+    <aside class="notes">Labels tell authors what must change and what is only a suggestion. Without them, every comment reads as a demand and reviews slow down.</aside>
+  </section>
+
+  <section>
+    <h2>Results after one month</h2>
+    <p>First review in 4 hours, down from 26. Fewer reverted merges.</p>
+    <aside class="notes">Median time to first review dropped from 26 hours to 4. Reverted merges also went down. Suggest we keep the slots and the labels going.</aside>
+  </section>
+</article>
+</body>
+</html>

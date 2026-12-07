@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I learned moving our CI from Jenkins to GitHub Actions</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #555;
+    --page: #ffffff;
+    --rule: #d6d6d6;
+    --link: #0b5cad;
+    --pd-bg: var(--page);
+    --pd-fg: var(--text);
+    --pd-accent: var(--link);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #e8e8e8;
+      --muted: #a8a8a8;
+      --page: #161616;
+      --rule: #3a3a3a;
+      --link: #79b4f0;
+    }
+  }
+  html { background: var(--page); color: var(--text); }
+  body {
+    margin: 0;
+    padding: 0 16px;
+    background: var(--page);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  article {
+    max-width: 40em;
+    margin: 3em auto 4em;
+  }
+  h1 { font-size: 2em; line-height: 1.2; margin: 0 0 0.6em; }
+  h2 { font-size: 1.35em; line-height: 1.3; margin: 2em 0 0.5em; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  ul { padding-left: 1.3em; }
+  li + li { margin-top: 0.25em; }
+  html[data-pd-mode="present"] h2 { margin-top: 0; font-size: 1.6em; }
+  html[data-pd-mode="present"] h1 { font-size: 2.2em; }
+</style>
+</head>
+<body>
+<article data-postdeck>
+  <h1>What I learned moving our CI from Jenkins to GitHub Actions</h1>
+  <p>Last spring our team retired a Jenkins server that had been running builds since 2017. It took six weeks, two rollbacks and one very long Friday. This post covers what went well, what broke, and what I would do differently.</p>
+
+  <section>
+    <h2>Why we moved</h2>
+    <p data-only="post">The Jenkins box was a single virtual machine with 41 plugins. Nobody remembered why half of them were installed, and upgrading any one of them risked breaking the others. Builds queued for twenty minutes on busy afternoons because we only had three agents. Our code already lived on GitHub, so running CI next to it meant one less login and one less server to patch.</p>
+    <ul data-only="slides">
+      <li>One VM, 41 plugins, half of them unexplained</li>
+      <li data-step>Upgrading one plugin risked breaking the others</li>
+      <li data-step>Twenty-minute queues with only three agents</li>
+      <li data-step>Code already on GitHub: one less login, one less server</li>
+    </ul>
+    <aside class="notes">Single VM with 41 plugins; nobody remembered why half were installed. Builds queued twenty minutes on busy afternoons. Running CI next to the code on GitHub meant one less login and one less server to patch.</aside>
+  </section>
+
+  <section>
+    <h2>Mapping jobs to workflows</h2>
+    <p data-only="post">We had 23 Jenkins jobs. Most were simple: check out the code, install dependencies, run tests. Those became workflows in an afternoon. The hard ones were the five jobs that shared state through the Jenkins workspace, because a later stage expected files that an earlier stage left on disk. In Actions every job starts on a clean runner, so we had to pass those files explicitly with <code>upload-artifact</code> and <code>download-artifact</code>.</p>
+    <p data-only="slides">23 Jenkins jobs:</p>
+    <ul>
+      <li>Simple test jobs: 14, moved in two days</li>
+      <li>Deploy jobs: 4, moved in a week</li>
+      <li>Jobs with shared workspace state: 5, moved in three weeks</li>
+    </ul>
+    <p data-only="slides" data-step>Every Actions job starts on a clean runner, so shared files go through <code>upload-artifact</code> and <code>download-artifact</code>.</p>
+    <aside class="notes">Simple jobs (check out, install, test) became workflows in an afternoon. The hard five relied on files an earlier stage left on disk in the Jenkins workspace.</aside>
+  </section>
+
+  <section>
+    <h2>Secrets and permissions</h2>
+    <p data-only="post">Jenkins stored credentials in its own vault, and every job could read every secret. We used the move to fix that. Each workflow now declares the permissions it needs, and deploy secrets live in protected environments that require a review before a production run.</p>
+    <ul data-only="slides">
+      <li>Jenkins: every job could read every secret</li>
+      <li data-step>Now each workflow declares the permissions it needs</li>
+      <li data-step>Deploy secrets live in protected environments with a review before production</li>
+    </ul>
+    <aside class="notes">Credentials sat in Jenkins' own vault with no scoping. We used the move to fix that.</aside>
+  </section>
+
+  <section>
+    <h2>What broke</h2>
+    <p data-only="post">The first rollback came from caching. We cached the <code>node_modules</code> folder keyed on the lockfile, but one service installed a native module that was built for the wrong CPU on the new runners. Tests passed and the deploy crashed. The second rollback was simpler: a cron schedule written in Jenkins syntax ran at midnight UTC instead of midnight local time.</p>
+    <ol data-only="slides">
+      <li>Cached <code>node_modules</code> held a native module built for the wrong CPU. Tests passed, the deploy crashed.</li>
+      <li data-step>A cron schedule in Jenkins syntax ran at midnight UTC, not local time.</li>
+    </ol>
+    <aside class="notes">The cache was keyed on the lockfile, so it never noticed the runner CPU changed. The cron rollback was the simpler of the two.</aside>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <p>Median build time dropped from 14 minutes to 6. Queue time is now close to zero. We deleted the Jenkins server and its backups in August, which saved about 300 dollars a month.</p>
+  </section>
+
+  <section>
+    <h2>What I would do differently</h2>
+    <p>Move the stateful jobs first, not last. They hid every assumption we had about the build machine, and finding those assumptions early would have saved us both rollbacks.</p>
+  </section>
+</article>
+</body>
+</html>

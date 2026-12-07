@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to store time series</title>
+<style>
+  :root { --bg:#fff; --fg:#161616; --muted:#5f5f5f; --accent:#b3361b; --rule:#d8d8d8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141414; --fg:#f0f0f0; --muted:#a0a0a0; --accent:#ff8a63; --rule:#3a3a3a; }
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .deck { position:fixed; inset:0; }
+  .slide { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center;
+    padding:6vh 8vw; opacity:0; visibility:hidden; transition:opacity .25s, transform .25s; }
+  .slide.active { opacity:1; visibility:visible; transform:none; }
+  .slide.before-x { transform:translateX(-4vw); }
+  .slide.after-x { transform:translateX(4vw); }
+  .slide.before-y { transform:translateY(-4vh); }
+  .slide.after-y { transform:translateY(4vh); }
+  h1 { font-size:clamp(2rem,6vw,4.5rem); line-height:1.1; margin:0 0 .4em; max-width:16ch; }
+  h2 { font-size:clamp(1.6rem,4.2vw,3.2rem); margin:0 0 .6em; line-height:1.15; }
+  .label { color:var(--accent); font-weight:600; }
+  ul { list-style:none; margin:0; padding:0; font-size:clamp(1.1rem,2.6vw,2rem); line-height:1.4; max-width:34ch; }
+  li { padding:.45em 0; border-top:1px solid var(--rule); }
+  li:last-child { border-bottom:1px solid var(--rule); }
+  p.sub { color:var(--muted); font-size:clamp(1rem,2vw,1.4rem); margin:0; }
+  .fragment { opacity:0; transform:translateY(.4em); transition:opacity .25s, transform .25s; }
+  .fragment.visible { opacity:1; transform:none; }
+  .hint { position:fixed; left:8vw; bottom:3vh; color:var(--muted); font-size:.85rem; }
+  .pos { position:fixed; right:4vw; bottom:3vh; color:var(--muted); font-size:.85rem; }
+  .bar { position:fixed; left:0; top:0; height:3px; background:var(--accent); transition:width .25s; }
+  @media print { html,body{overflow:visible;height:auto} .deck{position:static}
+    .slide{position:static;opacity:1;visibility:visible;page-break-after:always;height:100vh}
+    .fragment{opacity:1;transform:none} .hint,.pos,.bar{display:none} }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="deck" id="deck">
+
+  <!-- Title -->
+  <section class="slide" data-x="0" data-y="0">
+    <h1>Three ways to store time series</h1>
+    <p class="sub">Relational, columnar, dedicated</p>
+  </section>
+
+  <!-- Section A -->
+  <section class="slide" data-x="1" data-y="0">
+    <h2><span class="label">A</span> Relational tables</h2>
+    <ul>
+      <li class="fragment">A1: One row per reading</li>
+      <li class="fragment">A2: Partition by month</li>
+    </ul>
+  </section>
+  <section class="slide" data-x="1" data-y="1">
+    <h2><span class="label">A1</span> One row per reading</h2>
+    <ul>
+      <li class="fragment">Each reading is a single row</li>
+      <li class="fragment">Indexed on (sensor_id, time)</li>
+    </ul>
+  </section>
+  <section class="slide" data-x="1" data-y="2">
+    <h2><span class="label">A2</span> Partition by month</h2>
+    <ul>
+      <li class="fragment">Split the table into monthly partitions</li>
+      <li class="fragment">Keeps each index small</li>
+    </ul>
+  </section>
+
+  <!-- Section B -->
+  <section class="slide" data-x="2" data-y="0">
+    <h2><span class="label">B</span> Columnar files</h2>
+    <ul>
+      <li class="fragment">B1: Parquet files per day</li>
+      <li class="fragment">B2: Compact, but slow to update</li>
+    </ul>
+  </section>
+  <section class="slide" data-x="2" data-y="1">
+    <h2><span class="label">B1</span> Parquet files per day</h2>
+    <ul>
+      <li class="fragment">One Parquet file for each day</li>
+      <li class="fragment">Queried with DuckDB</li>
+    </ul>
+  </section>
+  <section class="slide" data-x="2" data-y="2">
+    <h2><span class="label">B2</span> Trade-offs</h2>
+    <ul>
+      <li class="fragment">Great compression</li>
+      <li class="fragment">Slow single-row updates</li>
+    </ul>
+  </section>
+
+  <!-- Section C -->
+  <section class="slide" data-x="3" data-y="0">
+    <h2><span class="label">C</span> Dedicated databases</h2>
+    <ul>
+      <li class="fragment">C1: TimescaleDB, InfluxDB, ClickHouse</li>
+      <li class="fragment">C2: Retention and downsampling</li>
+    </ul>
+  </section>
+  <section class="slide" data-x="3" data-y="1">
+    <h2><span class="label">C1</span> Options</h2>
+    <ul>
+      <li class="fragment">TimescaleDB</li>
+      <li class="fragment">InfluxDB</li>
+      <li class="fragment">ClickHouse</li>
+    </ul>
+  </section>
+  <section class="slide" data-x="3" data-y="2">
+    <h2><span class="label">C2</span> Built in</h2>
+    <ul>
+      <li class="fragment">Retention policies</li>
+      <li class="fragment">Downsampling</li>
+    </ul>
+  </section>
+
+  <!-- Wrap-up -->
+  <section class="slide" data-x="4" data-y="0">
+    <h2>Wrap-up</h2>
+    <ul>
+      <li class="fragment">Start with a table</li>
+      <li class="fragment">Move when queries get slow</li>
+    </ul>
+  </section>
+
+</div>
+<div class="hint">Arrows to move, space for next</div>
+<div class="pos" id="pos"></div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var cols = {};
+  slides.forEach(function (s) {
+    var x = +s.dataset.x, y = +s.dataset.y;
+    (cols[x] = cols[x] || [])[y] = s;
+  });
+  var maxX = Object.keys(cols).length - 1;
+  var cx = 0, cy = 0;
+
+  function frags(s) { return Array.prototype.slice.call(s.querySelectorAll('.fragment')); }
+
+  function render() {
+    slides.forEach(function (s) {
+      var x = +s.dataset.x, y = +s.dataset.y;
+      s.className = 'slide';
+      if (x === cx && y === cy) s.classList.add('active');
+      else if (x < cx) s.classList.add('before-x');
+      else if (x > cx) s.classList.add('after-x');
+      else if (y < cy) s.classList.add('before-y');
+      else s.classList.add('after-y');
+    });
+    var total = slides.length, idx = slides.indexOf(cols[cx][cy]);
+    document.getElementById('bar').style.width = ((idx + 1) / total * 100) + '%';
+    document.getElementById('pos').textContent = (idx + 1) + ' / ' + total;
+    history.replaceState(null, '', '#/' + cx + '/' + cy);
+  }
+
+  function cur() { return cols[cx][cy]; }
+
+  function nextFrag() {
+    var f = frags(cur()).filter(function (e) { return !e.classList.contains('visible'); });
+    if (f.length) { f[0].classList.add('visible'); return true; }
+    return false;
+  }
+  function prevFrag() {
+    var f = frags(cur()).filter(function (e) { return e.classList.contains('visible'); });
+    if (f.length) { f[f.length - 1].classList.remove('visible'); return true; }
+    return false;
+  }
+  function go(x, y, showAll) {
+    cx = x; cy = y;
+    frags(cur()).forEach(function (e) { e.classList.toggle('visible', !!showAll); });
+    render();
+  }
+  function right() { if (cx < maxX) go(cx + 1, 0); }
+  function left() { if (cx > 0) go(cx - 1, 0); }
+  function down() { if (cy < cols[cx].length - 1) go(cx, cy + 1); }
+  function up() { if (cy > 0) go(cx, cy - 1, true); }
+
+  function next() {
+    if (nextFrag()) return;
+    if (cy < cols[cx].length - 1) down(); else right();
+  }
+  function prev() {
+    if (prevFrag()) return;
+    if (cy > 0) { up(); }
+    else if (cx > 0) { var l = cols[cx - 1].length - 1; go(cx - 1, l, true); }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    switch (e.key) {
+      case 'ArrowRight': right(); break;
+      case 'ArrowLeft': left(); break;
+      case 'ArrowDown': down(); break;
+      case 'ArrowUp': up(); break;
+      case ' ': case 'PageDown': case 'Enter': e.preventDefault(); next(); break;
+      case 'PageUp': case 'Backspace': e.preventDefault(); prev(); break;
+      case 'Home': go(0, 0); break;
+      case 'End': go(maxX, 0); break;
+    }
+  });
+
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) < 30 && Math.abs(dy) < 30) next();
+    else if (Math.abs(dx) > Math.abs(dy)) { dx < 0 ? right() : left(); }
+    else { dy < 0 ? down() : up(); }
+    tx = null;
+  });
+
+  var m = location.hash.match(/#\/(\d+)\/(\d+)/);
+  if (m && cols[+m[1]] && cols[+m[1]][+m[2]]) { cx = +m[1]; cy = +m[2]; }
+  render();
+})();
+</script>
+</body>
+</html>

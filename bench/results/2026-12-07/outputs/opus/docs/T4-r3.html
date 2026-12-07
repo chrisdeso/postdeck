@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-minute code reviews</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+<style>
+  :root {
+    --pd-bg: #ffffff;
+    --pd-fg: #1a1a1a;
+    --pd-stage: #e6e6e6;
+    --pd-accent: #0b6e4f;
+    --pd-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  article {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+  h1 { font-size: 2.2em; line-height: 1.15; margin: 0 0 0.3em; }
+  h2 { font-size: 1.5em; line-height: 1.2; margin: 1.6em 0 0.5em; }
+  .speaker { font-size: 1.1em; color: #555; margin: 0; }
+  .figure { font-size: 2.4em; font-weight: 700; color: #0b6e4f; margin: 0.2em 0; line-height: 1.1; }
+  ul { padding-left: 1.2em; }
+  li { margin: 0.3em 0; }
+  code { font-size: 0.95em; background: #f0f0f0; padding: 0.05em 0.3em; border-radius: 3px; }
+  html[data-pd-mode="present"] h2 { margin-top: 0; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --pd-bg: #161616;
+      --pd-fg: #ececec;
+      --pd-stage: #000000;
+      --pd-accent: #5cc8a0;
+    }
+    body { background: #161616; color: #ececec; }
+    .speaker { color: #aaa; }
+    .figure { color: #5cc8a0; }
+    code { background: #2a2a2a; }
+  }
+</style>
+</head>
+<body>
+<article data-postdeck>
+  <h1>Ten-minute code reviews</h1>
+  <p class="speaker">Dana Ortiz</p>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Our median pull request waits</p>
+    <p class="figure">26 hours</p>
+    <p>for a first review.</p>
+    <aside class="notes">Start with the number. Half of our pull requests sit for more than a day before anyone looks at them. That delay blocks the author, invites merge conflicts, and makes the eventual review harder because the context is gone.</aside>
+  </section>
+
+  <section>
+    <h2>Small pull requests</h2>
+    <p>Under 300 changed lines get reviewed</p>
+    <p class="figure">3x faster</p>
+    <aside class="notes">Small changes are easier to start on, so reviewers pick them up sooner and finish them in one sitting. If a change is bigger than 300 lines, split it: refactor first, then the behaviour change, each in its own pull request.</aside>
+  </section>
+
+  <section>
+    <h2>Review in a fixed slot</h2>
+    <ul>
+      <li>10:30 every day, 20 minutes</li>
+      <li>15:30 every day, 20 minutes</li>
+    </ul>
+    <aside class="notes">Two short slots a day, the same time for everyone. Authors know their pull request will be looked at within a few hours, and reviewers stop getting pulled out of focused work all day. Put the slots in your calendar.</aside>
+  </section>
+
+  <section>
+    <h2>Checklist</h2>
+    <ul>
+      <li data-step>Tests pass</li>
+      <li data-step>Names are clear</li>
+      <li data-step>No new TODOs without an issue</li>
+    </ul>
+    <aside class="notes">Keep the checklist short so people actually use it. Tests passing is the baseline. Clear names catch most readability problems. A TODO without a linked issue tends to stay forever, so ask for the issue.</aside>
+  </section>
+
+  <section>
+    <h2>Comment labels</h2>
+    <ul>
+      <li><code>nit:</code> optional polish</li>
+      <li><code>question:</code> help me understand</li>
+      <li><code>blocking:</code> must change before merge</li>
+    </ul>
+    <p>Authors know what must change.</p>
+    <aside class="notes">A label at the start of each comment tells the author how much it matters. Only blocking comments hold up the merge. Nits can be skipped, and questions can be answered in a reply. This cuts the back-and-forth a lot.</aside>
+  </section>
+
+  <section>
+    <h2>Results after one month</h2>
+    <p>First review in</p>
+    <p class="figure">4 hours</p>
+    <p data-step>Fewer reverted merges</p>
+    <aside class="notes">One month in, the median wait for a first review dropped from 26 hours to 4. We also reverted fewer merges, which suggests the faster reviews did not cost us quality. Ask the team to keep the slots and the labels going.</aside>
+  </section>
+</article>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to store time series</title>
+<style>
+:root {
+  --bg: #fafaf9;
+  --fg: #1c1c1a;
+  --muted: #6b6b66;
+  --accent: #1d4ed8;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615;
+    --fg: #ededea;
+    --muted: #9a9a94;
+    --accent: #7fa6ff;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615;
+  --fg: #ededea;
+  --muted: #9a9a94;
+  --accent: #7fa6ff;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.deck {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 6vh max(16px, 10vw);
+  transition: transform 0.5s ease;
+}
+
+.slide h1 {
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.slide h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1.2;
+  margin: 0 0 0.8em;
+  font-weight: 650;
+}
+
+.slide ul {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: clamp(1.15rem, 3vw, 2rem);
+  line-height: 1.5;
+}
+
+.slide li {
+  margin: 0.4em 0;
+}
+
+.slide .section-title {
+  color: var(--accent);
+}
+
+.slide .subtitle {
+  font-size: clamp(1.1rem, 2.8vw, 1.6rem);
+  color: var(--muted);
+  margin: 0;
+}
+
+.fragment {
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fragment.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .fragment {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Column 0: title -->
+  <section class="col">
+    <section class="slide">
+      <h1>Three ways to store time series</h1>
+      <p class="subtitle">Relational tables, columnar files, dedicated databases</p>
+    </section>
+  </section>
+
+  <!-- Column 1: Section A -->
+  <section class="col">
+    <section class="slide">
+      <h1 class="section-title">A</h1>
+      <h2>Relational tables</h2>
+    </section>
+    <section class="slide">
+      <h2>Relational tables</h2>
+      <ul>
+        <li class="fragment">A1: One row per reading, indexed on (sensor_id, time)</li>
+        <li class="fragment">A2: Partition by month to keep indexes small</li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- Column 2: Section B -->
+  <section class="col">
+    <section class="slide">
+      <h1 class="section-title">B</h1>
+      <h2>Columnar files</h2>
+    </section>
+    <section class="slide">
+      <h2>Columnar files</h2>
+      <ul>
+        <li class="fragment">B1: Parquet files per day, queried with DuckDB</li>
+        <li class="fragment">B2: Great compression, slow single-row updates</li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- Column 3: Section C -->
+  <section class="col">
+    <section class="slide">
+      <h1 class="section-title">C</h1>
+      <h2>Dedicated databases</h2>
+    </section>
+    <section class="slide">
+      <h2>Dedicated databases</h2>
+      <ul>
+        <li class="fragment">C1: TimescaleDB, InfluxDB, ClickHouse</li>
+        <li class="fragment">C2: Retention policies and downsampling built in</li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- Column 4: Wrap-up -->
+  <section class="col">
+    <section class="slide">
+      <h2>Wrap-up</h2>
+      <ul>
+        <li class="fragment">Start with a table, move when queries get slow.</li>
+      </ul>
+    </section>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var cols = Array.prototype.map.call(
+    deck.querySelectorAll(':scope > .col'),
+    function (c) { return Array.prototype.slice.call(c.children); }
+  );
+  var h = 0;                       // current column
+  var vs = cols.map(function () { return 0; }); // remembered vertical index per column
+
+  function layout() {
+    cols.forEach(function (col, i) {
+      col.forEach(function (slide, j) {
+        slide.style.transform =
+          'translate(' + ((i - h) * 100) + '%, ' + ((j - vs[i]) * 100) + '%)';
+        var current = (i === h && j === vs[i]);
+        slide.setAttribute('aria-hidden', current ? 'false' : 'true');
+      });
+    });
+  }
+
+  function current() {
+    return cols[h][vs[h]];
+  }
+
+  function go(i, j) {
+    h = Math.max(0, Math.min(cols.length - 1, i));
+    if (typeof j === 'number') {
+      vs[h] = Math.max(0, Math.min(cols[h].length - 1, j));
+    }
+    layout();
+  }
+
+  // Reveal the next hidden fragment on the current slide, if any.
+  function revealFragment() {
+    var hidden = current().querySelector('.fragment:not(.is-visible)');
+    if (hidden) {
+      hidden.classList.add('is-visible');
+      return true;
+    }
+    return false;
+  }
+
+  function forward(axis) {
+    if (revealFragment()) return;
+    if (axis === 'h') go(h + 1);
+    else go(h, vs[h] + 1);
+  }
+
+  function back(axis) {
+    if (axis === 'h') go(h - 1);
+    else go(h, vs[h] - 1);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    switch (e.key) {
+      case 'ArrowRight':
+      case ' ':
+      case 'PageDown':
+        e.preventDefault();
+        forward('h');
+        break;
+      case 'ArrowLeft':
+      case 'PageUp':
+        e.preventDefault();
+        back('h');
+        break;
+      case 'ArrowDown':
+        e.preventDefault();
+        forward('v');
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        back('v');
+        break;
+      case 'Home':
+        e.preventDefault();
+        go(0, 0);
+        break;
+      case 'End':
+        e.preventDefault();
+        go(cols.length - 1, 0);
+        break;
+    }
+  });
+
+  // Click or tap: right half goes forward, left half goes back.
+  deck.addEventListener('click', function (e) {
+    if (e.clientX > window.innerWidth / 2) forward('h');
+    else back('h');
+  });
+
+  // Swipe: horizontal and vertical.
+  var sx = null, sy = null;
+  deck.addEventListener('touchstart', function (e) {
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  deck.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    sx = sy = null;
+    if (Math.abs(dx) < 40 && Math.abs(dy) < 40) return;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) forward('h'); else back('h');
+    } else {
+      if (dy < 0) forward('v'); else back('v');
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', layout);
+  layout();
+})();
+</script>
+</body>
+</html>

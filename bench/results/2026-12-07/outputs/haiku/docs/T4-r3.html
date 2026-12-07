@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-minute code reviews</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+</head>
+<body>
+<article data-postdeck>
+  <h1>Ten-minute code reviews</h1>
+  <p>Dana Ortiz. Lightning talk, team meeting.</p>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Our median pull request waits 26 hours for a first review.</p>
+    <aside class="notes">Start here. The number is the median wait from opening a pull request to the first review comment. Nobody is slow on purpose; reviews just have no fixed home in the day, so they slip.</aside>
+  </section>
+
+  <section>
+    <h2>Small PRs</h2>
+    <p>Under 300 changed lines get reviewed 3x faster.</p>
+    <p data-step>Split large changes into a series of small pull requests.</p>
+    <aside class="notes">The reviewer's effort goes up with size, so a small diff gets looked at sooner and more carefully. Ask the author to split work before opening the pull request, not after it stalls.</aside>
+  </section>
+
+  <section>
+    <h2>Review in a fixed slot</h2>
+    <p>10:30 and 15:30 every day, 20 minutes each.</p>
+    <p data-step>Reviews happen in these two slots, not whenever someone remembers.</p>
+    <aside class="notes">Two set times a day give everyone a predictable window. Authors can plan around them, and reviewers know when they are expected to look at the queue. The slots are 20 minutes each, so keep the review to that.</aside>
+  </section>
+
+  <section>
+    <h2>Checklist</h2>
+    <p data-step>Tests pass.</p>
+    <p data-step>Names are clear.</p>
+    <p data-step>No new TODOs without an issue.</p>
+    <aside class="notes">Run through these three checks before writing comments. They catch the common problems quickly, so the reviewer can spend the 20 minutes on the logic itself.</aside>
+  </section>
+
+  <section>
+    <h2>Comment labels</h2>
+    <p><strong>nit:</strong> optional style point.</p>
+    <p><strong>question:</strong> the reviewer needs an answer.</p>
+    <p><strong>blocking:</strong> must change before merge.</p>
+    <aside class="notes">Labels tell the author what must change. Without them, every comment looks mandatory and authors either over-edit or stall. Use nit for taste, question for understanding, and blocking only for real problems.</aside>
+  </section>
+
+  <section>
+    <h2>Results after one month</h2>
+    <p data-step>First review in 4 hours, down from 26.</p>
+    <p data-step>Fewer reverted merges.</p>
+    <aside class="notes">The first-review time dropped from a 26 hour median to about 4 hours after one month. Fewer merges were reverted. Ask the team what else they noticed, and decide whether to keep the two fixed slots going.</aside>
+  </section>
+</article>
+</body>
+</html>

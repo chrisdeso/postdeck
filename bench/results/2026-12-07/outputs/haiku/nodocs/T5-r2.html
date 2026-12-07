@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to store time series</title>
+<style>
+:root {
+  --bg: #fafaf7;
+  --fg: #1a1a1a;
+  --muted: #5c5c58;
+  --accent: #1d4f7a;
+  --rule: #d9d9d2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151515;
+    --fg: #ece9e2;
+    --muted: #a3a097;
+    --accent: #8fb8d9;
+    --rule: #333;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151515;
+  --fg: #ece9e2;
+  --muted: #a3a097;
+  --accent: #8fb8d9;
+  --rule: #333;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+.deck { position: fixed; inset: 0; }
+.h { position: absolute; inset: 0; display: none; }
+.h.on { display: block; }
+.v {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6vh 10vw;
+}
+.v.on { display: flex; }
+h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.1; margin: 0 0 0.4em; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.15; margin: 0 0 0.6em; font-weight: 650; }
+.section-label { color: var(--accent); font-size: clamp(1rem, 2vw, 1.25rem); margin: 0 0 0.5em; font-weight: 600; }
+ul { margin: 0; padding: 0; list-style: none; }
+li {
+  font-size: clamp(1.3rem, 3.2vw, 2.1rem);
+  line-height: 1.35;
+  padding: 0.5em 0 0.5em 1.1em;
+  border-left: 3px solid var(--accent);
+  margin-bottom: 0.6em;
+}
+.fragment { transition: opacity 0.25s ease; }
+.fragment:not(.visible) { opacity: 0; }
+.wrap { font-size: clamp(1.3rem, 3.2vw, 2.1rem); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 0.8em; margin-top: 0.6em; }
+.controls {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.controls button {
+  font: inherit;
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--rule);
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .v { padding: 5vh 16px 12vh; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="slides">
+
+    <section class="h">
+      <section class="v">
+        <h1>Three ways to store time series</h1>
+      </section>
+    </section>
+
+    <section class="h">
+      <section class="v">
+        <p class="section-label">Section A</p>
+        <h2>Relational tables</h2>
+      </section>
+      <section class="v">
+        <p class="section-label">Section A</p>
+        <h2>Relational tables</h2>
+        <ul>
+          <li class="fragment">One row per reading, indexed on (sensor_id, time)</li>
+          <li class="fragment">Partition by month to keep indexes small</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="h">
+      <section class="v">
+        <p class="section-label">Section B</p>
+        <h2>Columnar files</h2>
+      </section>
+      <section class="v">
+        <p class="section-label">Section B</p>
+        <h2>Columnar files</h2>
+        <ul>
+          <li class="fragment">Parquet files per day, queried with DuckDB</li>
+          <li class="fragment">Great compression, slow single-row updates</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="h">
+      <section class="v">
+        <p class="section-label">Section C</p>
+        <h2>Dedicated databases</h2>
+      </section>
+      <section class="v">
+        <p class="section-label">Section C</p>
+        <h2>Dedicated databases</h2>
+        <ul>
+          <li class="fragment">TimescaleDB, InfluxDB, ClickHouse</li>
+          <li class="fragment">Retention policies and downsampling built in</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="h">
+      <section class="v">
+        <h2>Wrap-up</h2>
+        <p class="wrap fragment">Start with a table, move when queries get slow.</p>
+      </section>
+    </section>
+
+  </div>
+</div>
+
+<nav class="controls" aria-label="Slide controls">
+  <button type="button" id="prev" aria-label="Previous">Previous</button>
+  <span id="count"></span>
+  <button type="button" id="next" aria-label="Next">Next</button>
+</nav>
+
+<script>
+(function () {
+  var H = Array.prototype.slice.call(document.querySelectorAll('.h'));
+  var h = 0, v = 0;
+
+  function stack(i) {
+    return Array.prototype.slice.call(H[i].querySelectorAll(':scope > .v'));
+  }
+  function frags(i, j) {
+    return Array.prototype.slice.call(stack(i)[j].querySelectorAll('.fragment'));
+  }
+
+  // Show a position. dir: 1 when arriving from before (hide fragments), -1 when arriving from after (show them).
+  function show(nh, nv, dir) {
+    h = nh; v = nv;
+    H.forEach(function (sec, i) {
+      sec.classList.toggle('on', i === h);
+      stack(i).forEach(function (s, j) {
+        s.classList.toggle('on', i === h && j === v);
+      });
+    });
+    frags(h, v).forEach(function (f) {
+      f.classList.toggle('visible', dir < 0);
+    });
+    update();
+  }
+
+  function update() {
+    var total = 0, before = 0;
+    H.forEach(function (_, i) { total += stack(i).length; });
+    for (var i = 0; i < h; i++) before += stack(i).length;
+    before += v;
+    try {
+      document.getElementById('count').textContent = (before + 1) + ' / ' + total;
+    } catch (e) {}
+    document.getElementById('prev').disabled = (h === 0 && v === 0);
+    document.getElementById('next').disabled = (h === H.length - 1 && v === stack(h).length - 1 && !hasHidden());
+  }
+
+  function hasHidden() {
+    return frags(h, v).some(function (f) { return !f.classList.contains('visible'); });
+  }
+
+  function right() { if (h < H.length - 1) show(h + 1, 0, 1); }
+  function left() { if (h > 0) show(h - 1, 0, -1); }
+  function down() { if (v < stack(h).length - 1) show(h, v + 1, 1); }
+  function up() { if (v > 0) show(h, v - 1, -1); }
+
+  // Forward: reveal the next fragment, otherwise move to the next slide.
+  function next() {
+    var fs = frags(h, v);
+    for (var k = 0; k < fs.length; k++) {
+      if (!fs[k].classList.contains('visible')) { fs[k].classList.add('visible'); update(); return; }
+    }
+    if (v < stack(h).length - 1) { show(h, v + 1, 1); return; }
+    right();
+  }
+
+  // Back: hide the last revealed fragment, otherwise move to the previous slide.
+  function prev() {
+    var fs = frags(h, v);
+    for (var k = fs.length - 1; k >= 0; k--) {
+      if (fs[k].classList.contains('visible')) { fs[k].classList.remove('visible'); update(); return; }
+    }
+    if (v > 0) { show(h, v - 1, -1); return; }
+    left();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    switch (e.key) {
+      case ' ':
+      case 'Enter':
+      case 'PageDown':
+        e.preventDefault(); next(); break;
+      case 'ArrowRight': e.preventDefault(); right(); break;
+      case 'ArrowLeft': e.preventDefault(); left(); break;
+      case 'ArrowDown': e.preventDefault(); down(); break;
+      case 'ArrowUp': e.preventDefault(); up(); break;
+      case 'PageUp':
+      case 'Backspace':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); show(0, 0, 1); break;
+      case 'End': e.preventDefault(); show(H.length - 1, 0, 1); break;
+    }
+  });
+
+  document.getElementById('next').addEventListener('click', next);
+  document.getElementById('prev').addEventListener('click', prev);
+
+  var startX = null;
+  document.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); }
+  });
+
+  show(0, 0, 1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ten-minute code reviews</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+</head>
+<body>
+  <article data-postdeck>
+    <h1>Ten-minute code reviews</h1>
+    <p>Dana Ortiz. Lightning talk, team meeting.</p>
+
+    <section>
+      <h2>The problem</h2>
+      <p>Our median pull request waits 26 hours for a first review.</p>
+      <aside class="notes">Median wait for a first review is 26 hours. Ask the room how long their last PR waited.</aside>
+    </section>
+
+    <section>
+      <h2>Small PRs</h2>
+      <p>Under 300 changed lines get reviewed 3x faster.</p>
+      <aside class="notes">Keep PRs under 300 changed lines. Smaller changes are reviewed about three times faster. Split large work into several PRs.</aside>
+    </section>
+
+    <section>
+      <h2>Review in a fixed slot</h2>
+      <p>10:30 and 15:30 every day, 20 minutes each.</p>
+      <aside class="notes">Reviews happen at 10:30 and 15:30 each day, 20 minutes per slot. Block the time on calendars so it is not skipped.</aside>
+    </section>
+
+    <section>
+      <h2>Checklist</h2>
+      <p>Tests pass. Names are clear. No new TODOs without an issue.</p>
+      <aside class="notes">Reviewers check three things: tests pass, names are clear, and no new TODOs without a linked issue.</aside>
+    </section>
+
+    <section>
+      <h2>Comment labels</h2>
+      <p><strong>nit:</strong> optional polish. <strong>question:</strong> need an answer. <strong>blocking:</strong> must change before merge.</p>
+      <aside class="notes">Prefix each review comment with a label so authors know what must change. Only "blocking" comments must be fixed before merge.</aside>
+    </section>
+
+    <section>
+      <h2>Results after one month</h2>
+      <p>First review in 4 hours. Fewer reverted merges.</p>
+      <aside class="notes">After one month, the first review arrives in about 4 hours, down from 26. Fewer merges have been reverted. Invite questions and suggestions for the next month.</aside>
+    </section>
+  </article>
+</body>
+</html>

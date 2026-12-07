@@ -1,0 +1,114 @@
+You are given the documentation of a small JavaScript library, postdeck, and a task.
+
+===== postdeck llms.txt =====
+# postdeck
+
+> postdeck presents a blog post as slides from the same page: 16:9 on a wide screen, and on an upright screen a tall stage the text reflows into. Add one stylesheet and one script. Each <section> of the post becomes a slide, and a Present button appears under the <h1>. No build step, no config object, no init call.
+
+## Setup
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+
+## Markup
+
+<article data-postdeck>
+  <h1>Title</h1>
+  <p>Intro. The h1 and everything before the first section make the title slide.</p>
+  <section>
+    <h2>Slide heading</h2>
+    <p>Content.</p>
+    <p data-step>Appears on the next click.</p>
+    <aside class="notes">Speaker notes. Hidden in the post and on the slide.</aside>
+  </section>
+</article>
+
+### Rules
+1. Root: the element with data-postdeck. Without it, the page's only <article>, else <main>.
+2. Slides: each direct-child <section> of the root. If there is none, the root is split at each direct-child <h2>. Start every slide with a heading. Do not nest sections.
+3. Steps: data-step on any element in a slide. Bare data-step follows document order. data-step="2" sets the order; equal numbers appear together.
+4. Notes: <aside class="notes"> inside a slide. Shown with N (under the slide) and S (speaker window).
+
+### Optional attributes
+- data-only="post": post only. A section with it is not a slide.
+- data-only="slides": slides only.
+- data-noadvance: clicks inside do not advance. Use on interactive figures.
+- data-play: A sends a cancelable postdeck:play event to the last revealed element with data-play on the slide, else to the last revealed audio/video. Then postdeck plays or pauses the target's audio/video (the target, or the last one inside it), unless a listener called preventDefault() or already played or paused it.
+- On the root: data-postdeck-size="1600x900" (default 1280x720), data-postdeck-split="h3", data-postdeck-button="none", data-postdeck-fit="off" (no shrink-to-fit), data-postdeck-keys="off" (no Shift+F), data-postdeck-debug (validate on load).
+- data-postdeck-button on another element: the Present button goes inside it.
+
+### Slide length
+Keep each slide to about 40 visible words. Mark long paragraphs data-only="post" and put what the speaker says in notes.
+
+### Theming
+CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-accent, --pd-font, --pd-font-size (default 26px), --pd-pad. Slides inherit the page's fonts and colours. Size slide content in em so it scales. All rules are in @layer postdeck. Present-mode selectors: html[data-pd-mode="present"] and .pd-cur (current slide).
+
+### Not supported
+- No Reveal.initialize or other setup call. No .reveal or .slides wrappers.
+- No vertical (nested) slides. No step animation styles.
+- From reveal.js: a vertical stack becomes one flat section per sub-slide, or one slide with data-step items. A fragment becomes data-step.
+- class="fragment" and data-fragment-index work as aliases for data-step. Prefer data-step.
+
+### Presenting
+Present button or Shift+F starts at the slide nearest the top of the window. Keys while presenting: Right, Down, Space, PageDown next; Left, Up, PageUp back; Home, End; F full screen; N notes; S speaker window; G or O grid; P print; A play; Esc close, then exit. Click advances. Touch: swipe, or tap the left third to go back. post.html#slide-3 opens slide 3. P or post.html?print prints one slide per page with all steps shown.
+
+### JavaScript (optional)
+window.postdeck: start(i), stop(), next(), prev(), go(i, step), print(), validate(), init(root); read-only version, index, step, presenting, slides. Indexes start at 0. Events on the root, bubbling: postdeck:enter, postdeck:exit, postdeck:change {index, step, slide}. npm: import postdeck from "postdeck"; import "postdeck/css"; postdeck.init().
+
+### Validation
+Open the page with ?postdeck=validate, or run postdeck.validate() in the console. It returns [{code, level, message, fix, element}] and logs each problem with a "Fix:" line.
+PD001 no root (error); PD002 no slides (error); PD003 nested section; PD004 slide does not fit; PD005 step numbers with gaps; PD006 notes outside a slide; PD007 reveal.js wrapper; PD008 fragment alias (info); PD009 transformed ancestor (info); PD010 slide without heading
+
+## Plugins
+Audio clip: a player over a spectrogram image. Add after the core files:
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"></script>
+<figure class="pd-clip" data-audio="call.mp3" data-missing="Audio not available."><img src="call.png" alt="Spectrogram of the call"><figcaption>Caption</figcaption></figure>
+Click the image to play from that point; A plays or pauses it while presenting. data-missing (optional) is added to the figcaption if the audio fails to load. No setup call.
+
+## Docs
+- [README](https://github.com/chrisdeso/postdeck#readme)
+- [Examples](https://github.com/chrisdeso/postdeck/tree/main/examples)
+
+After editing a post, run postdeck.validate() and fix what it reports.
+
+===== end of llms.txt =====
+
+Task:
+Convert this Markdown blog post into a single standalone HTML page that can also be presented as slides with postdeck. Do not use <section> elements: the body should look like plain Markdown-rendered HTML (h1, h2, p, ul). Keep the post's text.
+
+Reply with the complete HTML file only, no explanation.
+
+----- post.md -----
+# What I learned moving our CI from Jenkins to GitHub Actions
+
+Last spring our team retired a Jenkins server that had been running builds since 2017. It took six weeks, two rollbacks and one very long Friday. This post covers what went well, what broke, and what I would do differently.
+
+## Why we moved
+
+The Jenkins box was a single virtual machine with 41 plugins. Nobody remembered why half of them were installed, and upgrading any one of them risked breaking the others. Builds queued for twenty minutes on busy afternoons because we only had three agents. Our code already lived on GitHub, so running CI next to it meant one less login and one less server to patch.
+
+## Mapping jobs to workflows
+
+We had 23 Jenkins jobs. Most were simple: check out the code, install dependencies, run tests. Those became workflows in an afternoon. The hard ones were the five jobs that shared state through the Jenkins workspace, because a later stage expected files that an earlier stage left on disk. In Actions every job starts on a clean runner, so we had to pass those files explicitly with upload-artifact and download-artifact.
+
+- Simple test jobs: 14, moved in two days
+- Deploy jobs: 4, moved in a week
+- Jobs with shared workspace state: 5, moved in three weeks
+
+## Secrets and permissions
+
+Jenkins stored credentials in its own vault, and every job could read every secret. We used the move to fix that. Each workflow now declares the permissions it needs, and deploy secrets live in protected environments that require a review before a production run.
+
+## What broke
+
+The first rollback came from caching. We cached the node_modules folder keyed on the lockfile, but one service installed a native module that was built for the wrong CPU on the new runners. Tests passed and the deploy crashed. The second rollback was simpler: a cron schedule written in Jenkins syntax ran at midnight UTC instead of midnight local time.
+
+## Results
+
+Median build time dropped from 14 minutes to 6. Queue time is now close to zero. We deleted the Jenkins server and its backups in August, which saved about 300 dollars a month.
+
+## What I would do differently
+
+Move the stateful jobs first, not last. They hid every assumption we had about the build machine, and finding those assumptions early would have saved us both rollbacks.
+

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-minute code reviews</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+<style>
+  :root {
+    --pd-bg: #ffffff;
+    --pd-fg: #1a1a1a;
+    --pd-stage: #e6e6e6;
+    --pd-accent: #0b5cad;
+    --pd-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  article {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 2rem 16px 4rem;
+  }
+  h1 { font-size: 2em; line-height: 1.2; margin: 0 0 0.25em; }
+  h2 { font-size: 1.4em; line-height: 1.25; margin: 0 0 0.5em; }
+  section { margin-top: 2.5em; }
+  .speaker { color: #555555; margin: 0; }
+  .figure { font-size: 2.4em; font-weight: 700; margin: 0.2em 0; color: var(--pd-accent); }
+  ul { padding-left: 1.2em; }
+  li { margin: 0.3em 0; }
+  code { font-size: 0.95em; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --pd-bg: #161616;
+      --pd-fg: #ececec;
+      --pd-stage: #000000;
+      --pd-accent: #6aaef5;
+    }
+    body { background: #161616; color: #ececec; }
+    .speaker { color: #a8a8a8; }
+  }
+</style>
+</head>
+<body>
+<article data-postdeck>
+  <h1>Ten-minute code reviews</h1>
+  <p class="speaker">Dana Ortiz</p>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Our median pull request waits</p>
+    <p class="figure">26 hours</p>
+    <p>for a first review.</p>
+    <aside class="notes">Start with the number. Half of our pull requests sit for more than a full day before anyone looks at them. That delay blocks the author, invites merge conflicts, and makes context switching worse for everyone.</aside>
+  </section>
+
+  <section>
+    <h2>Small PRs</h2>
+    <p>Under 300 changed lines:</p>
+    <p class="figure">3x faster</p>
+    <p>to get reviewed.</p>
+    <aside class="notes">Small pull requests are easier to start and easier to finish. If a change is bigger than 300 lines, split it: refactor first, then the behaviour change. Reviewers pick up small ones without having to block out an hour.</aside>
+  </section>
+
+  <section>
+    <h2>Review in a fixed slot</h2>
+    <ul>
+      <li>10:30 and 15:30, every day</li>
+      <li>20 minutes each</li>
+    </ul>
+    <aside class="notes">Two fixed slots mean no one waits more than half a day, and reviewers are not interrupted all day long. Put the slots on your calendar. Twenty minutes is enough for two or three small pull requests.</aside>
+  </section>
+
+  <section>
+    <h2>Checklist</h2>
+    <ul>
+      <li>Tests pass</li>
+      <li>Names are clear</li>
+      <li>No new TODOs without an issue</li>
+    </ul>
+    <aside class="notes">Keep the checklist short so people actually use it. Anything a linter or CI can check should not be on it. A TODO is fine only if it links to an issue, so it does not get lost.</aside>
+  </section>
+
+  <section>
+    <h2>Comment labels</h2>
+    <ul>
+      <li><code>nit:</code> optional polish</li>
+      <li><code>question:</code> needs an answer, not a change</li>
+      <li><code>blocking:</code> must change before merge</li>
+    </ul>
+    <p>Authors know what must change.</p>
+    <aside class="notes">Labels remove guesswork. Without them, authors treat every comment as required and the review drags on. Only blocking comments hold up the merge; nits and questions can be handled in a follow-up.</aside>
+  </section>
+
+  <section>
+    <h2>Results after one month</h2>
+    <ul>
+      <li>First review in <strong>4 hours</strong>, down from 26</li>
+      <li>Fewer reverted merges</li>
+    </ul>
+    <aside class="notes">After a month, the median wait for a first review dropped from 26 hours to 4. We also reverted fewer merges, which suggests the faster reviews did not cost us quality. Ask: who wants to try the fixed slots on their team next sprint?</aside>
+  </section>
+</article>
+</body>
+</html>

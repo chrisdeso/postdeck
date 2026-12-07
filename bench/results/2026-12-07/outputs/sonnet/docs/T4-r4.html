@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-minute code reviews</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+</head>
+<body>
+<article data-postdeck>
+  <h1>Ten-minute code reviews</h1>
+  <p>Dana Ortiz, lightning talk, team meeting</p>
+
+  <section>
+    <h2>1. The problem</h2>
+    <p>Our median pull request waits 26 hours for a first review.</p>
+    <aside class="notes">Open with the number. A PR opened in the morning is usually not looked at until the next day. Authors switch to other work and lose context, so each review costs more than it should.</aside>
+  </section>
+
+  <section>
+    <h2>2. Small PRs</h2>
+    <p>Under 300 changed lines get reviewed 3x faster.</p>
+    <aside class="notes">Small changes are easier to start, so reviewers pick them up sooner. Suggest splitting work: refactors in one PR, behavior changes in another. Aim for under 300 changed lines.</aside>
+  </section>
+
+  <section>
+    <h2>3. Review in a fixed slot</h2>
+    <p>10:30 and 15:30 every day, 20 minutes each.</p>
+    <aside class="notes">Reviews stop competing with focus time. Everyone knows when feedback will arrive, and authors can plan around it. Two short slots a day are enough to clear the queue.</aside>
+  </section>
+
+  <section>
+    <h2>4. Checklist</h2>
+    <p data-step>Tests pass.</p>
+    <p data-step>Names are clear.</p>
+    <p data-step>No new TODOs without an issue.</p>
+    <aside class="notes">Keep the checklist to three items so it fits in a ten-minute review. Authors can run through it before requesting review. Reviewers use it as a starting point, not a limit.</aside>
+  </section>
+
+  <section>
+    <h2>5. Comment labels</h2>
+    <p data-step><strong>nit:</strong> minor, take it or leave it.</p>
+    <p data-step><strong>question:</strong> I want to understand.</p>
+    <p data-step><strong>blocking:</strong> must change before merge.</p>
+    <aside class="notes">Labels tell authors what must change and what is optional. This avoids long threads over small style points and makes it clear when a PR is ready to merge.</aside>
+  </section>
+
+  <section>
+    <h2>6. Results after one month</h2>
+    <p>First review in 4 hours, down from 26.</p>
+    <p data-step>Fewer reverted merges.</p>
+    <aside class="notes">Median wait for a first review fell from 26 hours to 4. Reverted merges also dropped. Ask the team to try the slots, the checklist and the labels for one more month.</aside>
+  </section>
+</article>
+</body>
+</html>

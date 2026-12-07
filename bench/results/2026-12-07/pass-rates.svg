@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="566" viewBox="0 0 760 566" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+<title id="t">postdeck llms.txt benchmark: pass rate per task and model, with and without docs</title>
+<rect width="760" height="566" rx="6" fill="#fcfcfb"/>
+<line x1="220" y1="92" x2="220" y2="514" stroke="#b9b8b3" stroke-width="1"/><text x="220" y="530" font-size="11.5" text-anchor="middle" fill="#52514e">0%</text>
+<line x1="337.5" y1="92" x2="337.5" y2="514" stroke="#e4e3df" stroke-width="1"/><text x="337.5" y="530" font-size="11.5" text-anchor="middle" fill="#52514e">25%</text>
+<line x1="455" y1="92" x2="455" y2="514" stroke="#e4e3df" stroke-width="1"/><text x="455" y="530" font-size="11.5" text-anchor="middle" fill="#52514e">50%</text>
+<line x1="572.5" y1="92" x2="572.5" y2="514" stroke="#e4e3df" stroke-width="1"/><text x="572.5" y="530" font-size="11.5" text-anchor="middle" fill="#52514e">75%</text>
+<line x1="690" y1="92" x2="690" y2="514" stroke="#e4e3df" stroke-width="1"/><text x="690" y="530" font-size="11.5" text-anchor="middle" fill="#52514e">100%</text>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#0b0b0b">Share of runs that passed every check</text>
+<text x="20" y="48" font-size="12.5" fill="#52514e">postdeck llms.txt benchmark, 2026-12-07. Claude models as Claude Code subagents. Label: passed / runs.</text>
+<rect x="20" y="65" width="10" height="10" rx="2" fill="#2a78d6"/>
+<text x="35" y="74" font-size="12.5" fill="#0b0b0b">Haiku (claude-haiku-5-5)</text>
+<rect x="215.39999999999998" y="65" width="10" height="10" rx="2" fill="#eb6834"/>
+<text x="230.39999999999998" y="74" font-size="12.5" fill="#0b0b0b">Sonnet (claude-sonnet-5-5)</text>
+<rect x="424" y="65" width="10" height="10" rx="2" fill="#1baf7a"/>
+<text x="439" y="74" font-size="12.5" fill="#0b0b0b">Opus (claude-opus-5-5)</text>
+<text x="20" y="114" font-size="13" font-weight="600" fill="#0b0b0b">With llms.txt in the prompt</text>
+<text x="208" y="153.5" font-size="12.5" text-anchor="end" fill="#0b0b0b">T1 Post to &lt;section&gt; slides</text>
+<path d="M220,134 h372 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-372 z" fill="#2a78d6"><title>Haiku, T1, docs: 4/5</title></path>
+<text x="602" y="142" font-size="10.5" fill="#52514e">4/5</text>
+<path d="M220,145 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#eb6834"><title>Sonnet, T1, docs: 5/5</title></path>
+<text x="696" y="153" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,156 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#1baf7a"><title>Opus, T1, docs: 3/3</title></path>
+<text x="696" y="164" font-size="10.5" fill="#52514e">3/3</text>
+<text x="208" y="196.5" font-size="12.5" text-anchor="end" fill="#0b0b0b">T2 Post split at h2</text>
+<path d="M220,177 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#2a78d6"><title>Haiku, T2, docs: 5/5</title></path>
+<text x="696" y="185" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,188 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#eb6834"><title>Sonnet, T2, docs: 5/5</title></path>
+<text x="696" y="196" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,199 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#1baf7a"><title>Opus, T2, docs: 3/3</title></path>
+<text x="696" y="207" font-size="10.5" fill="#52514e">3/3</text>
+<text x="208" y="239.5" font-size="12.5" text-anchor="end" fill="#0b0b0b">T3 Add steps and notes</text>
+<path d="M220,220 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#2a78d6"><title>Haiku, T3, docs: 5/5</title></path>
+<text x="696" y="228" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,231 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#eb6834"><title>Sonnet, T3, docs: 5/5</title></path>
+<text x="696" y="239" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,242 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#1baf7a"><title>Opus, T3, docs: 3/3</title></path>
+<text x="696" y="250" font-size="10.5" fill="#52514e">3/3</text>
+<text x="208" y="282.5" font-size="12.5" text-anchor="end" fill="#0b0b0b">T4 Outline to talk</text>
+<path d="M220,263 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#2a78d6"><title>Haiku, T4, docs: 5/5</title></path>
+<text x="696" y="271" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,274 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#eb6834"><title>Sonnet, T4, docs: 5/5</title></path>
+<text x="696" y="282" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,285 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#1baf7a"><title>Opus, T4, docs: 3/3</title></path>
+<text x="696" y="293" font-size="10.5" fill="#52514e">3/3</text>
+<text x="208" y="325.5" font-size="12.5" text-anchor="end" fill="#0b0b0b">T5 reveal.js-style request</text>
+<path d="M220,306 h372 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-372 z" fill="#2a78d6"><title>Haiku, T5, docs: 4/5</title></path>
+<text x="602" y="314" font-size="10.5" fill="#52514e">4/5</text>
+<path d="M220,317 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#eb6834"><title>Sonnet, T5, docs: 5/5</title></path>
+<text x="696" y="325" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,328 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#1baf7a"><title>Opus, T5, docs: 3/3</title></path>
+<text x="696" y="336" font-size="10.5" fill="#52514e">3/3</text>
+<text x="208" y="368.5" font-size="12.5" text-anchor="end" fill="#0b0b0b">T6 Add the audio plugin</text>
+<path d="M220,349 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#2a78d6"><title>Haiku, T6, docs: 5/5</title></path>
+<text x="696" y="357" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,360 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#eb6834"><title>Sonnet, T6, docs: 5/5</title></path>
+<text x="696" y="368" font-size="10.5" fill="#52514e">5/5</text>
+<path d="M220,371 h466 a4,4 0 0 1 4,4 v1 a4,4 0 0 1 -4,4 h-466 z" fill="#1baf7a"><title>Opus, T6, docs: 3/3</title></path>
+<text x="696" y="379" font-size="10.5" fill="#52514e">3/3</text>
+<text x="20" y="408" font-size="13" font-weight="600" fill="#0b0b0b">Without docs</text>
+<text x="208" y="447.5" font-size="12.5" text-anchor="end" fill="#0b0b0b">T1 Post to &lt;section&gt; slides</text>
+<text x="226" y="436" font-size="10.5" fill="#52514e">0/3</text>
+<text x="226" y="447" font-size="10.5" fill="#52514e">0/3</text>
+<text x="226" y="458" font-size="10.5" fill="#52514e">0/3</text>
+<text x="208" y="490.5" font-size="12.5" text-anchor="end" fill="#0b0b0b">T5 reveal.js-style request</text>
+<text x="226" y="479" font-size="10.5" fill="#52514e">0/3</text>
+<text x="226" y="490" font-size="10.5" fill="#52514e">0/3</text>
+<text x="226" y="501" font-size="10.5" fill="#52514e">0/3</text>
+<text x="455" y="550" font-size="12" text-anchor="middle" fill="#52514e">Runs that passed (% of runs for that model and task)</text>
+</svg>

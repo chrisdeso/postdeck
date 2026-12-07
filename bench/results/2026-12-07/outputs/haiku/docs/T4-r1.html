@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ten-minute code reviews</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+</head>
+<body>
+<article data-postdeck>
+  <h1>Ten-minute code reviews</h1>
+  <p>Dana Ortiz</p>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Our median pull request waits 26 hours for a first review.</p>
+    <aside class="notes">Open with the wait, not the reviewers. A pull request sits for more than a day before anyone looks at it. Ask the room how long their last pull request waited.</aside>
+  </section>
+
+  <section>
+    <h2>Small PRs</h2>
+    <p>Under 300 changed lines get reviewed 3x faster.</p>
+    <aside class="notes">Small changes are quick to review, so they get reviewed sooner. Ask authors to split work into smaller pull requests before they open them.</aside>
+  </section>
+
+  <section>
+    <h2>Review in a fixed slot</h2>
+    <p>10:30 and 15:30 every day, 20 minutes each.</p>
+    <aside class="notes">Reviews happen at two set times each day, for 20 minutes. A fixed window replaces reviews that wait until someone finds time.</aside>
+  </section>
+
+  <section>
+    <h2>Checklist</h2>
+    <ul>
+      <li data-step>Tests pass</li>
+      <li data-step>Names are clear</li>
+      <li data-step>No new TODOs without an issue</li>
+    </ul>
+    <aside class="notes">Authors check these three items before they ask for a review. Each one takes a moment to verify.</aside>
+  </section>
+
+  <section>
+    <h2>Comment labels</h2>
+    <ul>
+      <li data-step><strong>nit:</strong> small point, optional</li>
+      <li data-step><strong>question:</strong> needs an answer</li>
+      <li data-step><strong>blocking:</strong> must change before merge</li>
+    </ul>
+    <aside class="notes">The label tells the author what has to change. Only blocking comments stop a merge, so authors know where to start.</aside>
+  </section>
+
+  <section>
+    <h2>Results after one month</h2>
+    <ul>
+      <li data-step>First review in 4 hours</li>
+      <li data-step>Fewer reverted merges</li>
+    </ul>
+    <aside class="notes">After one month, the first review arrives in 4 hours, and fewer merges get reverted. Close by asking the team what to try next.</aside>
+  </section>
+</article>
+</body>
+</html>
