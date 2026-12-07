@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-07T22:54:20.585Z",
+  "browser": "Chromium 159.0.8154.6 (Playwright, headless)",
+  "runs": 5,
+  "warmup": 1,
+  "viewport": "1600x900",
+  "method": "Fresh context per run, files served by an in-process Node HTTP server (no-store), Google Fonts and the call server aborted in both. Present ready: performance.now() when window.rtpTalk is assigned (old) or the postdeck Present button is inserted (new). Enter: start(0) plus forced layout (sync), and to the second rAF (frame). Slide change: next() plus forced layout, median of 30 changes per run (steps included). Print prep: postdeck.print() with window.print stubbed, includes fonts.ready and image decode waits. Medians of 5 runs after 1 warm-up round.",
+  "weight_bytes": {
+    "old": {
+      "html_raw": 136497,
+      "html_gzip": 38404,
+      "total_raw": 136497,
+      "total_gzip": 38404,
+      "engine_raw": 12769,
+      "engine_gzip_standalone": 4174,
+      "engine_gzip_share_est": 3521,
+      "engine_lines": 203
+    },
+    "new": {
+      "html_raw": 125190,
+      "html_gzip": 35351,
+      "postdeck_js_raw": 16587,
+      "postdeck_js_gzip": 7267,
+      "postdeck_css_raw": 5719,
+      "postdeck_css_gzip": 1857,
+      "total_raw": 147496,
+      "total_gzip": 44475,
+      "engine_raw": 22306,
+      "engine_gzip": 9124
+    }
+  },
+  "timings_ms_median": {
+    "old": {
+      "ready": 18.3,
+      "dcl": 50.8,
+      "load": 51,
+      "enterSync": 7.9,
+      "enterFrame": 33.8,
+      "changeMedian": 0.2,
+      "changeMean": 1,
+      "print": null,
+      "requests_total": 3,
+      "requests_sameorigin": 1
+    },
+    "new": {
+      "ready": 53,
+      "dcl": 53.2,
+      "load": 55,
+      "enterSync": 11.8,
+      "enterFrame": 33.4,
+      "changeMedian": 0.2,
+      "changeMean": 1.11,
+      "print": 11.4,
+      "requests_total": 5,
+      "requests_sameorigin": 3
+    }
+  },
+  "raw_runs": {
+    "old": [
+      {
+        "ready": 19.799999997019768,
+        "dcl": 51.8999999910593,
+        "load": 52,
+        "enterSync": 4.5,
+        "enterFrame": 33.400000005960464,
+        "changeMedian": 0.20000000298023224,
+        "changeMean": 0.9966666668653488,
+        "changes": 30,
+        "print": null,
+        "requests_total": 3,
+        "requests_sameorigin": 1
+      },
+      {
+        "ready": 17.599999994039536,
+        "dcl": 50.5,
+        "load": 50.599999994039536,
+        "enterSync": 5.899999991059303,
+        "enterFrame": 33.79999999701977,
+        "changeMedian": 0.19999998807907104,
+        "changeMean": 1.0199999998013178,
+        "changes": 30,
+        "print": null,
+        "requests_total": 3,
+        "requests_sameorigin": 1
+      },
+      {
+        "ready": 18.299999997019768,
+        "dcl": 50.79999999701977,
+        "load": 51,
+        "enterSync": 9.5,
+        "enterFrame": 33.5,
+        "changeMedian": 0.20000000298023224,
+        "changeMean": 0.9900000000993411,
+        "changes": 30,
+        "print": null,
+        "requests_total": 3,
+        "requests_sameorigin": 1
+      },
+      {
+        "ready": 19.700000002980232,
+        "dcl": 54.70000000298023,
+        "load": 54.79999999701977,
+        "enterSync": 7.9000000059604645,
+        "enterFrame": 33.900000005960464,
+        "changeMedian": 0.29999999701976776,
+        "changeMean": 1.0366666664679844,
+        "changes": 30,
+        "print": null,
+        "requests_total": 3,
+        "requests_sameorigin": 1
+      },
+      {
+        "ready": 16.799999997019768,
+        "dcl": 49.900000005960464,
+        "load": 50.1000000089407,
+        "enterSync": 8.400000005960464,
+        "enterFrame": 34.400000005960464,
+        "changeMedian": 0.09999999403953552,
+        "changeMean": 0.9966666663686434,
+        "changes": 30,
+        "print": null,
+        "requests_total": 3,
+        "requests_sameorigin": 1
+      }
+    ],
+    "new": [
+      {
+        "ready": 49.099999994039536,
+        "dcl": 49.29999999701977,
+        "load": 51.20000000298023,
+        "enterSync": 11.800000011920929,
+        "enterFrame": 34,
+        "changeMedian": 0.20000000298023224,
+        "changeMean": 1.0133333335320154,
+        "changes": 30,
+        "print": 11.399999991059303,
+        "requests_total": 5,
+        "requests_sameorigin": 3
+      },
+      {
+        "ready": 57.3999999910593,
+        "dcl": 57.5,
+        "load": 59.5,
+        "enterSync": 12.799999997019768,
+        "enterFrame": 33.599999994039536,
+        "changeMedian": 0.20000000298023224,
+        "changeMean": 1.1133333335320155,
+        "changes": 30,
+        "print": 11.299999997019768,
+        "requests_total": 5,
+        "requests_sameorigin": 3
+      },
+      {
+        "ready": 53,
+        "dcl": 53.20000000298023,
+        "load": 55,
+        "enterSync": 9.799999997019768,
+        "enterFrame": 33.400000005960464,
+        "changeMedian": 0.20000000298023224,
+        "changeMean": 1.1200000002980233,
+        "changes": 30,
+        "print": 11.5,
+        "requests_total": 5,
+        "requests_sameorigin": 3
+      },
+      {
+        "ready": 54.599999994039536,
+        "dcl": 54.599999994039536,
+        "load": 56.69999998807907,
+        "enterSync": 14.799999997019768,
+        "enterFrame": 33.099999994039536,
+        "changeMedian": 0.20000000298023224,
+        "changeMean": 0.9833333333333333,
+        "changes": 30,
+        "print": 11.200000002980232,
+        "requests_total": 5,
+        "requests_sameorigin": 3
+      },
+      {
+        "ready": 51.400000005960464,
+        "dcl": 51.5,
+        "load": 53.5,
+        "enterSync": 11,
+        "enterFrame": 33.20000000298023,
+        "changeMedian": 0.19999998807907104,
+        "changeMean": 1.1900000000993411,
+        "changes": 30,
+        "print": 13.200000002980232,
+        "requests_total": 5,
+        "requests_sameorigin": 3
+      }
+    ]
+  }
+}

@@ -94,6 +94,7 @@ Text recall is the share of source words (as a multiset) found in the post view,
 | `run-local.mjs` | Runs the prompts against a local OpenAI-compatible server (see Local models) |
 | `collect-runs.mjs` | Reads Claude Code subagent transcripts into `runs.json` (tool calls, model ID, duration) |
 | `results/2026-12-07/` | Prompts, every output page, `runs.json`, `results.json` (one record per run), `results.csv`, `pass-rates.svg` |
+| `results/2026-12-07/migrations/` | Before and after measurements of the two real talks (see Real talks) |
 
 ## Re-run
 
@@ -151,6 +152,48 @@ Method: each number is the median of 7 fresh page loads, in milliseconds of main
 | `postdeck-clip.min.css` | 1,009 | 504 | 375 |
 
 `perf.json` also has the unminified and ESM files and script evaluation time on its own. Numbers vary by a millisecond or two between runs on this machine.
+
+## Real talks: before and after
+
+The [BirdCLEF post](https://chrisdeso.com/blog/2026/12/listening-to-the-pantanal/) and the [rtpscope talk](https://chrisdeso.com/rtpscope/talk/) each had a hand-written slide engine. Both were moved to postdeck on a branch of the site and measured against the old versions on 2026-12-07.
+
+postdeck sends more bytes after gzip than either old engine. It also does more: the validator, screen reader announcements and focus handling, the portrait stage, print with one slide per page, shrink-to-fit, and the rules that stop page CSS from moving the stage. Entering present mode and changing slides take the same time. The site has far less slide code.
+
+Method, for both: the machine above (Ryzen 7 7840U, Linux 7.3.5, Node 26.13.1), Playwright's headless Chromium 159.0.8154.6, a fresh browser context per run, medians of 5 runs, files served from localhost without compression, Google Fonts (and the talk's call server) aborted. Timings that involve drawing end at the second animation frame. Raw data and every definition: [`results/2026-12-07/migrations/`](results/2026-12-07/migrations/).
+
+BirdCLEF post, 1280x720. Old: site `main` at `7490d2c` (`slides.js` and `slides.css`, unminified). New: site `0d343ab` with postdeck `82beb7f` (core, clip plugin and the site's `postdeck-page.css`).
+
+| | Old | postdeck |
+|---|---|---|
+| Slide engine JS+CSS, gzip -9 | 10,107 B | 11,897 B |
+| Slide engine JS+CSS, raw | 38,976 B | 29,155 B |
+| All JS+CSS the post loads except `site.css`, gzip -9 | 21,017 B | 27,028 B |
+| JS+CSS requests | 6 | 10 |
+| Navigation to Present button in the DOM | 54.9 ms | 28.1 ms |
+| Enter present mode | 14.1 ms | 14.8 ms |
+| Slide change (two frames at 60 Hz) | 33.3 ms | 33.3 ms |
+| Print preparation | 101.6 ms (fixed timer) | 21.4 ms |
+| Slide-specific site lines | | 673 removed, 283 added |
+
+The old `slides.css` also held the post's figure styles, which moved to their own file, so the third row is the fairer total. The 289-line `slides.js` became 20 lines of event glue in two figure scripts.
+
+rtpscope talk, 1600x900. Old: one HTML file with its own engine. New: the same page with `postdeck.min.js` and `postdeck.min.css`.
+
+| | Old | postdeck |
+|---|---|---|
+| Slide engine, gzip | about 3.5 KB (its share of the page) | 9,124 B |
+| Page total, gzip | 38,404 B | 44,475 B |
+| Requests | 1 | 3 |
+| Present ready | 18.3 ms | 53.0 ms |
+| DOMContentLoaded end | 50.8 ms | 53.2 ms |
+| Enter present mode | 33.8 ms | 33.4 ms |
+| Slide change, median | 0.2 ms | 0.2 ms |
+| Print preparation | no slide print | 11.4 ms |
+| Engine lines in the page | 203 | 0 |
+
+The old engine was an inline script and was ready before parsing finished. postdeck is a `defer` script and is ready at DOMContentLoaded.
+
+Both runs predate `fa8638f`, which stopped setting the `<html>` font size while presenting. That change removed CSS from postdeck and let the BirdCLEF post drop 7 lines of pinned `px` sizes, so the CSS rows can only go down. The same commit added 23 B gzip of JS. The current `postdeck.min.js` and `postdeck.min.css` are 9,181 B gzip together, against 9,166 B in the BirdCLEF run and 9,124 B in the rtpscope run.
 
 ## Limitations
 

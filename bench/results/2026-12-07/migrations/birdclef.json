@@ -1,0 +1,321 @@
+{
+  "browser": "chromium 159.0.8154.6 headless",
+  "runs": 5,
+  "method": "Fresh context per run, 1280x720, external requests (Google Fonts) aborted so timings measure the local site only; served by python http.server on localhost (no compression, no cache). ready = navigation start to the Present button in the DOM (MutationObserver). enter = button.click() to the second animation frame; *_sync = same, synchronous part incl. forced layout. slide = median of 12 ArrowRight keydowns (steps included) to the second frame. print = P key while presenting to window.print() (stubbed); old engine has a fixed 100 ms timer, postdeck waits for fonts and images. Bytes: gzip level 9 of the built files; engine = old slides.js+slides.css vs postdeck core+clip+postdeck-page.css; post_specific = every JS/CSS the post loads except site.css.",
+  "builds": {
+    "old": {
+      "engine_bytes": {
+        "raw": 38976,
+        "gzip": 10107,
+        "files": [
+          {
+            "path": "/assets/js/slides.js",
+            "raw": 15857,
+            "gzip": 5284
+          },
+          {
+            "path": "/assets/css/slides.css",
+            "raw": 23119,
+            "gzip": 4823
+          }
+        ]
+      },
+      "post_specific_bytes": {
+        "raw": 71668,
+        "gzip": 21017,
+        "files": [
+          {
+            "path": "/assets/css/slides.css",
+            "raw": 23119,
+            "gzip": 4823
+          },
+          {
+            "path": "/assets/css/trainviz.css",
+            "raw": 4208,
+            "gzip": 1272
+          },
+          {
+            "path": "/assets/js/slides.js",
+            "raw": 15857,
+            "gzip": 5284
+          },
+          {
+            "path": "/assets/js/timelapse.js",
+            "raw": 12556,
+            "gzip": 4385
+          },
+          {
+            "path": "/assets/js/trainviz.js",
+            "raw": 15928,
+            "gzip": 5253
+          }
+        ]
+      },
+      "samples_ms": {
+        "ready": [
+          97.90000000596046,
+          54.900000005960464,
+          55.5,
+          49.400000005960464,
+          54.6000000089407
+        ],
+        "enter": [
+          15.300000011920929,
+          16,
+          14.099999994039536,
+          9.799999997019768,
+          11.299999997019768
+        ],
+        "enterSync": [
+          14.300000011920929,
+          7.0999999940395355,
+          7.899999991059303,
+          9,
+          7.5
+        ],
+        "slide": [
+          33.29999999701977,
+          33.29999999701977,
+          33.3999999910593,
+          33.29999999701977,
+          33.29999999701977
+        ],
+        "slideSync": [
+          4.600000008940697,
+          3.0999999940395355,
+          3.2999999970197678,
+          2.5,
+          3
+        ],
+        "print": [
+          101.6000000089407,
+          101.1000000089407,
+          101.40000000596046,
+          105.29999999701977,
+          105.30000001192093
+        ],
+        "requests": [
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "jscssRequests": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "median": {
+        "present_button_ready_ms": 54.9,
+        "enter_present_ms": 14.1,
+        "enter_present_sync_ms": 7.9,
+        "slide_change_ms": 33.3,
+        "slide_change_sync_ms": 3.1,
+        "print_prep_ms": 101.6,
+        "requests": 32,
+        "js_css_requests": 6
+      }
+    },
+    "new": {
+      "engine_bytes": {
+        "raw": 29155,
+        "gzip": 11897,
+        "files": [
+          {
+            "path": "/assets/postdeck/postdeck.min.js",
+            "raw": 16648,
+            "gzip": 7301
+          },
+          {
+            "path": "/assets/postdeck/postdeck.min.css",
+            "raw": 5770,
+            "gzip": 1865
+          },
+          {
+            "path": "/assets/postdeck/postdeck-clip.min.js",
+            "raw": 1937,
+            "gzip": 965
+          },
+          {
+            "path": "/assets/postdeck/postdeck-clip.min.css",
+            "raw": 1009,
+            "gzip": 504
+          },
+          {
+            "path": "/assets/css/postdeck-page.css",
+            "raw": 3791,
+            "gzip": 1262
+          }
+        ]
+      },
+      "post_specific_bytes": {
+        "raw": 78224,
+        "gzip": 27028,
+        "files": [
+          {
+            "path": "/assets/postdeck/postdeck.min.css",
+            "raw": 5770,
+            "gzip": 1865
+          },
+          {
+            "path": "/assets/postdeck/postdeck-clip.min.css",
+            "raw": 1009,
+            "gzip": 504
+          },
+          {
+            "path": "/assets/css/postdeck-page.css",
+            "raw": 3791,
+            "gzip": 1262
+          },
+          {
+            "path": "/assets/css/birdclef.css",
+            "raw": 15142,
+            "gzip": 3872
+          },
+          {
+            "path": "/assets/css/trainviz.css",
+            "raw": 4285,
+            "gzip": 1293
+          },
+          {
+            "path": "/assets/postdeck/postdeck.min.js",
+            "raw": 16648,
+            "gzip": 7301
+          },
+          {
+            "path": "/assets/postdeck/postdeck-clip.min.js",
+            "raw": 1937,
+            "gzip": 965
+          },
+          {
+            "path": "/assets/js/timelapse.js",
+            "raw": 13137,
+            "gzip": 4552
+          },
+          {
+            "path": "/assets/js/trainviz.js",
+            "raw": 16505,
+            "gzip": 5414
+          }
+        ]
+      },
+      "samples_ms": {
+        "ready": [
+          28.099999994039536,
+          53.79999999701977,
+          53.8999999910593,
+          27,
+          27.599999994039536
+        ],
+        "enter": [
+          11.700000002980232,
+          15.099999994039536,
+          15.399999991059303,
+          14.799999997019768,
+          10.5
+        ],
+        "enterSync": [
+          10.900000005960464,
+          12.299999997019768,
+          9.399999991059303,
+          13.900000005960464,
+          9.699999988079071
+        ],
+        "slide": [
+          33.30000001192093,
+          33.30000001192093,
+          33.29999999701977,
+          33.400000005960464,
+          33.29999999701977
+        ],
+        "slideSync": [
+          3.7000000029802322,
+          3.1000000089406967,
+          3.0999999940395355,
+          3.4000000059604645,
+          3.1000000089406967
+        ],
+        "print": [
+          22.30000001192093,
+          20,
+          21,
+          21.400000005960464,
+          21.399999991059303
+        ],
+        "requests": [
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "jscssRequests": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "median": {
+        "present_button_ready_ms": 28.1,
+        "enter_present_ms": 14.8,
+        "enter_present_sync_ms": 10.9,
+        "slide_change_ms": 33.3,
+        "slide_change_sync_ms": 3.1,
+        "print_prep_ms": 21.4,
+        "requests": 36,
+        "js_css_requests": 10
+      }
+    }
+  },
+  "machine": {
+    "cpu": "AMD Ryzen 7 7840U (16 threads)",
+    "ram_gb": 60,
+    "os": "Linux 7.3.5-1-cachyos x86_64",
+    "node": "v26.13.1",
+    "playwright": "from the postdeck repo node_modules"
+  },
+  "date": "2026-12-07",
+  "commits": {
+    "site_old": "main (7490d2c)",
+    "site_new": "0d343ab on draft/postdeck-landing",
+    "postdeck": "82beb7f (dist built 16:56)"
+  },
+  "site_lines": {
+    "note": "git diff --numstat of 0d343ab, excluding the vendored assets/postdeck/ and the post markup",
+    "removed": {
+      "assets/js/slides.js": 289,
+      "assets/css/slides.css": 336,
+      "assets/css/site.css": 19,
+      "_layouts/default.html": 4,
+      "_layouts/post.html": 10,
+      "assets/css/postdeck-page.css": 5,
+      "assets/css/trainviz.css": 10
+    },
+    "added": {
+      "assets/css/birdclef.css": 208,
+      "assets/js/timelapse.js": 10,
+      "assets/js/trainviz.js": 10,
+      "_layouts/default.html": 13,
+      "_layouts/post.html": 21,
+      "assets/css/postdeck-page.css": 11,
+      "assets/css/trainviz.css": 10
+    },
+    "slide_engine_js": {
+      "removed": 289,
+      "added": 20
+    },
+    "removed_total": 673,
+    "added_total": 283
+  },
+  "post_markup": {
+    "file": "_posts/2026-12-02-listening-to-the-pantanal.md",
+    "added": 100,
+    "removed": 86
+  }
+}
