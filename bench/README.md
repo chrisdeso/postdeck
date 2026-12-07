@@ -91,6 +91,7 @@ Text recall is the share of source words (as a multiset) found in the post view,
 | `make-prompts.mjs` | Writes the prompt files: llms.txt plus task (docs), or task only (nodocs) |
 | `score.mjs` | The checks above; writes `results.json` and `results.csv` |
 | `chart.mjs` | Draws `pass-rates.svg` from `results.json` |
+| `run-local.mjs` | Runs the prompts against a local OpenAI-compatible server (see Local models) |
 | `collect-runs.mjs` | Reads Claude Code subagent transcripts into `runs.json` (tool calls, model ID, duration) |
 | `results/2026-12-07/` | Prompts, every output page, `runs.json`, `results.json` (one record per run), `results.csv`, `pass-rates.svg` |
 
@@ -105,6 +106,27 @@ node bench/chart.mjs bench/results/<date> && cp bench/results/<date>/pass-rates.
 ```
 
 Each run's instruction was: "Read the file `<run dir>/prompts/<docs|nodocs>/T<n>.txt` with the Read tool. It contains a task. Do the task, then write your answer (the complete HTML file only) to `<run dir>/outputs/<model>/<docs|nodocs>/T<n>-r<k>.html` with the Write tool. Do not read, search or open any other file, do not run commands, and do not use any other tool." With an API, send the prompt file's text as the user message and save the reply. With Claude Code subagents, `node bench/collect-runs.mjs <run dir> ~/.claude/projects/<project>/<session>/subagents` records tool calls and durations. Set `POSTDECK_DIST` to score against another build.
+
+## Local models
+
+`run-local.mjs` sends each prompt file to an OpenAI-compatible `/chat/completions` server (Ollama, llama.cpp's `llama-server`, LM Studio), takes the HTML out of the reply (a fenced block or bare HTML; `<think>` blocks are dropped) and writes it to `outputs/<model>/<docs|nodocs>/` for `score.mjs`. Time and token counts go to `runs.json`, raw replies to `raw/`. Existing outputs are skipped, so the same command resumes. `node bench/run-local.mjs --help` lists the options (`--runs`, `--tasks`, `--temperature`, `--max-tokens`, `--timeout`, `--api-key-env`).
+
+The server's context must hold the prompt (about 2,000 tokens) and the reply (about 2,500, more if the model writes a `<think>` block). Ollama's default context can be smaller, so set it when starting the server.
+
+```sh
+npm ci && npm run build && npx playwright install chromium
+# Ollama
+OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+node bench/run-local.mjs --model <ollama model name> --runs 5 --docs --nodocs
+# llama.cpp
+llama-server -m model.gguf -c 16384 --port 8080
+node bench/run-local.mjs --base-url http://localhost:8080/v1 --model local --runs 5 --docs --nodocs
+# LM Studio: --base-url http://localhost:1234/v1
+node bench/score.mjs bench/results/<date>
+node bench/chart.mjs bench/results/<date>
+```
+
+Outputs go to `bench/results/<today>` (`--run-dir` to change). To use the same prompts as the Claude runs, pass `--run-dir bench/results/2026-12-07`; those prompts embed llms.txt as it was that day.
 
 ## Limitations
 

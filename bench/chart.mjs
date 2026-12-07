@@ -8,12 +8,17 @@ const RUN = resolve(process.argv[2] || "");
 const results = JSON.parse(readFileSync(join(RUN, "results.json"), "utf8"));
 const date = RUN.split("/").pop();
 
-// Categorical slots 1-3 of the dataviz reference palette (validated all-pairs, light surface).
-const MODELS = [
-  { key: "haiku", name: "Haiku", id: "claude-haiku-5-5", color: "#2a78d6" },
-  { key: "sonnet", name: "Sonnet", id: "claude-sonnet-5-5", color: "#eb6834" },
-  { key: "opus", name: "Opus", id: "claude-opus-5-5", color: "#1baf7a" },
-].filter((m) => results.some((r) => r.model == m.key));
+// Categorical slots of the dataviz reference palette (validated all-pairs, light surface), in order.
+// Claude models keep their slot; any other model directory (a local model, say) takes the next free one.
+const PALETTE = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"];
+const KNOWN = { haiku: ["Haiku", "claude-haiku-5-5"], sonnet: ["Sonnet", "claude-sonnet-5-5"], opus: ["Opus", "claude-opus-5-5"] };
+const all = [...new Set(results.map((r) => r.model))];
+const keys = [...Object.keys(KNOWN).filter((k) => all.includes(k)), ...all.filter((k) => !(k in KNOWN)).sort()];
+const MODELS = keys.slice(0, PALETTE.length).map((key, i) => {
+  const id = KNOWN[key]?.[1] || results.find((r) => r.model == key).modelId || key;
+  return { key, name: KNOWN[key]?.[0] || id, id, color: PALETTE[i] };
+});
+const claudeOnly = MODELS.every((m) => m.key in KNOWN);
 const TASK_NAMES = {
   T1: "T1 Post to <section> slides", T2: "T2 Post split at h2", T3: "T3 Add steps and notes",
   T4: "T4 Outline to talk", T5: "T5 reveal.js-style request", T6: "T6 Add the audio plugin",
@@ -32,12 +37,13 @@ const out = [];
 let y = 28;
 out.push(`<text x="20" y="${y}" font-size="17" font-weight="600" fill="${C.text}">Share of runs that passed every check</text>`);
 y += 20;
-out.push(`<text x="20" y="${y}" font-size="12.5" fill="${C.text2}">postdeck llms.txt benchmark, ${date}. Claude models as Claude Code subagents. Label: passed / runs.</text>`);
+out.push(`<text x="20" y="${y}" font-size="12.5" fill="${C.text2}">postdeck llms.txt benchmark, ${date}. ${claudeOnly ? "Claude models as Claude Code subagents. " : ""}Label: passed / runs.</text>`);
 y += 26;
 let lx = 20;
 for (const m of MODELS) {
+  const label = m.name == m.id ? m.id : `${m.name} (${m.id})`;
+  if (lx > 20 && lx + 15 + label.length * 6.6 > W - 20) (lx = 20), (y += 18);
   out.push(`<rect x="${lx}" y="${y - 9}" width="10" height="10" rx="2" fill="${m.color}"/>`);
-  const label = `${m.name} (${m.id})`;
   out.push(`<text x="${lx + 15}" y="${y}" font-size="12.5" fill="${C.text}">${esc(label)}</text>`);
   lx += 15 + label.length * 6.6 + 22;
 }

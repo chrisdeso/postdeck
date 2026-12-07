@@ -1,6 +1,7 @@
 // Scores every <run dir>/outputs/<model>/<docs|nodocs>/T<n>-r<k>.html in Chromium against the local dist/.
 // Usage: npm run build && node bench/score.mjs bench/results/<date>   (POSTDECK_DIST=/path/to/dist to score another build)
-// Writes <run dir>/results.json and results.csv. Merges tool-call counts and durations from <run dir>/runs.json if present.
+// Writes <run dir>/results.json and results.csv. Merges tool-call counts, durations, model IDs and token counts
+// from <run dir>/runs.json if present (collect-runs.mjs or run-local.mjs). Any directory under outputs/ is a model.
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, cpSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -237,7 +238,7 @@ for (const model of readdirSync(OUT).sort())
     for (const name of readdirSync(join(OUT, model, docs)).filter((n) => /^T\d-r\d+\.html$/.test(n)).sort()) {
       const [, task, runNo] = name.match(/^(T\d)-r(\d+)/);
       const key = `${model}/${docs}/${task}-r${runNo}`;
-      const base = { model, modelId: MODEL_IDS[model] || model, docs, task, run: +runNo, file: `outputs/${key}.html`, toolCalls: meta[key]?.toolCalls ?? null, toolNames: meta[key]?.toolNames ?? null, durationS: meta[key]?.durationS ?? null };
+      const base = { model, modelId: meta[key]?.modelId || MODEL_IDS[model] || model, docs, task, run: +runNo, file: `outputs/${key}.html`, toolCalls: meta[key]?.toolCalls ?? null, toolNames: meta[key]?.toolNames ?? null, durationS: meta[key]?.durationS ?? null, promptTokens: meta[key]?.promptTokens ?? null, completionTokens: meta[key]?.completionTokens ?? null };
       try {
         results.push({ ...base, ...(await run(browser, join(OUT, model, docs, name), task)) });
       } catch (e) {
@@ -249,18 +250,19 @@ writeFileSync(join(RUN, "results.json"), JSON.stringify(results, null, 2) + "\n"
 
 const CHECKS = ["assets", "loads", "validator", "presents", "advances", "noForeignApi", "task"];
 const q = (s) => `"${String(s ?? "").replaceAll('"', '""')}"`;
-const csv = [["model_id", "docs", "task", "run", "pass", ...CHECKS.map((c) => "check_" + c), "validator_codes", "pd004", "slides", "steps", "notes", "recall", "tool_calls", "duration_s", "fails"].join(","),
-  ...results.map((r) => [r.modelId, r.docs, r.task, r.run, +r.pass, ...CHECKS.map((c) => +!!r.checks[c]), q((r.validatorCodes || []).join(" ")), r.pd004 ?? "", r.slideCount ?? "", r.steps ?? "", r.notes ?? "", r.recall ?? "", r.toolCalls ?? "", r.durationS ?? "", q(r.fails.join(" | "))].join(","))];
+const csv = [["model_id", "docs", "task", "run", "pass", ...CHECKS.map((c) => "check_" + c), "validator_codes", "pd004", "slides", "steps", "notes", "recall", "tool_calls", "duration_s", "prompt_tokens", "completion_tokens", "fails"].join(","),
+  ...results.map((r) => [r.modelId, r.docs, r.task, r.run, +r.pass, ...CHECKS.map((c) => +!!r.checks[c]), q((r.validatorCodes || []).join(" ")), r.pd004 ?? "", r.slideCount ?? "", r.steps ?? "", r.notes ?? "", r.recall ?? "", r.toolCalls ?? "", r.durationS ?? "", r.promptTokens ?? "", r.completionTokens ?? "", q(r.fails.join(" | "))].join(","))];
 writeFileSync(join(RUN, "results.csv"), csv.join("\n") + "\n");
 
 for (const docs of ["docs", "nodocs"]) {
   const rs = results.filter((r) => r.docs == docs);
   if (!rs.length) continue;
   const tasks = [...new Set(rs.map((r) => r.task))].sort();
-  console.log(`\n${docs}: model  ${tasks.join("   ")}   total`);
-  for (const m of [...new Set(rs.map((r) => r.model))]) {
+  const models = [...new Set(rs.map((r) => r.model))], w = Math.max(7, ...models.map((m) => m.length + 1));
+  console.log(`\n${docs}\n${"model".padEnd(w)} ${tasks.map((t) => t.padEnd(5)).join("")} total`);
+  for (const m of models) {
     const cell = (t) => { const c = rs.filter((r) => r.model == m && (!t || r.task == t)); return `${c.filter((r) => r.pass).length}/${c.length}`; };
-    console.log(`${m.padEnd(7)} ${tasks.map((t) => cell(t).padEnd(5)).join("")} ${cell()}`);
+    console.log(`${m.padEnd(w)} ${tasks.map((t) => cell(t).padEnd(5)).join("")} ${cell()}`);
   }
 }
 for (const r of results.filter((r) => !r.pass)) console.log(`FAIL ${r.file}: ${r.fails.join(" || ")}`);
