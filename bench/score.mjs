@@ -60,7 +60,7 @@ function staticChecks(page) {
 // URL resolves to dist/postdeck.min.js). Anything else is recorded as broken.
 function localize(html) {
   const broken = [], mapped = [];
-  const out = html.replace(/https?:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/postdeck(@[\w.^~-]+)?(\/[\w./-]*)?/g, (url, ver, path = "") => {
+  const out = html.replace(/https?:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/(?:@chrisdeso\/)?postdeck(@[\w.^~-]+)?(\/[\w./-]*)?/g, (url, ver, path = "") => {
     const okVer = !ver || /^@(0\.1\.0|latest|\^?0(\.1)?|~0\.1(\.0)?)$/.test(ver);
     const file = path.replace(/^\/+/, "") || "dist/postdeck.min.js";
     if (!okVer || !file.startsWith("dist/") || !existsSync(join(DIST, file.slice(5)))) return broken.push(url), url;

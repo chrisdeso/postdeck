@@ -21,7 +21,7 @@ jobs:
       - name: Stop if this version is already on npm
         run: |
           v=$(node -p "require('./package.json').version")
-          if npm view "postdeck@$v" version >/dev/null 2>&1; then echo "postdeck@$v is already published"; exit 1; fi
+          if npm view "@chrisdeso/postdeck@$v" version >/dev/null 2>&1; then echo "@chrisdeso/postdeck@$v is already published"; exit 1; fi
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test

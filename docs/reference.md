@@ -54,7 +54,7 @@ Letter keys other than Shift+F work only while presenting, on any keyboard layou
 
 `validate()` returns `[{code, level, message, fix, element}]` and logs each problem with a `Fix:` line; [llms.txt](../llms.txt) lists the codes. A plain page load logs at most one `console.debug` line.
 
-An optional plugin draws an audio player over a spectrogram image: see the Plugins section of [llms.txt](../llms.txt) and [examples/birdclef.html](../examples/birdclef.html). With a bundler, import `postdeck/clip` and `postdeck/clip.css` in browser code only, since it sets itself up on import.
+An optional plugin draws an audio player over a spectrogram image: see the Plugins section of [llms.txt](../llms.txt) and [examples/birdclef.html](../examples/birdclef.html). With a bundler, import `@chrisdeso/postdeck/clip` and `@chrisdeso/postdeck/clip.css` in browser code only, since it sets itself up on import.
 
 ## Accessibility
 

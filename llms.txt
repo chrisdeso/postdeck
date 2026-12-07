@@ -5,8 +5,8 @@
 ## Setup
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chrisdeso/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@chrisdeso/postdeck@0.1.0/dist/postdeck.min.js"></script>
 ```
 
 ## Markup
@@ -57,7 +57,7 @@ CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-acc
 Present button or Shift+F (outside form fields; data-postdeck-keys="off" turns it off) starts at the slide nearest the top of the window. Keys while presenting: Right, Down, Space, PageDown next; Left, Up, PageUp back; Home, End; F full screen; N notes; S speaker window; G or O grid; P print; A play; Esc close, then exit. Click advances. Touch: swipe, or tap the left third to go back. post.html#slide-3 opens slide 3. P or post.html?print prints one slide per page with all steps shown.
 
 ### JavaScript (optional)
-window.postdeck: start(i), stop(), next(), prev(), go(i, step), print(), validate(), init(root); read-only version, index, step, presenting, slides. Indexes start at 0. Events on the root, bubbling: postdeck:enter and postdeck:change {index, step, slide}, postdeck:exit {index}. Client-side navigation: call init() again after each page change. npm: import postdeck from "postdeck"; import "postdeck/css"; postdeck.init().
+window.postdeck: start(i), stop(), next(), prev(), go(i, step), print(), validate(), init(root); read-only version, index, step, presenting, slides. Indexes start at 0. Events on the root, bubbling: postdeck:enter and postdeck:change {index, step, slide}, postdeck:exit {index}. Client-side navigation: call init() again after each page change. npm i @chrisdeso/postdeck, then: import postdeck from "@chrisdeso/postdeck"; import "@chrisdeso/postdeck/css"; postdeck.init().
 
 ### Validation
 Open the page with ?postdeck=validate, or run postdeck.validate() in the console. It returns [{code, level, message, fix, element}] and logs each problem with a "Fix:" line.
@@ -66,8 +66,8 @@ PD001 no root (error); PD002 no slides (error); PD003 nested section; PD004 slid
 ## Plugins
 Audio clip: a player over a spectrogram image. Add after the core files:
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck-clip.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chrisdeso/postdeck@0.1.0/dist/postdeck-clip.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@chrisdeso/postdeck@0.1.0/dist/postdeck-clip.min.js"></script>
 <figure class="pd-clip" data-audio="call.mp3" data-missing="Audio not available."><img src="call.png" alt="Spectrogram of the call"><figcaption>Caption</figcaption></figure>
 ```
 Click the image to play from that point; A plays or pauses it while presenting. data-missing (optional) is added to the figcaption if the audio fails to load.

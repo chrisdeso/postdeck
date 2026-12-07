@@ -1,5 +1,5 @@
 // Compile-only check that the published types match how the API is used.
-import postdeck, { start, validate, type PostdeckProblem } from "postdeck";
+import postdeck, { start, validate, type PostdeckProblem } from "@chrisdeso/postdeck";
 
 postdeck.init(document.querySelector("article") ?? undefined);
 start(2);

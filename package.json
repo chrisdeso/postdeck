@@ -1,5 +1,5 @@
 {
-  "name": "postdeck",
+  "name": "@chrisdeso/postdeck",
   "version": "0.1.0",
   "description": "Show a blog post as a slideshow.",
   "keywords": [
@@ -58,5 +58,8 @@
     "esbuild": "^0.28.2",
     "publint": "^0.3.25",
     "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

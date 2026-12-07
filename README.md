@@ -27,8 +27,8 @@ Print or save as PDF, one slide per page:
 1. Add two lines to the page's `<head>`:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
-   <script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chrisdeso/postdeck@0.1.0/dist/postdeck.min.css">
+   <script defer src="https://cdn.jsdelivr.net/npm/@chrisdeso/postdeck@0.1.0/dist/postdeck.min.js"></script>
    ```
 
 2. Put `data-postdeck` on the element that holds the post, usually its `<article>`.
@@ -42,8 +42,8 @@ Save this as a `.html` file and open it:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notes on caching</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/postdeck@0.1.0/dist/postdeck.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chrisdeso/postdeck@0.1.0/dist/postdeck.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@chrisdeso/postdeck@0.1.0/dist/postdeck.min.js"></script>
 
 <article data-postdeck>
   <h1>Notes on caching</h1>
@@ -70,7 +70,7 @@ Save this as a `.html` file and open it:
 - Speaker notes: `<aside class="notes">` inside a slide. Press N or S while presenting to see them.
 - Check the markup: open the page with `?postdeck=validate` and read the browser console, or run `postdeck.validate()`. An empty array means no problems.
 - Jekyll, Hugo, Eleventy, Astro: put the two lines in the post layout's `<head>`, and `data-postdeck` on the element around the post body (`{{ content }}` in Jekyll and Eleventy, `{{ .Content }}` in Hugo, `<slot />` in Astro).
-- npm: `npm install postdeck`, then `import postdeck from "postdeck"`, `import "postdeck/css"` and `postdeck.init()`.
+- npm: `npm install @chrisdeso/postdeck`, then `import postdeck from "@chrisdeso/postdeck"`, `import "@chrisdeso/postdeck/css"` and `postdeck.init()`.
 - With an AI: give it [llms.txt](https://github.com/chrisdeso/postdeck/blob/main/llms.txt) and your post, and ask "Add postdeck to this post as llms.txt describes, then run postdeck.validate() and fix what it reports."
 
 More pages in [examples/](https://github.com/chrisdeso/postdeck/tree/main/examples). 16.7 KB of minified JavaScript (7.3 KB gzip) and 5.7 KB of CSS (1.9 KB gzip), no dependencies.
