@@ -671,6 +671,19 @@ test.describe("real-world pages", () => {
     expect(await page.locator(".pd-root").evaluate((r) => getComputedStyle(r).touchAction)).toContain("pan-y");
   });
 
+  test("init() after client-side navigation moves postdeck to the new post", async ({ page }) => {
+    await open(page, "/test/fixtures/footnotes.html");
+    await page.evaluate(() => postdeck.start(1));
+    await page.evaluate(() => {
+      document.querySelector("main").innerHTML = "<article><h1>Next post</h1><h2>A</h2><p>a</p><h2>B</h2><p>b</p></article>";
+      postdeck.init();
+    });
+    expect(await page.evaluate(() => [postdeck.presenting, document.querySelectorAll(".pd-present").length])).toEqual([false, 1]);
+    await page.getByRole("button", { name: "Present" }).click();
+    await leaveFs(page);
+    expect(await page.evaluate(() => postdeck.slides.map((s) => s.querySelector("h1,h2").textContent))).toEqual(["Next post", "A", "B"]);
+  });
+
   test("the speaker window works again after the deck reloads", async ({ page }) => {
     await page.goto("/examples/full.html#slide-2");
     await page.waitForFunction(() => window.postdeck?.presenting);
