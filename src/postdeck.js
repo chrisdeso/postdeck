@@ -25,7 +25,7 @@ const ICONS = {
 
 // D = document, E = <html>; set in init() so importing the module touches nothing.
 let D, E, root, ui, btn, notesEl, sp, spTimer, t0, idleT, printWas, pageStyle, down, swiped, touch, focusBack, hashWas, addedTab, inited;
-let slides = [], idx = 0, step = 0, mode = null, announced, off = [], flat = [], lazy = [], W = 1280, H = 720;
+let mixed, slides = [], idx = 0, step = 0, mode = null, announced, off = [], flat = [], lazy = [], W = 1280, H = 720;
 
 const all = (sel, el = D) => [...el.querySelectorAll(sel)];
 const make = (tag, cls = "") => Object.assign(D.createElement(tag), { className: cls });
@@ -61,10 +61,12 @@ function findRoot() {
 // Slide groups, without touching the DOM: a <section>, or an array of nodes to wrap.
 // Content before the first slide becomes a title slide. Section mode needs two
 // sections, or one and no <h2>, so a lone footnotes or comments section is not a deck.
+// `mixed` is a direct-child <h2> that section mode leaves out (validator PD011).
 function plan() {
   const kids = [...root.childNodes], is = (n, t) => n.localName == t && !n.matches("[data-only=post],[hidden]," + FOOT);
-  const secs = kids.filter((n) => is(n, "section")).length;
-  const tag = opt("split") || (secs > 1 || (secs && !kids.some((n) => is(n, "h2"))) ? "section" : "h2");
+  const secs = kids.filter((n) => is(n, "section")).length, h2 = kids.find((n) => is(n, "h2"));
+  const tag = opt("split") || (secs > 1 || (secs && !h2) ? "section" : "h2");
+  mixed = tag == "section" && h2;
   const out = [];
   let g = [], found;
   const push = () => (g.some(content) && out.push(g), (g = []));
@@ -103,8 +105,11 @@ function unbuild() {
   unhide(root);
 }
 
-// [r, g, b, alpha] (0 to 255) of any CSS colour, also oklch() or color().
+// [r, g, b, alpha] (0 to 255) of a computed colour. rgb() and rgba() are read directly, since
+// canvas readback can be blocked or randomised (Firefox resistFingerprinting, Brave); a canvas
+// converts the rest (oklch(), color()).
 function rgba(c) {
+  if (/^rgb/.test(c)) return [...c.match(/[\d.]+/g), 1].map((n, i) => (i > 2 ? n * 255 : +n));
   const x = make("canvas").getContext("2d");
   x.fillStyle = c;
   x.fillRect(0, 0, 1, 1);
@@ -505,6 +510,7 @@ const MESSAGES = {
   PD006: ["warn", '<aside class="notes"> outside every slide is never shown.', "Move it inside the slide it belongs to."],
   PD007: ["warn", "Found reveal.js markup (.reveal wrapper or class=fragment).", 'Remove the .reveal and .slides wrappers and any Reveal.initialize() call. Replace class="fragment" with data-step.'],
   PD010: ["warn", "Slide has no heading, so the speaker view and screen readers have no title for it.", "Start the slide with an <h2>."],
+  PD011: ["warn", "This <h2> is outside the <section> slides, so it is not a slide.", 'Mark sections that are not slides data-only="post", or put each slide in a <section>.'],
 };
 
 const problem = (code, element = null) => {
@@ -532,6 +538,7 @@ function check(deep) {
     if (!groups.some((g) => (g.nodeType ? g == t : g.includes(t)))) add("PD006", n);
   }
   if (rv) add("PD007", rv);
+  if (mixed) add("PD011", mixed);
   // Overflow: lay out every slide at stage size (the print layout), measure, restore.
   // Not while presenting (fit() warns then). Keep the scroll position, which Firefox loses.
   if (deep && groups.length && !mode) {

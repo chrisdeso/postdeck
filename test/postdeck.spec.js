@@ -556,6 +556,16 @@ test.describe("real-world pages", () => {
     await expect(page.locator("#fn1")).toBeHidden();
   });
 
+  test("comment sections in an h2 post get a PD011 warning, and data-only=post fixes it", async ({ page }) => {
+    await open(page, "/test/fixtures/comments.html");
+    const r = await page.evaluate(() => postdeck.validate().map((p) => [p.code, p.element && p.element.textContent]));
+    expect(r).toEqual([["PD011", "One"]]);
+    await page.evaluate(() => document.querySelectorAll("section").forEach((s) => s.setAttribute("data-only", "post")));
+    expect(await page.evaluate(() => postdeck.validate().length)).toBe(0);
+    await page.evaluate(() => postdeck.start(0));
+    expect(await page.evaluate(() => postdeck.slides.map((s) => s.querySelector("h1,h2").textContent))).toEqual(["Post with comments", "One", "Two"]);
+  });
+
   test("the h2 split keeps iframes loaded on start and stop", async ({ page }) => {
     await open(page, "/test/fixtures/footnotes.html");
     await page.waitForFunction(() => window.loads == 1);
@@ -607,6 +617,16 @@ test.describe("real-world pages", () => {
   });
 
   test("a translucent background on the post does not count as the slide colour", async ({ page }) => {
+    await open(page, "/test/fixtures/footnotes.html");
+    await page.addStyleTag({ content: "html { background: #fff; color: #222 } article { background: rgba(0, 0, 0, .04) }" });
+    await page.evaluate(() => postdeck.start(1));
+    expect(await page.locator(".pd-cur").evaluate((s) => getComputedStyle(s).backgroundColor)).toBe("rgb(255, 255, 255)");
+    expect(await contrast(page)).toBeGreaterThan(4.5);
+  });
+
+  test("plain rgb() backgrounds do not need canvas readback", async ({ page }) => {
+    // Firefox resistFingerprinting and Brave can block or randomise getImageData; here it says every colour is opaque white.
+    await page.addInitScript(() => (CanvasRenderingContext2D.prototype.getImageData = () => ({ data: [255, 255, 255, 255] })));
     await open(page, "/test/fixtures/footnotes.html");
     await page.addStyleTag({ content: "html { background: #fff; color: #222 } article { background: rgba(0, 0, 0, .04) }" });
     await page.evaluate(() => postdeck.start(1));

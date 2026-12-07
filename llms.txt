@@ -49,6 +49,10 @@ CSS custom properties: --pd-bg, --pd-fg, --pd-stage (around the stage), --pd-acc
 - No vertical (nested) slides. No step animation styles.
 - From reveal.js: a vertical stack becomes one flat section per sub-slide, or one slide with data-step items. class="fragment" becomes data-step; data-fragment-index="2" becomes data-step="2".
 
+### Limits
+- A comments or related <section> inside an h2 post switches it to section mode (PD011): mark it data-only="post".
+- Browsers without moveBefore() reload iframes and restart media in an h2 post. Use <section> slides for embeds.
+
 ### Presenting
 Present button or Shift+F (outside form fields; data-postdeck-keys="off" turns it off) starts at the slide nearest the top of the window. Keys while presenting: Right, Down, Space, PageDown next; Left, Up, PageUp back; Home, End; F full screen; N notes; S speaker window; G or O grid; P print; A play; Esc close, then exit. Click advances. Touch: swipe, or tap the left third to go back. post.html#slide-3 opens slide 3. P or post.html?print prints one slide per page with all steps shown.
 
@@ -57,7 +61,7 @@ window.postdeck: start(i), stop(), next(), prev(), go(i, step), print(), validat
 
 ### Validation
 Open the page with ?postdeck=validate, or run postdeck.validate() in the console. It returns [{code, level, message, fix, element}] and logs each problem with a "Fix:" line. A plain page load logs one console.debug line at most.
-PD001 no root (error); PD002 no slides (error); PD003 nested section; PD004 slide does not fit; PD005 step numbers with gaps; PD006 notes outside a slide; PD007 reveal.js markup (.reveal > .slides, class=fragment); PD010 slide without heading.
+PD001 no root (error); PD002 no slides (error); PD003 nested section; PD004 slide does not fit; PD005 step numbers with gaps; PD006 notes outside a slide; PD007 reveal.js markup (.reveal > .slides, class=fragment); PD010 slide without heading; PD011 <h2> outside the <section> slides.
 
 ## Plugins
 Audio clip: a player over a spectrogram image. Add after the core files:

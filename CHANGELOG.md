@@ -18,10 +18,10 @@ First release.
 - A toolbar at the bottom right, in the slide's bottom padding, that moves to the top right while the notes are open. It stays in order on right-to-left pages.
 - Print with one slide per page, from the P key or `?print`.
 - Content that does not fit the stage is zoomed down to half size, whatever units its text uses.
-- Slides use the nearest opaque background colour around the post. With a gradient or image background, they are white or near-black, whichever contrasts with the text.
+- Slides use the nearest opaque background colour around the post. `rgb()` colours are read directly, so blocked canvas readback does not change them. With a gradient or image background, they are white or near-black, whichever contrasts with the text.
 - While presenting, the post's ancestors lose transforms, filters, clipping, opacity, zoom and stacking, so a theme cannot move, clip, dim or cover the slide. Page CSS for `button`, `svg` and `:focus` does not restyle the toolbar.
 - The h2 split moves nodes with `moveBefore()` where the browser has it, so iframes and media keep their state.
-- `postdeck.validate()` and `?postdeck=validate`, with problem codes PD001 to PD007 and PD010. A plain page load logs one `console.debug` line at most.
+- `postdeck.validate()` and `?postdeck=validate`, with problem codes PD001 to PD007, PD010 and PD011 (an `<h2>` outside the `<section>` slides, for example when a comments section switches an h2 post to section mode). A plain page load logs one `console.debug` line at most.
 - Events `postdeck:enter`, `postdeck:exit`, `postdeck:change` and `postdeck:play`.
 - `init()` again with another root, or after the old root left the page, moves postdeck to the new root.
 - Script and ES module builds, TypeScript types, and an audio clip plugin (`dist/postdeck-clip.min.js` and `dist/postdeck-clip.min.css`).

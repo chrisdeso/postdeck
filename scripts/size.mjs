@@ -2,11 +2,12 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
-// Strings are about a third of the minified JS.
+// Strings are about a third of the minified JS. The JS budget went from 16384 / 7168 to
+// 16700 / 7300 for the plain rgb() colour path and the PD011 warning.
 // The CSS budget went up after 0.1.0: the stage and toolbar resets that keep page CSS
 // from moving, clipping or restyling them are !important declarations.
 const budget = [
-  ["dist/postdeck.min.js", 16 * 1024, 7 * 1024],
+  ["dist/postdeck.min.js", 16700, 7300],
   ["dist/postdeck.min.css", 5900, 1900],
   ["dist/postdeck-clip.min.js", 2 * 1024, 1024],
 ];

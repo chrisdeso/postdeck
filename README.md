@@ -116,6 +116,22 @@ Known gaps: the speaker window is a popup, iPhone Safari cannot show a page full
 
 Current Chrome, Edge, Firefox and Safari. Tests run in Chromium, Firefox, WebKit and mobile Chromium. Browsers without `moveBefore()` reload iframes and restart media in an h2-split post when presenting starts and stops; `<section>` slides avoid that.
 
+## Known limitations
+
+- A comments or related-posts `<section>` inside an h2-split post switches it to section mode, so the post becomes one title slide. The validator reports PD011. Mark such sections `data-only="post"` or move them out of the root.
+- Browsers without `moveBefore()` reload iframes and restart media in an h2-split post when presenting starts and stops. Use `<section>` slides for posts with embeds.
+- A page background in `oklch()`, `lab()` or `color()` is read through a canvas, which Firefox's resistFingerprinting or Brave can block or randomise, so the slide background can be wrong. Set `--pd-bg`. Hex, named, `rgb()` and `hsl()` colours are not affected.
+- A section's own `background` is overridden by the slide background. Set `--pd-bg` on the section instead.
+- After presenting from the Present button, focus goes back to that button at the top of the post while the page shows the current slide, so the next Tab scrolls to the top. Start with Shift+F or a `#slide-N` link to get focus on the slide's heading instead.
+- A cookie banner or chat widget that a script adds while presenting is not hidden and can sit above the slide. Close it, or stop and start again.
+- On a touch screen close to 16:9, the toolbar stays visible at 60% opacity and can cover about 24 px at the bottom right of a full slide. Leave room under the last line.
+- On an upright screen the grid shows one slide per row. Turn the device sideways for the grid.
+- In dark mode with the default colours, the slide edge barely shows against the stage. Set `--pd-stage`.
+- The speaker window's next-slide preview is a scaled copy without iframes, audio or video, and is not shrunk to fit like the real slide.
+- Controls, announcements and the speaker window are in English only. There is no setting for this yet.
+- Safari may ignore the print page size. Choose a landscape paper size in the print dialog.
+- WebKit is in the test configuration but the suite has not run in WebKit yet.
+
 ## Compared with reveal.js
 
 reveal.js is the better choice for a deck written as a deck. postdeck is for a post you also want to present, and the post stays the main document. W3C's [b6+](https://www.w3.org/Talks/Tools/b6plus/) had this idea first; postdeck packages it for blogs.
