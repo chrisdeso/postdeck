@@ -567,6 +567,7 @@ function ready() {
 // Calling init() again after the root left the page (client-side navigation), or with
 // another root, stops presenting and moves postdeck to the new root.
 export function init(el) {
+  if (el && !el.nodeType) console.warn("postdeck: init() takes an element, not options. Options are data-postdeck-* attributes on the root."), (el = null);
   if (inited && root && root.isConnected && (!el || el == root)) return api;
   if (inited && root) stop(), btn && btn.parentNode.remove(), root.classList.remove("pd-root"), (btn = null);
   D = document;

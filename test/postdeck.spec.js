@@ -684,6 +684,16 @@ test.describe("real-world pages", () => {
     expect(await page.evaluate(() => postdeck.slides.map((s) => s.querySelector("h1,h2").textContent))).toEqual(["Next post", "A", "B"]);
   });
 
+  test("init() with an options object warns and keeps the deck working", async ({ page }) => {
+    await open(page, "/examples/minimal.html");
+    const warned = page.waitForEvent("console", (m) => m.type() == "warning" && /init\(\) takes an element/.test(m.text()));
+    const n = await page.evaluate(() => (postdeck.init({ slides: "section" }), postdeck.validate().filter((p) => p.level == "error").length));
+    await warned;
+    expect(n).toBe(0);
+    await page.evaluate(() => postdeck.start(0));
+    expect(await page.evaluate(() => [postdeck.presenting, postdeck.slides.length > 1])).toEqual([true, true]);
+  });
+
   test("the speaker window works again after the deck reloads", async ({ page }) => {
     await page.goto("/examples/full.html#slide-2");
     await page.waitForFunction(() => window.postdeck?.presenting);
