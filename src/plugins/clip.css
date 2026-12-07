@@ -10,14 +10,15 @@
   .pd-clip-btn {
     position: absolute; left: .5em; bottom: .5em; width: max(44px, 2em); height: max(44px, 2em);
     display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
-    background: #fff; color: #111; cursor: pointer;
+    background: #fff; color: #111; cursor: pointer; box-shadow: 0 0 0 1px #111;
   }
   .pd-clip-btn::before {
     content: ""; margin-left: 4px; border-style: solid;
     border-width: 8px 0 8px 13px; border-color: transparent transparent transparent currentColor;
   }
   .pd-playing .pd-clip-btn::before { width: 4px; height: 14px; margin: 0; border-width: 0 4px; border-color: currentColor; }
-  .pd-clip-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  /* Dark ring between white bands: visible on light and dark spectrograms. */
+  .pd-clip-btn:focus-visible { outline: 2px solid #111; outline-offset: 2px; box-shadow: 0 0 0 6px #fff; }
   .pd-clip-missing .pd-clip-spec { cursor: default; }
   [data-pd-mode="print"] .pd-clip-btn { display: none; }
 }

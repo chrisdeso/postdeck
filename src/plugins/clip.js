@@ -5,7 +5,7 @@
  * Works without postdeck too. MIT.
  */
 (() => {
-  let current;
+  let current, n = 0;
   const label = (fig, btn, on) => {
     fig.classList.toggle("pd-playing", on);
     btn.setAttribute("aria-label", on ? "Pause clip" : "Play clip");
@@ -19,7 +19,9 @@
     img.before(box);
     box.append(img);
     box.insertAdjacentHTML("beforeend", '<span class="pd-clip-head"></span><button type="button" class="pd-clip-btn" aria-label="Play clip"></button>');
-    const head = box.children[1], btn = box.children[2], audio = new Audio();
+    const head = box.children[1], btn = box.children[2], audio = new Audio(), cap = fig.querySelector("figcaption");
+    // Every button is "Play clip"; the caption tells them apart.
+    if (cap) btn.setAttribute("aria-describedby", (cap.id ||= "pd-clip-" + ++n));
     audio.preload = "metadata";
     audio.src = src;
     fig.pdClip = audio;
@@ -42,7 +44,7 @@
     audio.onerror = () => {
       fig.classList.add("pd-clip-missing");
       btn.remove();
-      const note = fig.getAttribute("data-missing"), cap = fig.querySelector("figcaption");
+      const note = fig.getAttribute("data-missing");
       if (note && cap) cap.append(" ", Object.assign(document.createElement("em"), { textContent: note }));
     };
     btn.onclick = (e) => (e.stopPropagation(), toggle());
@@ -50,8 +52,8 @@
       if (fig.classList.contains("pd-clip-missing")) return;
       const r = box.getBoundingClientRect();
       if (audio.duration) audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
+      // While playing, the running tick() loop moves the head; do not start a second one.
       if (audio.paused) play();
-      tick();
     };
     fig.addEventListener("postdeck:play", (e) => (e.preventDefault(), toggle()));
   }
