@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Markdown post with footnotes and an embed</title>
+<link rel="stylesheet" href="../../dist/postdeck.css">
+<script defer src="../../dist/postdeck.js"></script>
+<main><article>
+<h1>Post from Markdown</h1><p>Intro.</p>
+<h2>One</h2><p>Text<sup><a href="#fn1">1</a></sup></p>
+<h2>Two</h2><p>An embed.</p><iframe title="Embed" srcdoc="<script>parent.loads = (parent.loads || 0) + 1</script>embed"></iframe>
+<h2>Three</h2><p>End.</p>
+<section class="footnotes" role="doc-endnotes"><hr><ol><li id="fn1">A footnote.</li></ol></section>
+</article></main>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Keys, shadow DOM and right-to-left</title>
+<link rel="stylesheet" href="../../dist/postdeck.css">
+<script defer src="../../dist/postdeck.js"></script>
+<x-search></x-search>
+<script>
+  customElements.define("x-search", class extends HTMLElement {
+    connectedCallback() { this.attachShadow({ mode: "open" }).innerHTML = '<input aria-label="Search">'; }
+  });
+</script>
+<article data-postdeck>
+  <h1>عنوان</h1>
+  <section><h2>الأولى</h2><div role="slider" tabindex="0" aria-label="Value" aria-valuenow="1">1</div></section>
+  <section><h2>الثانية</h2><p data-step>نص</p></section>
+  <section><h2>الثالثة</h2><p>نص</p></section>
+</article>

@@ -6,9 +6,14 @@
  */
 export const version = "0.1.0";
 
-const STEP = "[data-step],.fragment,[data-fragment-index]";
+const STEP = "[data-step]";
 const HEADING = "h1,h2,h3,h4,h5,h6";
-const NOADVANCE = "a,button,input,select,textarea,label,summary,audio,video,iframe,[contenteditable],[role=button],[role=slider],[data-noadvance],.pd-ui";
+const FIELD = "input,textarea,select,[contenteditable]";
+// Arrow keys inside these belong to the element (a slider, a video's controls).
+const KEYED = FIELD + ",audio,video,[role=slider]";
+const NOADVANCE = KEYED + ",a,button,label,summary,iframe,[role=button],[data-noadvance],.pd-ui";
+// Footnotes that Markdown renderers put in a <section> are never a slide.
+const FOOT = ".footnotes,[data-footnotes],[role=doc-endnotes]";
 const ICONS = {
   play: "M7 4v16l13-8z",
   prev: "M15 18l-6-6 6-6",
@@ -19,8 +24,8 @@ const ICONS = {
 };
 
 // D = document, E = <html>; set in init() so importing the module touches nothing.
-let D, E, root, ui, btn, notesEl, sp, spTimer, t0, idleT, printWas, pageStyle, down, swiped, touch, focusBack, addedTab, inited;
-let slides = [], idx = 0, step = 0, mode = null, announced, off = [], flat = [], W = 1280, H = 720;
+let D, E, root, ui, btn, notesEl, sp, spTimer, t0, idleT, printWas, pageStyle, down, swiped, touch, focusBack, hashWas, addedTab, inited;
+let slides = [], idx = 0, step = 0, mode = null, announced, off = [], flat = [], lazy = [], W = 1280, H = 720;
 
 const all = (sel, el = D) => [...el.querySelectorAll(sel)];
 const make = (tag, cls = "") => Object.assign(D.createElement(tag), { className: cls });
@@ -32,30 +37,40 @@ const unhide = (el) => all("[data-pd-hidden]", el).forEach((e) => e.removeAttrib
 const fire = (name, detail, el = root) =>
   el.dispatchEvent(new CustomEvent("postdeck:" + name, { bubbles: true, cancelable: true, detail }));
 const title = (s) => (s.querySelector(HEADING)?.textContent || "").trim();
-const isPost = (n) => n.nodeType == 1 && n.matches("[data-only=post]");
 const content = (n) =>
   n.nodeType == 3 ? n.data.trim() : n.nodeType == 1 && !n.matches("script,style,template,link,meta,.pd-present,[data-only=post],[hidden]");
 const over = (s) => s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1;
 const fsEl = () => D.fullscreenElement || D.webkitFullscreenElement;
 const slideHash = () => /^#slide-(\d+)$/.exec(location.hash);
+// moveBefore() keeps iframes loaded and media playing; browsers without it reload them.
+const move = (p, n, ref = null) => {
+  try {
+    p.moveBefore(n, ref);
+  } catch (e) {
+    p.insertBefore(n, ref);
+  }
+};
 
 /* ---------- discovery ---------- */
 
 function findRoot() {
   const a = all("article");
-  return D.querySelector("[data-postdeck]") || D.querySelector(".reveal>.slides") || (a.length == 1 ? a[0] : D.querySelector("main"));
+  return D.querySelector("[data-postdeck]") || (a.length == 1 ? a[0] : D.querySelector("main"));
 }
 
 // Slide groups, without touching the DOM: a <section>, or an array of nodes to wrap.
-// Content before the first slide becomes a title slide.
+// Content before the first slide becomes a title slide. Section mode needs two
+// sections, or one and no <h2>, so a lone footnotes or comments section is not a deck.
 function plan() {
-  const kids = [...root.childNodes];
-  const tag = opt("split") || (kids.some((n) => n.localName == "section" && !isPost(n)) ? "section" : "h2");
+  const kids = [...root.childNodes], is = (n, t) => n.localName == t && !n.matches("[data-only=post],[hidden]," + FOOT);
+  const secs = kids.filter((n) => is(n, "section")).length;
+  const tag = opt("split") || (secs > 1 || (secs && !kids.some((n) => is(n, "h2"))) ? "section" : "h2");
   const out = [];
   let g = [], found;
   const push = () => (g.some(content) && out.push(g), (g = []));
   for (const n of kids)
-    if (n.localName == tag && !isPost(n)) push(), (found = 1), tag == "section" ? out.push(n) : (g = [n]);
+    if (is(n, tag)) push(), (found = 1), tag == "section" ? out.push(n) : (g = [n]);
+    else if (n.nodeType == 1 && n.matches(FOOT)) push();
     else if (tag != "section" || !out.length) g.push(n);
   push();
   return found ? out : [];
@@ -66,7 +81,7 @@ function build() {
     if (g.nodeType) return g;
     const s = make("section", "pd-wrap");
     g[0].before(s);
-    s.append(...g);
+    g.forEach((n) => move(s, n));
     return s;
   });
   slides.forEach((s, i) => {
@@ -83,9 +98,18 @@ function unbuild() {
     s.style.removeProperty("--pd-fit");
     if (s.hasAttribute("data-pd-aria")) ["role", "aria-roledescription", "aria-label", "data-pd-aria"].forEach((a) => s.removeAttribute(a));
     ["class", "style"].forEach((a) => s.getAttribute(a) || s.removeAttribute(a));
-    if (s.classList.contains("pd-wrap")) s.replaceWith(...s.childNodes);
+    if (s.classList.contains("pd-wrap")) [...s.childNodes].forEach((n) => move(s.parentNode, n, s)), s.remove();
   }
   unhide(root);
+}
+
+// Perceived brightness (0 to 255) of any CSS colour, also oklch() or color().
+function bright(c) {
+  const x = make("canvas").getContext("2d");
+  x.fillStyle = c;
+  x.fillRect(0, 0, 1, 1);
+  const [r, g, b] = x.getImageData(0, 0, 1, 1).data;
+  return r * 0.3 + g * 0.6 + b * 0.1;
 }
 
 // Hide everything that is not the deck without knowing the site's class names:
@@ -93,10 +117,15 @@ function unbuild() {
 function isolate(on) {
   const st = E.style;
   if (on) {
-    for (let e = root; e && !st.getPropertyValue("--pd-host-bg"); e = e.parentElement) {
-      const c = getComputedStyle(e).backgroundColor;
-      if (!/^transparent$|,\s*0\)$/.test(c)) st.setProperty("--pd-host-bg", c);
+    // The nearest solid background. A gradient or image cannot be copied, so then
+    // use white or near-black, whichever contrasts with the text.
+    let bg;
+    for (let e = root; e && !bg; e = e.parentElement) {
+      const c = getComputedStyle(e);
+      if (!/^transparent$|,\s*0\)$/.test(c.backgroundColor)) bg = c.backgroundColor;
+      else if (c.backgroundImage != "none") break;
     }
+    st.setProperty("--pd-host-bg", bg || (bright(getComputedStyle(root).color) > 128 ? "#222" : "#fff"));
     for (let e = root; e.parentElement; e = e.parentElement) {
       flat.push(e);
       for (const c of e.parentElement.children)
@@ -114,7 +143,7 @@ function isolate(on) {
   }
 }
 
-const stepVal = (e) => (e.getAttribute("data-step") || e.getAttribute("data-fragment-index") || "").trim();
+const stepVal = (e) => e.getAttribute("data-step").trim();
 
 // [[element, order]] and the sorted distinct orders. A bare data-step comes next in document order.
 function stepsOf(s) {
@@ -130,8 +159,8 @@ function stepsOf(s) {
 
 /* ---------- present mode ---------- */
 
-// Shrink each slide's text (down to half size) until it fits the stage.
-// Each round measures every slide, then writes, so a whole deck costs a few layouts.
+// Zoom each slide's content (down to half size) until it fits the stage. Zoom scales
+// text in any unit. Each round measures every slide, then writes, so a whole deck costs a few layouts.
 function fit(...list) {
   list.forEach((s) => (s.style.removeProperty("--pd-fit"), (s.pdF = 1)));
   for (let k = 0; k < 4 && opt("fit") != "off"; k++)
@@ -156,6 +185,7 @@ export function start(i, fullscreen) {
   if (!ready() || mode == "print") return;
   if (mode) return go(i == null ? idx : i);
   focusBack = D.activeElement;
+  hashWas = slideHash() ? "" : location.hash;
   build();
   if (i == null) i = Math.max(0, slides.findIndex((s) => s.getBoundingClientRect().bottom > 80));
   makeUi();
@@ -169,13 +199,14 @@ export function start(i, fullscreen) {
   root.focus({ preventScroll: true });
   announced = idx = -1;
   go(i);
-  fire("enter", { index: idx });
   idle();
 }
 
 export function stop() {
   if (mode != "present") return;
-  const s = slides[idx], target = s.classList.contains("pd-wrap") ? s.firstElementChild : s, f = btn || focusBack;
+  const s = slides[idx], wrap = s.classList.contains("pd-wrap"), target = wrap ? s.firstElementChild : s;
+  // Focus goes back to the Present button if presenting started there, else to the current slide's heading.
+  const f = focusBack == btn ? btn : target && (wrap ? target : target.querySelector(HEADING) || target);
   pause(s);
   mode = null;
   ["data-pd-mode", "data-pd-idle", "data-pd-grid"].forEach((a) => attr(a));
@@ -184,9 +215,12 @@ export function stop() {
   unbuild();
   if (fsEl()) toggleFs(0);
   if (addedTab) root.removeAttribute("tabindex"), (addedTab = 0);
-  history.replaceState(history.state, "", location.pathname + location.search);
+  history.replaceState(history.state, "", location.pathname + location.search + hashWas);
   target && target.scrollIntoView();
-  f && f.isConnected && f.focus({ preventScroll: true });
+  if (f && f.isConnected) {
+    if (f.tabIndex < 0 && !f.hasAttribute("tabindex")) (f.tabIndex = -1), f.addEventListener("blur", () => f.removeAttribute("tabindex"), { once: true });
+    f.focus({ preventScroll: true });
+  }
   fire("exit", { index: idx });
 }
 
@@ -196,10 +230,10 @@ export function go(i, st = 0) {
     if (mode != "present" || !st) return;
   }
   i = Math.max(0, Math.min(slides.length - 1, i | 0));
-  const old = slides[idx];
+  const old = slides[idx], n = stepsOf(slides[i])[1].length;
   if (old && old != slides[i]) pause(old), old.classList.remove("pd-cur"), unhide(old);
   idx = i;
-  step = st < 0 ? stepsOf(slides[i])[1].length : st;
+  step = st < 0 || st > n ? n : st;
   render();
 }
 
@@ -217,17 +251,27 @@ export function prev() {
 
 function render() {
   const s = slides[idx], n = slides.length, [list, orders] = stepsOf(s), limit = step ? orders[step - 1] : -1;
+  const h = "#slide-" + (idx + 1), detail = { index: idx, step, slide: s };
   s.classList.add("pd-cur");
   list.forEach(([e, o]) => e.toggleAttribute("data-pd-hidden", o > limit));
   fit(s);
   ui.firstChild.style.width = ((idx + 1) / n) * 100 + "%";
   ui.querySelector(".pd-count").textContent = `${idx + 1} / ${n}`;
-  if (announced != idx) ui.lastChild.textContent = `Slide ${(announced = idx) + 1} of ${n}` + (title(s) && ": " + title(s));
   if (!notesEl.hidden) notesEl.replaceChildren(...notesOf(s));
   if (gridOn()) s.scrollIntoView({ block: "nearest" });
-  history.replaceState(history.state, "", "#slide-" + (idx + 1));
+  // Safari limits history calls: only on a new slide, and a throw must not stop the update.
+  try {
+    location.hash != h && history.replaceState(history.state, "", h);
+  } catch (e) {}
   updateSpeaker();
-  fire("change", { index: idx, step, slide: s });
+  if (announced != idx) {
+    // Set on a later task: a live region filled in the task that inserts it may not be read.
+    const text = `Slide ${idx + 1} of ${n}` + (title(s) && ": " + title(s));
+    setTimeout(() => (ui.lastChild.textContent = text));
+    if (announced < 0) fire("enter", detail);
+    announced = idx;
+  }
+  fire("change", detail);
 }
 
 const pause = (s) => all("audio,video", s).forEach((m) => m.pause());
@@ -253,8 +297,9 @@ function makeUi() {
   if (ui) return;
   const b = (a, label, extra = "") => `<button type="button" data-a="${a}" aria-label="${label}" title="${label}"${extra}>${svg(ICONS[a])}</button>`;
   ui = make("div", "pd-ui");
+  // dir=ltr keeps the chevrons and the "3 / 12" count in order on right-to-left pages.
   ui.innerHTML =
-    '<div class="pd-progress"></div><div class="pd-bar" role="toolbar" aria-label="Presentation controls">' +
+    '<div class="pd-progress"></div><div class="pd-bar" role="group" dir="ltr" aria-label="Presentation controls">' +
     b("prev", "Previous slide") + '<span class="pd-count"></span>' + b("next", "Next slide") +
     b("notes", "Speaker notes", ' aria-pressed="false" aria-controls="pd-notes"') + b("fs", "Full screen", ' aria-pressed="false"') +
     b("exit", "Exit presentation") + '</div><div class="pd-notes" id="pd-notes" hidden></div><div class="pd-live" aria-live="polite"></div>';
@@ -291,9 +336,7 @@ function toggleFs(on = !fsEl()) {
 
 function onFs() {
   if (!ui) return;
-  const on = !!fsEl(), b = ui.querySelector("[data-a=fs]");
-  b.setAttribute("aria-pressed", on);
-  b.setAttribute("aria-label", (b.title = on ? "Exit full screen" : "Full screen"));
+  ui.querySelector("[data-a=fs]").setAttribute("aria-pressed", !!fsEl());
   if (mode == "present") scale();
 }
 
@@ -307,13 +350,24 @@ function idle() {
 
 // An about:blank popup is same-origin with the deck (also from file://), so the deck
 // builds and updates its DOM directly. Its buttons and keys call the deck's functions.
+// A popup left from before a reload, or owned by another deck, is rebuilt:
+// document.open() drops its old content and listeners.
 function speaker() {
   const w = open("", "postdeck-speaker", "width=980,height=620");
-  if (!w) return;
-  const d = (sp = w).document;
-  if (!d.getElementById("pd-sp")) {
-    d.title = "Speaker view";
+  let d;
+  try {
+    d = w.document;
+  } catch (e) {
+    return;
+  }
+  sp = w;
+  if (w.pdDeck != api) {
+    d.open();
+    d.close();
+    w.pdDeck = api;
+    d.documentElement.lang = E.lang;
     d.documentElement.setAttribute("data-pd-mode", "speaker");
+    d.title = "Speaker view";
     for (const n of all('link[rel~="stylesheet"],style')) {
       const c = d.importNode(n, true);
       if (n.href) c.href = n.href;
@@ -380,13 +434,16 @@ function preparePrint() {
 function endPrint() {
   if (mode != "print") return;
   pageStyle.remove();
+  lazy.forEach((i) => (i.loading = "lazy"));
+  lazy = [];
   printLayout(0, (mode = printWas));
 }
 
 // One slide per page with every step shown. Waits for fonts and images first.
 export async function print() {
   if (!preparePrint()) return;
-  const imgs = all("img", root).map((i) => ((i.loading = "eager"), i.decode().catch(() => {})));
+  (lazy = all("img[loading=lazy]", root)).forEach((i) => (i.loading = "eager"));
+  const imgs = all("img", root).map((i) => i.decode().catch(() => {}));
   await Promise.race([Promise.all([D.fonts && D.fonts.ready, ...imgs]), new Promise((r) => setTimeout(r, 5000))]);
   fit(...slides);
   window.print();
@@ -394,26 +451,31 @@ export async function print() {
 
 /* ---------- input ---------- */
 
-// Single-key shortcuts only work while presenting (WCAG 2.1.4); Shift+F starts.
+// Letter keys work only while presenting. Shift+F starts presenting from anywhere on the
+// page outside a form field. It types a capital F, so data-postdeck-keys="off" turns it off.
 function onKey(e, fromSpeaker) {
   if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const k = e.key, t = e.target, field = t.closest && t.closest("input,textarea,select,[contenteditable]");
+  // composedPath()[0] is the focused element, also inside a web component's shadow root.
+  const k = e.key, t = e.composedPath()[0], c = (s) => t.closest && t.closest(s), field = c(FIELD);
+  // The letter, from the physical key on layouts without Latin letters. Case comes from
+  // Shift only, so Caps Lock changes nothing.
+  const l = (/^[a-z]$/i.test(k) ? k : (/^Key(.)$/.exec(e.code) || "")[1] || "").toLowerCase();
   if (mode == "print" && k == "Escape") return endPrint();
   if (mode != "present") {
-    if (k == "F" && e.shiftKey && !field && !fromSpeaker && root && opt("keys") != "off") e.preventDefault(), start(null, 1);
+    if (l == "f" && e.shiftKey && !field && !fromSpeaker && root && opt("keys") != "off") e.preventDefault(), start(null, 1);
     return;
   }
   if (k == "Escape") {
     e.preventDefault();
     return field ? t.blur() : gridOn() ? grid(0) : !notesEl.hidden ? notes(0) : fromSpeaker || stop();
   }
-  if ((field && !/^Page/.test(k)) || ((k == " " || k == "Enter") && t.closest("button,a,summary"))) return;
+  if ((!/^Page/.test(k) && (field || (!l && c(KEYED)))) || ((k == " " || k == "Enter") && c("button,a,summary"))) return;
   let a = {
     ArrowRight: next, ArrowDown: next, PageDown: next, " ": next,
     ArrowLeft: prev, ArrowUp: prev, PageUp: prev,
     Home: () => go(0), End: () => go(slides.length - 1), Enter: () => gridOn() && grid(0),
   }[k];
-  if (!a && !fromSpeaker) a = k == "F" ? stop : { f: toggleFs, n: notes, s: speaker, p: print, g: grid, o: grid, a: play }[k.toLowerCase()];
+  if (!a && !fromSpeaker) a = l == "f" && e.shiftKey ? stop : { f: toggleFs, n: notes, s: speaker, p: print, g: grid, o: grid, a: play }[l];
   if (a) e.preventDefault(), a();
 }
 
@@ -436,9 +498,7 @@ const MESSAGES = {
   PD004: ["warn", "Slide content does not fit the stage.", 'Move text into <aside class="notes">, mark it data-only="post", or split the slide.'],
   PD005: ["warn", "Step numbers have a gap or are not whole numbers. Steps run in sorted order.", "Number steps 1, 2, 3, or use bare data-step for document order."],
   PD006: ["warn", '<aside class="notes"> outside every slide is never shown.', "Move it inside the slide it belongs to."],
-  PD007: ["warn", "Found reveal.js wrappers (.reveal, .slides).", "Remove the wrappers and any Reveal.initialize() call. Put data-postdeck on the element that holds the <section>s."],
-  PD008: ["info", 'class="fragment" and data-fragment-index work as aliases for data-step.', 'Use data-step, or data-step="2" for an explicit order.'],
-  PD009: ["info", "An ancestor of the root has transform, filter or contain. postdeck turns these off while presenting.", "No change needed. To keep them on, move the root out of that element."],
+  PD007: ["warn", "Found reveal.js markup (.reveal wrapper or class=fragment).", 'Remove the .reveal and .slides wrappers and any Reveal.initialize() call. Replace class="fragment" with data-step.'],
   PD010: ["warn", "Slide has no heading, so the speaker view and screen readers have no title for it.", "Start the slide with an <h2>."],
 };
 
@@ -450,7 +510,7 @@ const log = (p) => console[p.level](`postdeck ${p.code}: ${p.message}\nFix: ${p.
 
 function check(deep) {
   if (!root) return [problem("PD001")];
-  const out = [], add = (c, e) => out.push(problem(c, e)), groups = plan();
+  const out = [], add = (c, e) => out.push(problem(c, e)), groups = plan(), rv = D.querySelector(".reveal,.fragment");
   const nodes = (g) => (g.nodeType ? [g] : g.filter((n) => n.nodeType == 1));
   const find = (g, sel) => nodes(g).flatMap((n) => [...(n.matches(sel) ? [n] : []), ...n.querySelectorAll(sel)]);
   if (!groups.length) add("PD002", root);
@@ -466,24 +526,15 @@ function check(deep) {
     while (t && t.parentNode != root) t = t.parentNode;
     if (!groups.some((g) => (g.nodeType ? g == t : g.includes(t)))) add("PD006", n);
   }
-  if (D.querySelector(".reveal")) add("PD007", D.querySelector(".reveal"));
-  const alias = root.querySelector(".fragment,[data-fragment-index]");
-  if (alias) add("PD008", alias);
-  for (let e = root.parentElement; e; e = e.parentElement) {
-    const c = getComputedStyle(e);
-    if (c.transform != "none" || c.filter != "none" || /paint|layout|strict|content/.test(c.contain)) {
-      add("PD009", e);
-      break;
-    }
-  }
+  if (rv) add("PD007", rv);
   // Overflow: lay out every slide at stage size (the print layout), measure, restore.
-  if (deep && groups.length && mode != "print") {
-    printLayout(1, mode);
-    for (const s of slides) {
-      s.style.removeProperty("--pd-fit");
-      if (over(s)) add("PD004", s.classList.contains("pd-wrap") ? s.firstElementChild : s);
-    }
-    printLayout(0, mode);
+  // Not while presenting (fit() warns then). Keep the scroll position, which Firefox loses.
+  if (deep && groups.length && !mode) {
+    const x = scrollX, y = scrollY;
+    printLayout(1);
+    for (const s of slides) if (over(s)) add("PD004", s.classList.contains("pd-wrap") ? s.firstElementChild : s);
+    printLayout(0);
+    scrollTo(x, y);
   }
   return out;
 }
@@ -513,8 +564,11 @@ function ready() {
   return root && (mode || plan().length);
 }
 
+// Calling init() again after the root left the page (client-side navigation), or with
+// another root, stops presenting and moves postdeck to the new root.
 export function init(el) {
-  if (inited) return api;
+  if (inited && root && root.isConnected && (!el || el == root)) return api;
+  if (inited && root) stop(), btn && btn.parentNode.remove(), root.classList.remove("pd-root"), (btn = null);
   D = document;
   E = D.documentElement;
   const q = location.search, debug = /[?&]postdeck=validate\b/.test(q);
@@ -522,43 +576,46 @@ export function init(el) {
   const explicit = root && (el || root.hasAttribute("data-postdeck"));
   if (!explicit && !(root && plan().length)) return debug && report(check(), 1), (root = null), api;
   if (!explicit) console.info(`postdeck: no [data-postdeck] element, using <${root.localName}>.`);
-  inited = 1;
   root.classList.add("pd-root");
   const size = /^(\d+)x(\d+)$/.exec(opt("size"));
-  if (size) (W = +size[1]), (H = +size[2]);
+  [W, H] = size ? [+size[1], +size[2]] : [1280, 720];
   if (plan().length && opt("button") != "none") {
     const p = make("p", "pd-present"), ph = D.querySelector("[data-postdeck-button]:not([data-postdeck])"), h1 = root.querySelector("h1");
     p.innerHTML = `<button type="button" aria-keyshortcuts="Shift+F" title="Present (Shift+F)">${svg(ICONS.play)}Present</button>`;
-    (btn = p.firstChild).onclick = () => start(null, 1);
+    // Focus it first: Safari does not focus a clicked button, and stop() returns focus to it.
+    (btn = p.firstChild).onclick = () => (btn.focus(), start(null, 1));
     ph ? ph.append(p) : h1 ? h1.after(p) : root.prepend(p);
   }
-  const on = (t, ev, f, o) => t.addEventListener(ev, f, o);
-  on(D, "keydown", onKey);
-  on(D, "click", onClick);
-  on(D, "pointerdown", (e) => {
-    touch = e.pointerType == "touch";
-    down = e.isPrimary && !e.target.closest("[data-noadvance]") && [e.clientX, e.clientY];
-    swiped = 0;
-    idle();
-  });
-  // Horizontal swipe on touch or pen: left = next, right = previous.
-  on(D, "pointerup", (e) => {
-    if (mode != "present" || !down || e.pointerType == "mouse") return;
-    const dx = e.clientX - down[0];
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - down[1])) (swiped = 1), dx < 0 ? next() : prev();
-  });
-  on(D, "mousemove", () => mode == "present" && idle());
-  on(D, "fullscreenchange", onFs);
-  on(D, "webkitfullscreenchange", onFs);
-  on(root, "load", () => mode == "present" && refit(), true);
-  on(window, "resize", () => mode == "present" && (scale(), refit()));
-  on(window, "beforeprint", () => mode == "present" && preparePrint());
-  on(window, "afterprint", endPrint);
-  on(window, "hashchange", () => slideHash() && go(slideHash()[1] - 1));
+  if (!inited) {
+    inited = 1;
+    const on = (t, ev, f, o) => t.addEventListener(ev, f, o);
+    on(D, "keydown", onKey);
+    on(D, "click", onClick);
+    on(D, "pointerdown", (e) => {
+      touch = e.pointerType == "touch";
+      down = e.isPrimary && !e.target.closest(KEYED + ",[data-noadvance]") && [e.clientX, e.clientY];
+      swiped = 0;
+      idle();
+    });
+    // Horizontal swipe on touch or pen: left = next, right = previous.
+    on(D, "pointerup", (e) => {
+      if (mode != "present" || !down || e.pointerType == "mouse") return;
+      const dx = e.clientX - down[0];
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - down[1])) (swiped = 1), dx < 0 ? next() : prev();
+    });
+    on(D, "mousemove", () => mode == "present" && idle());
+    on(D, "fullscreenchange", onFs);
+    on(D, "webkitfullscreenchange", onFs);
+    on(D, "load", () => mode == "present" && refit(), true);
+    on(window, "resize", () => mode == "present" && (scale(), refit()));
+    on(window, "beforeprint", () => mode == "present" && preparePrint());
+    on(window, "afterprint", endPrint);
+    on(window, "hashchange", () => slideHash() && go(slideHash()[1] - 1));
+  }
   if (debug || root.hasAttribute("data-postdeck-debug")) validate();
   else report(check());
   if (slideHash()) start(slideHash()[1] - 1);
-  if (/[?&]print\b/.test(q)) print();
+  if (/[?&]print(&|=|$)/.test(q)) print();
   return api;
 }
 

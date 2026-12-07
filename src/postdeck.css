@@ -1,9 +1,11 @@
 /* postdeck: present a blog post as slides. MIT. Spec: llms.txt
-   Every rule is in @layer postdeck, so the page's own unlayered CSS wins.
+   Every rule is in @layer postdeck, so normal page rules override it. The stage layout,
+   the toolbar and the focus ring are !important so that page CSS cannot break them.
    Theme with: --pd-bg --pd-fg --pd-stage --pd-accent --pd-font --pd-font-size --pd-pad */
 @layer postdeck {
-  /* Reading view: only the Present button, hidden notes and slide-only content. */
-  .pd-root aside.notes,
+  /* Reading view: only the Present button, hidden notes and slide-only content.
+     [data-postdeck] keeps notes hidden if the script does not load. */
+  :is(.pd-root, [data-postdeck]) aside.notes,
   html:not([data-pd-mode]) :is(.pd-root, [data-postdeck]) [data-only="slides"],
   [data-pd-mode] .pd-root [data-only="post"],
   [data-pd-mode] .pd-present,
@@ -15,17 +17,21 @@
     min-height: 44px; padding: 0 1em; border: 1px solid; border-radius: 6px;
   }
   :is(.pd-present, .pd-ui) svg {
-    width: 20px; height: 20px; fill: none; stroke: currentColor;
-    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    width: 20px !important; height: 20px !important; fill: none !important; stroke: currentColor !important;
+    stroke-width: 2 !important; stroke-linecap: round; stroke-linejoin: round;
   }
 
   /* Present and print share the stage box; only positioning differs. */
   [data-pd-mode] { font-size: var(--pd-font-size, 26px) !important; }
   [data-pd-mode="present"] { overflow: hidden !important; overscroll-behavior: none; }
   [data-pd-idle] { cursor: none; }
+  /* The root and its ancestors: nothing may move, clip, fade or stack the fixed stage. */
   [data-pd-mode] .pd-flat {
-    transform: none !important; filter: none !important; contain: none !important;
-    container-type: normal !important;
+    transform: none !important; translate: none !important; scale: none !important; rotate: none !important;
+    filter: none !important; backdrop-filter: none !important; perspective: none !important;
+    clip-path: none !important; mask: none !important; opacity: 1 !important; zoom: 1 !important;
+    contain: none !important; container-type: normal !important; content-visibility: visible !important;
+    will-change: auto !important; position: static !important; z-index: auto !important; isolation: auto !important;
   }
   [data-pd-mode="print"] .pd-flat {
     margin: 0 !important; padding: 0 !important; border: 0 !important;
@@ -35,7 +41,7 @@
     position: fixed !important; inset: 0 !important; z-index: 2147483000 !important;
     width: auto !important; height: auto !important; max-width: none !important; max-height: none !important;
     margin: 0 !important; padding: 0 !important; border: 0 !important;
-    display: block !important; overflow: hidden !important; touch-action: none;
+    display: block !important; overflow: hidden !important; touch-action: pinch-zoom;
     background: var(--pd-stage, #111) !important; outline: 0;
   }
   [data-pd-mode] .pd-root > :not(.pd-slide),
@@ -46,7 +52,7 @@
     width: var(--pd-w, 1280px) !important; height: var(--pd-h, 720px) !important;
     min-height: 0 !important; max-width: none !important; margin: 0 !important;
     padding: var(--pd-pad, 56px 80px) !important; font-family: var(--pd-font);
-    font-size: calc(var(--pd-font-size, 26px) * var(--pd-fit, 1)) !important; line-height: 1.4;
+    font-size: var(--pd-font-size, 26px) !important; line-height: 1.4;
     color: var(--pd-fg); background: var(--pd-bg, var(--pd-host-bg, Canvas)) !important;
   }
   [data-pd-mode="present"] .pd-cur {
@@ -56,8 +62,9 @@
   [data-pd-mode="print"] .pd-slide {
     break-after: page; print-color-adjust: exact;
   }
-  /* Flex items keep both margins, so drop the top ones to avoid double gaps. */
-  [data-pd-mode] .pd-slide > * { flex-shrink: 0; margin-top: 0; }
+  /* Flex items keep both margins, so drop the top ones to avoid double gaps.
+     --pd-fit zooms the content of a slide that does not fit, whatever units its text uses. */
+  [data-pd-mode] .pd-slide > * { flex-shrink: 0; margin-top: 0; zoom: var(--pd-fit, 1); }
   [data-pd-mode] .pd-slide :is(h1, h2, h3) { line-height: 1.15; margin: 0 0 .5em; }
   .pd-slide h1 { font-size: 2.2em; }
   .pd-slide h2 { font-size: 1.7em; }
@@ -70,7 +77,7 @@
   /* Overview grid (G or O) */
   [data-pd-grid] .pd-root {
     display: flex !important; flex-wrap: wrap; align-content: flex-start; justify-content: center;
-    gap: 16px; padding: 72px 16px 16px !important; overflow: auto !important;
+    gap: 16px; padding: 72px 16px 16px !important; overflow: auto !important; touch-action: pan-y pinch-zoom;
   }
   [data-pd-grid][data-pd-mode] .pd-root .pd-slide {
     display: flex !important; position: static !important; transform: none !important;
@@ -96,15 +103,18 @@
   .pd-ui:has(.pd-notes:not([hidden])) .pd-bar { bottom: auto; top: 8px; }
   /* Wider than 16:9 leaves room at the sides, so stack the bar there. */
   @media (min-aspect-ratio: 17/9) { .pd-bar { flex-direction: column; } }
+  /* Page rules such as button { width: 100% } must not reach the toolbar. */
   .pd-bar button {
-    width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
-    border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer;
+    all: revert !important; box-sizing: border-box !important;
+    width: 44px !important; height: 44px !important; margin: 0 !important; padding: 0 !important;
+    display: grid !important; place-items: center !important; border: 0 !important; border-radius: 6px !important;
+    background: none !important; color: inherit !important; cursor: pointer !important;
   }
   .pd-bar button:hover, .pd-bar [aria-pressed="true"] {
-    background: #8884;
+    background: #8884 !important;
   }
   :is(.pd-ui, .pd-present) :focus-visible {
-    outline: 2px solid var(--pd-accent, Highlight); outline-offset: 2px;
+    outline: 2px solid var(--pd-accent, Highlight) !important; outline-offset: 2px !important;
   }
   .pd-count { padding: 0 6px; font-variant-numeric: tabular-nums; }
   .pd-progress { left: 0; bottom: 0; height: 3px; background: var(--pd-accent, #888); }

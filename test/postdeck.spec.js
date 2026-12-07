@@ -68,7 +68,7 @@ test.describe("present mode", () => {
     await page.getByRole("button", { name: "Present" }).click();
     expect(await mode(page)).toBe("present");
     if (await page.evaluate(() => !!document.fullscreenElement))
-      await expect(page.getByRole("button", { name: "Exit full screen" })).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByRole("button", { name: "Full screen" })).toHaveAttribute("aria-pressed", "true");
     await leaveFs(page);
     expect(await visibleSlides(page)).toBe(1);
     await expect(page.locator("nav")).toBeHidden();
@@ -91,7 +91,7 @@ test.describe("present mode", () => {
     await expect(page.locator("nav")).toBeVisible();
     expect(await page.evaluate(() => document.activeElement.textContent)).toContain("Present");
     expect(await page.evaluate(() => location.hash)).toBe("");
-    expect(await events.jsonValue()).toEqual([["change", 0], ["enter", 0], ["exit", 0]]);
+    expect(await events.jsonValue()).toEqual([["enter", 0], ["change", 0], ["exit", 0]]);
   });
 
   test("restores the article markup on exit", async ({ page }) => {
@@ -100,6 +100,9 @@ test.describe("present mode", () => {
     await shiftF(page);
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("Escape");
+    // started with Shift+F, so focus goes to the current slide's heading, which loses its tabindex on blur
+    expect(await page.evaluate(() => document.activeElement.outerHTML)).toBe('<h2 tabindex="-1">The cost of a round trip</h2>');
+    await page.evaluate(() => document.activeElement.blur());
     expect(await page.evaluate(() => document.body.innerHTML.replace(/ class=""/g, ""))).toBe(before);
   });
 
@@ -247,14 +250,6 @@ test.describe("steps", () => {
     await page.waitForFunction(() => postdeck.presenting);
     const snap = await page.locator(".pd-cur").ariaSnapshot();
     expect(snap).not.toContain("next click");
-  });
-
-  test("class=fragment works as an alias", async ({ page }) => {
-    await page.goto("/test/fixtures/problems.html#slide-3");
-    await page.waitForFunction(() => postdeck.presenting);
-    await expect(page.locator(".pd-cur .fragment")).toHaveCSS("visibility", "hidden");
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator(".pd-cur .fragment")).toHaveCSS("visibility", "visible");
   });
 });
 
@@ -412,7 +407,7 @@ test.describe("validator", () => {
     await page.waitForFunction(() => window.postdeck);
     const list = await page.evaluate(() => postdeck.validate().map((p) => ({ code: p.code, level: p.level, fix: p.fix, el: !!p.element })));
     const codes = [...new Set(list.map((p) => p.code))].sort();
-    expect(codes).toEqual(["PD003", "PD004", "PD005", "PD006", "PD007", "PD008", "PD009", "PD010"]);
+    expect(codes).toEqual(["PD003", "PD004", "PD005", "PD006", "PD007", "PD010"]);
     for (const p of list) expect(p.fix.length).toBeGreaterThan(10);
     expect(logs.some((l) => /postdeck PD003: .*\nFix: /s.test(l))).toBe(true);
     // validating did not change the page
@@ -529,5 +524,163 @@ test.describe("options and builds", () => {
     expect(await page.locator(".pd-present").count()).toBe(0);
     await page.evaluate(() => postdeck.start(1));
     expect(await page.evaluate(() => [postdeck.presenting, postdeck.index])).toEqual([true, 1]);
+  });
+});
+
+// Regression tests for real-world markup and themes (review of 0.1.0).
+test.describe("real-world pages", () => {
+  test("a Markdown footnotes section does not switch to section mode", async ({ page }) => {
+    await open(page, "/test/fixtures/footnotes.html");
+    await page.evaluate(() => postdeck.start(0));
+    expect(await page.evaluate(() => postdeck.slides.map((s) => s.querySelector("h1,h2").textContent))).toEqual(["Post from Markdown", "One", "Two", "Three"]);
+    await page.keyboard.press("End");
+    await expect(page.locator("#fn1")).toBeHidden();
+  });
+
+  test("the h2 split keeps iframes loaded on start and stop", async ({ page }) => {
+    await open(page, "/test/fixtures/footnotes.html");
+    await page.waitForFunction(() => window.loads == 1);
+    await page.evaluate(() => postdeck.start(2));
+    await expect(page.locator(".pd-cur iframe")).toBeVisible();
+    await page.evaluate(() => postdeck.stop());
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.loads)).toBe(1);
+  });
+
+  test("notes and slide-only content stay hidden without the script", async ({ page }) => {
+    await page.goto("/test/fixtures/nojs.html");
+    await expect(page.locator("aside.notes")).toBeHidden();
+    await expect(page.locator('[data-only="slides"]')).toBeHidden();
+  });
+
+  test("ancestors that transform, clip, fade or stack do not hide the stage", async ({ page }) => {
+    await page.goto("/test/fixtures/hostile.html#slide-2");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    const r = await page.evaluate(() => {
+      const s = document.querySelector(".pd-cur"), b = s.getBoundingClientRect();
+      const hit = (x, y) => !!document.elementFromPoint(x, y)?.closest(".pd-cur");
+      return {
+        fill: Math.max(b.width / innerWidth, b.height / innerHeight),
+        inside: b.left > -1 && b.top > -1 && b.right < innerWidth + 1 && b.bottom < innerHeight + 1,
+        hits: [hit(b.left + 4, b.top + 4), hit(b.left + b.width / 2, b.top + b.height / 2), hit(b.right - 4, b.top + 4)],
+        opacity: [...document.querySelectorAll(".pd-flat")].every((e) => getComputedStyle(e).opacity == "1"),
+      };
+    });
+    expect(r).toEqual({ fill: expect.any(Number), inside: true, hits: [true, true, true], opacity: true });
+    expect(r.fill).toBeGreaterThan(0.98);
+  });
+
+  test("a gradient page background gives slides a solid colour with readable text", async ({ page }) => {
+    await page.goto("/test/fixtures/hostile.html#slide-2");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    const ratio = await page.locator(".pd-cur").evaluate((s) => {
+      const lum = (c) => {
+        const [r, g, b] = c.match(/[\d.]+/g).map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const cs = getComputedStyle(s), [a, b] = [lum(cs.backgroundColor), lum(cs.color)].sort((x, y) => y - x);
+      return (a + 0.05) / (b + 0.05);
+    });
+    expect(ratio).toBeGreaterThan(4.5);
+  });
+
+  test("page CSS for button, svg and :focus does not reach the toolbar", async ({ page }) => {
+    await page.goto("/test/fixtures/hostile.html#slide-2");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    await page.keyboard.press("Tab");
+    const r = await page.evaluate(() => {
+      const b = document.activeElement, box = b.getBoundingClientRect(), svg = b.querySelector("svg").getBoundingClientRect(), c = getComputedStyle(b);
+      return { label: b.getAttribute("aria-label"), size: [box.width, box.height, svg.width, svg.height], outline: [c.outlineStyle, c.outlineWidth], bg: c.backgroundColor };
+    });
+    expect(r).toEqual({ label: "Previous slide", size: [44, 44, 20, 20], outline: ["solid", "2px"], bg: "rgba(0, 0, 0, 0)" });
+  });
+
+  test("a slide with text sized in rem shrinks to fit", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/test/fixtures/hostile.html#slide-3");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    const r = await page.locator(".pd-cur").evaluate((s) => ({ fit: +s.style.getPropertyValue("--pd-fit"), over: s.scrollHeight > s.clientHeight + 1 }));
+    expect(r.fit).toBeLessThan(1);
+    expect(r.over).toBe(false);
+  });
+
+  test("Caps Lock does not change what F does", async ({ page }) => {
+    await page.goto("/test/fixtures/keys.html#slide-2");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    const key = (key, shiftKey) => page.evaluate(([key, shiftKey]) => document.dispatchEvent(new KeyboardEvent("keydown", { key, code: "KeyF", shiftKey, bubbles: true, cancelable: true })), [key, shiftKey]);
+    await key("F", false);
+    expect((await state(page)).presenting).toBe(true);
+    await key("f", true);
+    expect((await state(page)).presenting).toBe(false);
+  });
+
+  test("Shift+F in a shadow DOM input types instead of presenting", async ({ page }) => {
+    await open(page, "/test/fixtures/keys.html");
+    await page.locator("x-search input").click();
+    await page.keyboard.press("Shift+F");
+    await page.keyboard.type("ox");
+    expect((await state(page)).presenting).toBe(false);
+    expect(await page.locator("x-search input").inputValue()).toBe("Fox");
+  });
+
+  test("arrow keys on a slider do not change slides", async ({ page }) => {
+    await page.goto("/test/fixtures/keys.html#slide-2");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    await page.locator('[role="slider"]').focus();
+    await page.keyboard.press("ArrowRight");
+    expect((await state(page)).index).toBe(1);
+    await page.keyboard.press("PageDown");
+    expect((await state(page)).index).toBe(2);
+  });
+
+  test("right-to-left page: the toolbar and count stay in order", async ({ page }) => {
+    await page.goto("/test/fixtures/keys.html#slide-3");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    await expect(page.locator(".pd-count")).toHaveText("3 / 4");
+    const [p, n] = await page.evaluate(() => ["prev", "next"].map((a) => document.querySelector(`[data-a=${a}]`).getBoundingClientRect()));
+    if (p.y == n.y) expect(p.x).toBeLessThan(n.x);
+    else expect(p.y).toBeLessThan(n.y);
+  });
+
+  test("stop returns focus to the current slide when started from the keyboard mid-article", async ({ page }) => {
+    await open(page, "/examples/full.html");
+    await page.evaluate(() => document.querySelectorAll("section")[3].scrollIntoView());
+    await shiftF(page);
+    await page.keyboard.press("Escape");
+    expect(await page.evaluate(() => document.activeElement.textContent)).toBe("Interactive content");
+    expect(await page.evaluate(() => document.activeElement.getBoundingClientRect().top)).toBeLessThan(5);
+  });
+
+  test("go() clamps the step, and validate() keeps the scroll position", async ({ page }) => {
+    await page.goto("/test/fixtures/footnotes.html");
+    await page.waitForFunction(() => window.postdeck);
+    await page.evaluate(() => (document.body.style.height = "5000px", scrollTo(0, 400)));
+    const y = await page.evaluate(() => scrollY);
+    await page.evaluate(() => postdeck.validate());
+    expect(await page.evaluate(() => scrollY)).toBe(y);
+    await page.goto("/examples/full.html");
+    await ready(page);
+    await page.evaluate(() => postdeck.go(1, 9));
+    expect(await state(page)).toMatchObject({ index: 1, step: 2 });
+  });
+
+  test("the grid can be scrolled by touch", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-1");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    await page.keyboard.press("g");
+    expect(await page.locator(".pd-root").evaluate((r) => getComputedStyle(r).touchAction)).toContain("pan-y");
+  });
+
+  test("the speaker window works again after the deck reloads", async ({ page }) => {
+    await page.goto("/examples/full.html#slide-2");
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    const [pop] = await Promise.all([page.waitForEvent("popup"), page.keyboard.press("s")]);
+    await page.reload();
+    await page.waitForFunction(() => window.postdeck?.presenting);
+    await page.keyboard.press("s");
+    await expect(pop.locator("#pd-pos")).toContainText("Slide 2 of 7");
+    await pop.locator("#pd-n").click();
+    expect(await state(page)).toMatchObject({ index: 1, step: 1 });
+    expect(await pop.evaluate(() => [document.documentElement.lang, document.querySelectorAll("#pd-sp").length])).toEqual(["en", 1]);
   });
 });
