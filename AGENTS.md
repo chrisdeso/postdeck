@@ -32,4 +32,4 @@ postdeck is a small browser library that presents a blog post as slides. Plain J
 - Validator codes are stable. Every problem has a `fix` that says what to change.
 - The size budget is in `scripts/size.mjs`: the minified files, and `llms.txt` at 6,000 bytes (about 1,500 tokens). If a change needs more, say why in the commit.
 - User-facing text is plain and literal. No marketing words, no emoji.
-- A behaviour change updates `llms.txt`, `README.md`, `skills/postdeck/SKILL.md` and `CHANGELOG.md`.
+- A behaviour change updates `llms.txt`, `README.md` or `docs/reference.md`, `skills/postdeck/SKILL.md` and `CHANGELOG.md`.
