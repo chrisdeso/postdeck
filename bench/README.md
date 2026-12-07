@@ -128,6 +128,30 @@ node bench/chart.mjs bench/results/<date>
 
 Outputs go to `bench/results/<today>` (`--run-dir` to change). To use the same prompts as the Claude runs, pass `--run-dir bench/results/2026-12-07`; those prompts embed llms.txt as it was that day.
 
+## Runtime performance
+
+`npm run perf` builds `dist/` and runs `perf.mjs`, which writes `results/<date>/perf.json` and prints the tables below. Run on 2026-12-07 at commit `96a67ca`: AMD Ryzen 7 7840U (16 threads, 61 GB), Linux 7.3.5, Node 26.13.1, Playwright's headless Chromium 159.0.8154.6 and Firefox 159.0, 1280x800 viewport.
+
+Method: each number is the median of 7 fresh page loads, in milliseconds of main-thread work: the call plus a forced style and layout, without paint. The page is served with COOP/COEP headers for fine timer resolution, and `postdeck.min.js` is inlined at the end of `<body>` so no network time is counted. init runs from the start of evaluating the script to the Present button existing. next() is the mean per call while stepping through every step and slide. grid is the G key; print prep is the `beforeprint` handler, which lays out and fits every slide. Long tasks are `longtask` entries (over 50 ms) during validate, start, next, grid and print.
+
+| Page | Browser | init | validate() | start | next() | grid | print prep | long tasks |
+|---|---|---|---|---|---|---|---|---|
+| examples/full.html (7 slides) | Chromium | 4.9 | 5.1 | 3.8 | 0.75 | 5.7 | 2.7 | 0 |
+| | Firefox | 4.5 | 8.0 | 10.2 | 1.0 | 6.6 | 2.4 | 0 |
+| 60 `<section>` slides, 3 steps each | Chromium | 9.2 | 14.7 | 5.0 | 0.17 | 7.2 | 6.2 | 0 |
+| | Firefox | 5.2 | 17.4 | 10.0 | 0.35 | 6.7 | 6.0 | 0 |
+| 60 `<h2>` slides, 12 images, an iframe | Chromium | 14.2 | 17.3 | 5.3 | 0.20 | 11.2 | 7.8 | 0 |
+| | Firefox | 5.7 | 23.0 | 12.2 | 0.37 | 12.6 | 7.6 | 0 |
+
+| File | Minified | gzip | brotli |
+|---|---|---|---|
+| `postdeck.min.js` | 16,648 | 7,301 | 6,553 |
+| `postdeck.min.css` | 5,770 | 1,865 | 1,600 |
+| `postdeck-clip.min.js` | 1,937 | 965 | 808 |
+| `postdeck-clip.min.css` | 1,009 | 504 | 375 |
+
+`perf.json` also has the unminified and ESM files and script evaluation time on its own. Numbers vary by a millisecond or two between runs on this machine.
+
 ## Limitations
 
 - Small samples: 5, 5 and 3 runs per cell. A 5/5 cell is consistent with a true pass rate well below 100%.

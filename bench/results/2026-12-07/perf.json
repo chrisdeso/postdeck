@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-07",
+  "runs": 7,
+  "method": "Median of fresh-page runs. Milliseconds of main-thread work: the call plus forced style and layout, no paint. init = start of evaluating the inlined postdeck.min.js to the Present button existing at DOMContentLoaded. next = mean per next() call while stepping through every step and slide. grid = G key. print = the beforeprint handler (builds the print layout and fits every slide). longTasks = PerformanceObserver longtask entries (over 50 ms) during validate, start, next, grid and print (null where the browser has no longtask entries).",
+  "machine": {
+    "cpu": "AMD Ryzen 7 7840U w/ Radeon  780M Graphics",
+    "cores": 16,
+    "memoryGB": 61,
+    "os": "Linux 7.3.5-1-cachyos",
+    "node": "v26.13.1"
+  },
+  "browsers": {
+    "chromium": "159.0.8154.6",
+    "firefox": "159.0"
+  },
+  "pages": {
+    "examples/full.html": {
+      "chromium": {
+        "init": 4.94,
+        "eval": 3.08,
+        "validate": 5.08,
+        "start": 3.77,
+        "next": 0.75,
+        "grid": 5.66,
+        "print": 2.72,
+        "longTasks": 0,
+        "nextCalls": 10,
+        "slides": 7
+      },
+      "firefox": {
+        "init": 4.46,
+        "eval": 2.42,
+        "validate": 7.98,
+        "start": 10.24,
+        "next": 1,
+        "grid": 6.56,
+        "print": 2.36,
+        "longTasks": 0,
+        "nextCalls": 10,
+        "slides": 7
+      }
+    },
+    "60 sections": {
+      "chromium": {
+        "init": 9.18,
+        "eval": 6.7,
+        "validate": 14.67,
+        "start": 5.02,
+        "next": 0.17,
+        "grid": 7.17,
+        "print": 6.21,
+        "longTasks": 0,
+        "nextCalls": 240,
+        "slides": 61
+      },
+      "firefox": {
+        "init": 5.18,
+        "eval": 2.14,
+        "validate": 17.42,
+        "start": 10,
+        "next": 0.35,
+        "grid": 6.7,
+        "print": 6.04,
+        "longTasks": 0,
+        "nextCalls": 240,
+        "slides": 61
+      }
+    },
+    "60 h2 + 12 images + iframe": {
+      "chromium": {
+        "init": 14.2,
+        "eval": 8.61,
+        "validate": 17.27,
+        "start": 5.26,
+        "next": 0.2,
+        "grid": 11.18,
+        "print": 7.79,
+        "longTasks": 0,
+        "nextCalls": 240,
+        "slides": 61
+      },
+      "firefox": {
+        "init": 5.72,
+        "eval": 2.24,
+        "validate": 23,
+        "start": 12.16,
+        "next": 0.37,
+        "grid": 12.62,
+        "print": 7.58,
+        "longTasks": 0,
+        "nextCalls": 240,
+        "slides": 61
+      }
+    }
+  },
+  "sizes": {
+    "postdeck-clip.css": {
+      "min": 1386,
+      "gzip": 555,
+      "brotli": 431
+    },
+    "postdeck-clip.js": {
+      "min": 2993,
+      "gzip": 1162,
+      "brotli": 976
+    },
+    "postdeck-clip.min.css": {
+      "min": 1009,
+      "gzip": 504,
+      "brotli": 375
+    },
+    "postdeck-clip.min.js": {
+      "min": 1937,
+      "gzip": 965,
+      "brotli": 808
+    },
+    "postdeck.css": {
+      "min": 7471,
+      "gzip": 1997,
+      "brotli": 1709
+    },
+    "postdeck.esm.js": {
+      "min": 23704,
+      "gzip": 8595,
+      "brotli": 7651
+    },
+    "postdeck.js": {
+      "min": 24964,
+      "gzip": 8697,
+      "brotli": 7738
+    },
+    "postdeck.min.css": {
+      "min": 5770,
+      "gzip": 1865,
+      "brotli": 1600
+    },
+    "postdeck.min.js": {
+      "min": 16648,
+      "gzip": 7301,
+      "brotli": 6553
+    }
+  }
+}
