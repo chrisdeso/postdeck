@@ -55,7 +55,7 @@ Full lists per run are in `results.json` under `names`.
 ## Library problems found
 
 1. `init()` with a config object broke the deck. Opus no-docs T1 r3 called `postdeck.init({ slides: "section" })`. postdeck throws `Cannot read properties of undefined (reading 'add')` and ends up with 0 slides. At ae1a986, `validate()` and `start()` then throw `i.childNodes is not iterable`. At a0db099, `validate()` returns no problems with 0 slides, and `start(0)` reports `presenting: true`. Fixed in `859cc95`: `init()` now ignores anything that isn't an Element and logs a warning, so the deck keeps working.
-2. postdeck is not on npm yet. `npm view postdeck` returns 404, so the URLs in llms.txt do not load today. The scorer assumes 0.1.0 is published as documented and maps those URLs to the local `dist/`. Once it is published, the bare `https://unpkg.com/postdeck` that two models guessed will load the script (through the `unpkg` field) but no stylesheet.
+2. The package name. postdeck was not on npm when these runs were made, and it was later published as `@chrisdeso/postdeck` (0.1.0, 2026-12-07). The llms.txt embedded in these prompts points at the unscoped `postdeck@0.1.0`, which does not exist on npm, so those URLs return 404. The scorer maps both the scoped and unscoped CDN URLs to the local `dist/`, so the results above are unaffected. The current llms.txt uses the `@chrisdeso/postdeck@0.1.0` URLs, which load. The unscoped URLs that models guessed without docs (`https://unpkg.com/postdeck`, `https://cdn.jsdelivr.net/npm/postdeck/...`) also return 404. `https://unpkg.com/@chrisdeso/postdeck` loads the script (through the `unpkg` field) but no stylesheet.
 
 ## Conditions
 
